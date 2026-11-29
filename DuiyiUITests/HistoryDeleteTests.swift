@@ -8,14 +8,19 @@ final class HistoryDeleteTests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// Isolated store and preferences so device runs never touch the
+    /// developer's real history or settings.
+    private func makeApp(additionalArguments: [String] = []) -> XCUIApplication {
+        let id = "history-delete-\(UUID().uuidString)"
+        return UITestApp.make(
+            storeFile: id,
+            prefsSuite: id,
+            additionalArguments: additionalArguments
+        )
+    }
+
     func testDeletingFaceToFaceTaskFromDetailKeepsHistoryListConsistent() throws {
-        let app = XCUIApplication()
-        // Isolated store so device runs never touch the developer's real history.
-        app.launchArguments += [
-            "-duiyi.onboardingComplete", "YES",
-            "-duiyi.seedHistory",
-            "-duiyi.storeFile", "history-delete-\(UUID().uuidString)",
-        ]
+        let app = makeApp(additionalArguments: ["-duiyi.seedHistory"])
         app.launch()
 
         let history = app.buttons["home-history"]
@@ -53,14 +58,10 @@ final class HistoryDeleteTests: XCTestCase {
     /// second delete runs against a two-row list, the shape in the device
     /// crash reports.
     func testRepeatedDetailDeletesKeepHistoryListConsistent() throws {
-        let app = XCUIApplication()
-        // Isolated store so device runs never touch the developer's real history.
-        app.launchArguments += [
-            "-duiyi.onboardingComplete", "YES",
+        let app = makeApp(additionalArguments: [
             "-duiyi.seedHistory",
             "-duiyi.seedEntryCount", "40",
-            "-duiyi.storeFile", "history-delete-\(UUID().uuidString)",
-        ]
+        ])
         app.launch()
 
         let history = app.buttons["home-history"]
@@ -104,13 +105,10 @@ final class HistoryDeleteTests: XCTestCase {
     /// filtered history list: two rows, one swipe-deleted, confirmation
     /// dismissed.
     func testFilteredSwipeDeleteKeepsHistoryListConsistent() throws {
-        let app = XCUIApplication()
-        app.launchArguments += [
-            "-duiyi.onboardingComplete", "YES",
+        let app = makeApp(additionalArguments: [
             "-duiyi.seedHistory",
             "-duiyi.seedEntryCount", "40",
-            "-duiyi.storeFile", "history-swipe-delete-\(UUID().uuidString)",
-        ]
+        ])
         app.launch()
 
         let history = app.buttons["home-history"]

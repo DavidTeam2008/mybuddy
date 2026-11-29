@@ -6,14 +6,18 @@ import XCTest
 /// hierarchy, so this also pins the identifiers used by the rest of the suite.
 final class HitTargetTests: XCTestCase {
     private let minimumSide: CGFloat = 44
+    private var isolationID = ""
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        isolationID = UITestApp.isolationID(for: self)
     }
 
     private func launchApp() -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launchArguments += ["-duiyi.onboardingComplete", "YES"]
+        let app = UITestApp.make(
+            storeFile: "hit-target-\(isolationID)",
+            prefsSuite: "hit-target-\(isolationID)"
+        )
         app.launch()
         return app
     }

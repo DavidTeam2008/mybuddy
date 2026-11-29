@@ -18,8 +18,8 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = D01000000000000000000001 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = D02T00000000000000000003;
-			remoteInfo = DuiyiUITests;
+			remoteGlobalIDString = D01T00000000000000000001;
+			remoteInfo = Duiyi;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -325,7 +325,7 @@
 		};
 		D02D00000000000000000001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = D02T00000000000000000003 /* DuiyiUITests */;
+			target = D01T00000000000000000001 /* Duiyi */;
 			targetProxy = D02C00000000000000000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */

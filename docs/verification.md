@@ -21,7 +21,7 @@ The archived journal and research snapshots record 575 logical / 610 expanded un
 | --- | --- | --- |
 | Build | `xcodebuild -project Duiyi.xcodeproj -scheme Duiyi -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build` | exit 0 |
 | Unit tests | `tools/test-unit.sh` | 575 logical / 610 expanded pass; no skip allowed |
-| UI tests | `tools/test-ui.sh` | 12 pass + 1 known simulator speech skip; any other skip fails |
+| UI tests | `tools/test-ui.sh` | 12 pass + 1 known simulator speech skip (skip only on simulator; a device without `SpeechTranscriber` fails); any other skip fails |
 | Tools | `tools/test-tools.sh` | all Python tooling tests pass |
 | Static | `tools/check-static.sh` | exit 0 on a clean tree |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |
@@ -39,6 +39,10 @@ These flags are operator contracts for fixture/mic A/B runs; they have no produc
 | `-duiyi.fixturePeerLanguage` | `tools/fixture-run.sh`, `Duiyi/App/DebugAudioFixture.swift` |
 | `-duiyi.micABSettleSeconds` | `Duiyi/App/DebugMicABRun.swift` (the script uses the default 4 s) |
 | `-duiyi.asrContextTerms` | `Duiyi/Services/Speech/BilingualSpeechEngine.swift` |
+| `-duiyi.storeFile` | `Duiyi/App/DebugIsolatedStore.swift` (UI-test store isolation) |
+| `-duiyi.prefsSuite` | `Duiyi/App/PreferencesStore.swift` (UI-test defaults isolation) |
+
+Every UI test also passes `-duiyi.onboardingComplete YES` and launches through `DuiyiUITests/UITestApp.swift`, so a device run never seeds or deletes the developer's real history or language settings.
 
 ## Device baseline
 
