@@ -118,7 +118,7 @@ candidate（当前首页）      n=20，p50=262.5ms，CV=8.3%，usable
 
 - **明确不要做**：不重启启动微优化；不用模拟器证明性能；不手写 `Order/App.order`（必须由脚本从 Release 二进制再生，且只在 Release 生效）。
 - **若要重启**：先改变一个架构级变量（例如把目标改成可达范围，或评估换掉 SwiftUI 场景机），再重建与 candidate 同口径的 control 测量；否则任何优化都无法验证。
-- **当前事实源**：排期与验收见 [`04-roadmap.md`](../04-roadmap.md)；口径决策见 [`decisions.md`](../decisions.md) D1；铁律见 [`04-roadmap.md`](../04-roadmap.md) §4（不重启启动微优化、不用模拟器证明性能）。
+- **当前事实源**：口径决策见 [`decisions.md`](../decisions.md) D1；铁律见本页 §4「明确不要做」（不重启启动微优化、不用模拟器证明性能）。
 
 ## 5. 可复核线索
 

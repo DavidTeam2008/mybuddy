@@ -201,9 +201,10 @@
     },
     {
       "id": "tests.unit",
-      "value": "576",
+      "value": "575",
       "aliases": [
-        "576 个单测"
+        "575 个单测",
+        "575 个 @Test 声明"
       ],
       "home": "docs/verification.md",
       "scope": [
@@ -212,7 +213,7 @@
       "probe": {
         "path": "DuiyiTests",
         "kind": "count",
-        "pattern": "@Test\\b"
+        "pattern": "^\\s*@Test\\b"
       }
     },
     {

@@ -10,7 +10,7 @@ interpretation.settle_delay_ms	fact	InterpretationViewModel.speechSettleDelay	38
 preferences.voice_out_default	fact	PreferencesStore.voiceOutEnabled	false	docs/01-product-design.md	DOC013 manual probe + review_by
 preferences.listening_mode_default	fact	PreferencesStore.conversationListeningMode	manual	docs/decisions.md	DOC013 probe (regex on Duiyi/App/PreferencesStore.swift)
 canvas.dark	fact	TokenPalette.canvas dark	0x0B0C10	docs/01-product-design.md	DOC013 probe (regex on Duiyi/DesignSystem/Tokens.swift); DOC021 stale token
-tests.unit	fact	DuiyiTests @Test	576	docs/verification.md	DOC013 count probe (count @Test under DuiyiTests)
+tests.unit	fact	DuiyiTests @Test	575	docs/verification.md	DOC013 count probe (line-start @Test in Swift files under DuiyiTests)
 tests.ui	fact	DuiyiUITests func test	13	docs/verification.md	DOC013 count probe (count func test under DuiyiUITests)
 d6.summary_digest_fallback	conflict	FoundationModelsSummarizer.summarize -> Self.digest	present	docs/decisions.md	DOC018 conflict probe (present) + tracker + home header
 tts.queue_hard_limit_and_oldest_eviction	conflict	InterpretationViewModel.dropSurplusShortConfirmations	absent	docs/decisions.md	DOC018 conflict probe (oldest eviction absent) + tracker + home header

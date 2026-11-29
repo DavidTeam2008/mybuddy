@@ -5,7 +5,7 @@
 > Known conflicts: #108, #109, #110, #111, #113
 
 > **唯一决策表**：其他文档只引用 D 编号，不复制内容。确认后更新本表并标注日期；未确认前不按假设实现。
-> 排期与验收见 [`04-roadmap.md`](04-roadmap.md)；工程论证见相关案例文档，不在此复述。
+> 当前问题与 issue 链接见 [`04-roadmap.md`](04-roadmap.md)；状态、优先级与验收记录以对应 GitHub issue 为准；工程论证见相关案例文档，不在此复述。
 > 状态：**D1–D7 已于 2026-11-23 确认；D8 已于 2026-11-24 确认；D9–D10 于 2026-11-28 确认；D11–D14 于 2026-11-29 确认（D12 取代 D11 的默认部分）**；D1–D14 之外的产品口径见文末「v1 冻结口径」。
 
 ## D1–D14（产品 / 工程，状态：已确认 2026-11-23；D8 于 2026-11-24、D9–D10 于 2026-11-28、D11–D14 于 2026-11-29 确认）
@@ -16,9 +16,9 @@
 | D2 | 发布形态 | App Store / TestFlight / 企业分发此前未定；无 Archive/Export 流程、无 PrivacyInfo、无发布 CI | **App Store 正式发布，TestFlight 外测前置**；海外首发（美/加/澳/新/马等），中国大陆第二阶段（待 App 备案）；不做企业分发。发布工程与合规进入 v1：Archive/Export、PrivacyInfo、隐私政策、商店元数据、崩溃/日志策略、App 备案（第二阶段） | 未完成发布工程与合规项不得发布；大陆区上架以 App 备案完成为前置 |
 | D3 | 设备矩阵 | 部署目标 iOS 26.4；仅 iPhone 竖屏；参考机 iPhone 13（无 Apple 智能）；代码无设备型号门禁 | **iOS 26.4 不下调；最低支持 iPhone 13**；iPhone 13 必须通过中↔英全链路；参考机为 iPhone 13 + 一台支持 Apple 智能的现售 Pro；不新增 iPad/横屏/Mac Catalyst；实验语言不设机型承诺 | iPhone 13 是中英发布阻断设备；高端参考机验证 Apple 智能总结 |
 | D4 | 语言优先级 | 六语已实现（中/英/日/韩/泰/越）；听写/翻译依赖系统资源；泰/越需真机抽测 | **v1 只承诺中↔英**；日/韩/泰/越保留可见、标注「实验」、按能力门禁禁用不可用项，不进发布阻断；界面语言承诺中文 + English，其余四语 UI 同实验档；不做繁体中文市场 | 中英为阻断级；日韩真机抽测但不阻断；泰越仅记录质量；实验语言不得进入 v1 营销承诺 |
-| D5 | 数据保留策略 | 历史默认永久保留；同传 `historyLimit=50` 同时截断 pane 与 transcript；会议 会议分段边界硬停；无自动清理 | **历史永久保留，v1 不做自动清理**；同传 同传显示窗口仅显示窗口，任务文字稿保存全部已 settled 行，导出取全量；v1 修复「同传显示窗口同时截断 transcript」的缺陷（P0-2） | 1 小时模拟文字稿内存稳定；结束后历史能读回全部行；同传不因显示窗口丢早期 settled 行 |
+| D5 | 数据保留策略 | 历史默认永久保留；同传显示窗口 `historyLimit=50`，任务文字稿保存全部行；会议分段边界硬停；无自动清理 | **历史永久保留，v1 不做自动清理**；同传 同传显示窗口仅显示窗口，任务文字稿保存全部已 settled 行，导出取全量；v1 修复「同传显示窗口同时截断 transcript」的缺陷（P0-2） | 1 小时模拟文字稿内存稳定；结束后历史能读回全部行；同传不因显示窗口丢早期 settled 行 |
 | D6 | Apple 智能范围 | 代码只在 `availability == .available` 时调用 summarizer；不可用时无总结、无 digest；可用但失败时 digest 可能被误标为 Apple 智能生成 | **总结仅在 Apple Intelligence 可用时提供**；不可用三态（`deviceNotEligible` / `appleIntelligenceOff` / `modelNotReady`）只说明原因，仍可导出；生成失败/空结果说明本次暂不可用，不展示 digest、不冒充 AI；iPhone 13 无总结但可导出；Apple 智能只用于总结；删除 01/03 的 digest 回退表述 | iPhone 13 明确「本机不支持总结」；任何非 AI 结果不得显示「由 Apple 智能生成」 |
-| D7 | 长会策略 | 会议 会议分段边界符按内存 transcript 累计；达到上限停听并标记 `isLengthLimited`；清屏会复位计数；无续集关联 | **会议分段边界是分段边界，不是产品上限**；v1 实现「结束并继续」，用组 ID 关联续集任务；计数按任务累计（含清屏前内容），清屏不复位；单段导出 + 组内跳转，整组合并导出留 v1.x。该续集关联是 Q1 功能冻结中唯一**新增产品行为**的例外 | 长会不丢内容；续集任务可在历史中组内跳转；达到 2 万后不静默截断 |
+| D7 | 长会策略 | 会议分段边界符按内存 transcript 累计；达到上限停听并标记 `isLengthLimited`；清屏不复位计数；无续集关联 | **会议分段边界是分段边界，不是产品上限**；v1 实现「结束并继续」，用组 ID 关联续集任务；计数按任务累计（含清屏前内容），清屏不复位；单段导出 + 组内跳转，整组合并导出留 v1.x。该续集关联是 Q1 功能冻结中唯一**新增产品行为**的例外 | 长会不丢内容；续集任务可在历史中组内跳转；达到 2 万后不静默截断 |
 | D8 | 字幕/文字稿的 utterance identity | C04 前：`Utterance.id` 由 `UtteranceAssembler` 维护；投影层仍有跨 ID 文本相似度合并（`PaneState` + 三份 `upsertTranscript` + `TranslationPipeline` alias） | **`Utterance.id` 即 caption 行与 transcript 条目的唯一身份；assembler 独占新 ID 判定；同一 ID 同一行，新 ID 新行；不引入 `continuesFrom` / `groupID`；跨 ID 文本相似度只保留在 assembler 内部；投影 module 用单一有序 record store 派生显示窗口与全量 transcript**（C04 spec [#27](https://github.com/DavidTeam2008/mybuddy/issues/27)） | C04 Wave 3；assembler 认不出的修订成为独立行，各自翻译；删除 alias 与跨 ID 合并；行为变更测试按 spec 记录 |
 
 | D9 | ASR `.fastResults` 默认 | P1-3 360 s 同音频 A/B：fast 40 行/覆盖 98.35%/WER 3.82–3.69%；no-fast 73 行/95.67%/WER 7.38%，行碎片化；no-fast+context 71 行/95.80%/WER 6.62% | **Release 保持 `.fastResults` 开启**；`-duiyi.asrFastResults` 只作 DEBUG 实验开关。关闭 fast 必须重新做 p95/预览延迟与行稳定性 A/B，不能只为个别词恢复 | P1-3 A/B 默认 fast；no-fast 不进入产品 |
@@ -28,6 +28,8 @@
 | D12 | P1-1 抢占默认改为 publish | D11 原定 Release 默认 no；2026-11-29 用户明确要求“都改成 B”并把代码合并到 main。真实麦克风 A/B（同构建/设备、交错、无 fixtureAudio）Conversation A 干净保留 0/12 vs B 17/18，Meeting A 1/8 vs B 7/7；B `queuedFinal` 18/19；0 duplicate ID/U+FFFD/permanent failure，Conversation translation p95 不回退。见 [`research/face-to-face-dual-locale-quality.md`](research/face-to-face-dual-locale-quality.md) §7.6 | **Release 默认 `publishesPreemptedIncumbent=true`（B）**；`-duiyi.assemblerPreemptionPublish no` 保留为回滚/对比开关。非 confident incumbent 仍走旧丢弃路径；10 分钟真人验证仍暂缓；P1-1 仍不签收（ASR 漏词/专名未解） | Release 行为变更：抢占时先发布可见 incumbent final，再起新 row；必须全量单测/identity/静态回归；不得把 A/B 机械指标当作 P1-1 完成 |
 | D13 | 面对面默认换手方式 | `PreferencesStore.conversationListeningMode` 无持久值时默认 `.manual`；`autoStartListening` 默认 true 只在 `.automatic` 生效；`.automatic` 是语种路由备选（见 `docs/02-architecture.md`、GLOSSARY「手动换手」、PR #92）。2026-11-29 真机排查发现设备持久值被 DEBUG A/B harness 改成 automatic，不是产品默认值变更。 | **面对面默认手动换手**：新任务先显示「哪一侧先说」，点谁就只识别谁的语言，字幕送听者侧；自动模式只作为设置里的备选，不改为默认；manual 下新任务不自动开始听。 | 首次任务不得在未点选说话侧时自动录音/自动路由；`autoStartListening` 不能绕过 manual；自动模式可切换但不得成为默认。 |
 | D14 | 离线与依赖边界 | 全部使用系统框架；无后端、无 API Key、无第三方依赖；音频不上传、不落盘；诊断仅本机 DEBUG 导出（见 `AGENTS.md`、`docs/02-architecture.md` §1、`docs/03-tech-choices.md` §1）。 | **坚持端侧离线、无后端、无 API Key、无第三方依赖；音频不落盘、不上传**；诊断/导出只走本机文件与系统分享。 | 飞行模式下三模块全链路可用且无网络请求；不新增 SDK/服务端；诊断不得上传或写正文。 |
+
+> 注：D7 的续集任务组当前未实现，也没有对应 issue；在立项/实现前，不得写成已提供或已排期。
 
 ## v1 冻结口径（非 D 编号）
 

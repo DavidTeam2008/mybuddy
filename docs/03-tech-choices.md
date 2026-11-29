@@ -2,9 +2,10 @@
 
 > Status: current
 > Provenance: mybuddy@c3d21c3
+> Known conflicts: #108, #111
 
 > 记录**现在采用的方案、理由和边界**，不是早期设计稿。
-> 架构细节见 [`02-architecture.md`](02-architecture.md)，问题与排期见 [`04-roadmap.md`](04-roadmap.md)。
+> 架构细节见 [`02-architecture.md`](02-architecture.md)，问题与优先级见 [`04-roadmap.md`](04-roadmap.md)；状态与验收记录以对应 GitHub issue 为准。
 
 ## 0. 约束
 
@@ -26,9 +27,9 @@
 | 状态 | `@Observable` + `@MainActor` | `ObservableObject` + Combine | 更新粒度细，少一层 `objectWillChange` |
 | 并发 | Swift 6 严格并发 + `actor` | 自由 GCD / delegate 拼盘 | 音频/识别必须离开主线程且可取消 |
 | 听写 | `SpeechAnalyzer` + `SpeechTranscriber` | `SFSpeechRecognizer` | 端侧、远场、长时；旧 API 默认可上云 |
-| 多语并行 | 最多两路 transcriber | 每语言一路 / 运行中热切单路 | 双路覆盖面对面双向；资源上限内可降级 |
+| 多语并行 | 最多两路 transcriber | 每语言一路 / 运行中自动热切单路 | 自动模式的双路覆盖面对面双向；手动模式按被点选侧单路；资源上限内可降级 |
 | 切句 | `SpeechDetector` + 1100 ms 静音 + final 保持 | 只靠 `isFinal` | 对话需要可预期句边界 |
-| 语种判定 | 双路脚本融合 + assembler 纯度门禁 | 单独 LID 模型 / 用户按钮选说话人 | 已在算，延迟低；按钮破坏产品承诺 |
+| 语种判定 | 手动模式由用户点选说话侧；自动模式用双路脚本融合 + assembler 纯度门禁 | 单独 LID 模型；运行中自动热切单路 | 手动是默认（D13），字幕固定送听者侧；自动模式是备选，只在双路可用时按识别语种路由 |
 | 翻译 | `Translation.framework` | 云翻译 / 端侧 LLM | 离线、无密钥、与系统翻译包共享 |
 | TTS | `AVSpeechSynthesizer` | 云 TTS / 自训模型 | 系统离线、六语有声、工程成本低 |
 | 朗读策略 | 仅耳机类路由；从句级 | 外放朗读 / 逐 volatile 读 | 外放会回灌麦克风；读半句体验差 |
@@ -54,12 +55,13 @@
 
 | 模块 | 听写路数 | 原因 |
 | --- | --- | --- |
-| 面对面 | 2（用户语言 + 对方语言） | 识别语种就是路由键 |
+| 面对面（手动，默认） | 1（被点选说话侧） | D13 默认；字幕固定送听者侧，不跑 `LanguageRouter` |
+| 面对面（自动，备选） | 2（用户语言 + 对方语言） | 识别语种就是路由键 |
 | 同声传译 | 1（源语言） | 方向由用户定；第二路会把旁路语言写进字幕 |
 | 会议单语 | 1（记录语言） | 现场只有一个主声源 |
 | 会议多语 | 2（我看的语言 + 默认对侧） | 允许中英混说，每行标实际语种 |
 
-双路不是无条件成功：命中 `insufficientResources` / `tooManyAssetLocalesAllocated` 时逐个丢弃 locale，仍失败退单路。这是明确的兼容路径，不是隐藏行为。
+自动模式的双路不是无条件成功：命中 `insufficientResources` / `tooManyAssetLocalesAllocated` 时逐个丢弃 locale，仍失败退单路。这是明确的兼容路径，不是隐藏行为。
 
 ### 2.3 切句
 
@@ -73,7 +75,7 @@
 | 方案 | 不选原因 |
 | --- | --- |
 | 单独端侧 LID | 额外模型、额外延迟；双路脚本融合已够用 |
-| 运行中热切单个 recognizer | 会丢当前句；双路更适合中英插话 |
+| 运行中自动热切单个 recognizer | 会丢当前句；自动模式用双路更适合中英插话，手动模式由用户显式换边（D13） |
 | `DictationTranscriber` | 偏听写/标点，实时对话字幕用 `SpeechTranscriber` 更合适 |
 | 打开 `ignoresResourceLimits` | 失败不可预测，不作为默认 |
 
@@ -121,7 +123,7 @@
 
 - 系统离线合成，六种语言都有系统 voice；不引入第三方 TTS。
 - 只读**已经 final 的从句**；volatile 不读，运行时不可达的 volatile 分支在 v1 删除。
-- `speechSettleDelay = `speechSettleDelay`` 合并 ASR 尾修；TTS 队列硬上限，超限先丢短确认语，再丢最旧任务。
+- `speechSettleDelay`（见 [`02-architecture.md`](02-architecture.md)）合并 ASR 尾修；TTS 队列硬上限与淘汰规则见 [`decisions.md`](decisions.md)。
 - 语速以 `default * 1.28` 为基线（上限钳制）；设置 `prefersAssistiveTechnologySettings` 尊重辅助技术。
 - 无对应 voice → 关闭读出，字幕继续；不静默 fallback 成英语。
 
@@ -220,7 +222,7 @@
 ## 9. 测试与性能
 
 - 单元：Swift Testing；协议注入使 VM 可用假引擎/假 store/假合成器；`TaskStoreV2` 失败路径用 `ScriptedTaskStore`；数量以当前测试结果为准。
-- UI：XCUITest，4 个；模拟器无 `SpeechTranscriber` 时语音用例 skip 是正确行为。
+- UI：XCUITest；数量与 skip 见 [`verification.md`](verification.md)。模拟器无 `SpeechTranscriber` 时语音用例会 skip，skip 不是通过。
 - 真机：语音/翻译/TTS/持久化必须真机验证；原 harness 脚本未随提取保留。
 - 启动优化：已暂停。`AppLaunchTracker` + `EarlyLaunchMark` 保留口径；`Order/App.order` 是 Release 二进制重排生成物，禁止手写，收益在当前包体下不可测量。
 

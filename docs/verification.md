@@ -8,20 +8,20 @@
 
 | Metric | Value | How measured |
 | --- | --- | --- |
-| Unit tests | 576 个单测 | `rg -c '@Test' DuiyiTests` summed per file |
+| Unit tests | 575 个单测（`@Test` 声明；参数化展开 610 个用例） | `rg -c '^\s*@Test\b' DuiyiTests -g '*.swift'` summed per file; runner prints logical/expanded |
 | UI tests | 13 个 UI | `rg -c 'func test' DuiyiUITests` summed per file |
 | Tooling tests | Python stdlib tests under `tools/tests/` (2 files at baseline) | `tools/test-tools.sh` |
 | Third-party dependencies | 0 | no package manager manifest; system frameworks only |
 
-Historical journal entries that still say 575/610 unit or 4 UI predate this baseline and are not current counts; `DOC013` compares this page's numbers with the `tests.unit`/`tests.ui` probes in [`../tools/doc-facts.json`](../tools/doc-facts.json) and fails on drift. All code constants and conflict probes are cross-checked in [`invariants.tsv`](invariants.tsv).
+The archived journal and research snapshots record 575 logical / 610 expanded unit cases at this baseline; those are the current declaration and case counts, not stale. `DOC013` compares this page's `tests.unit`/`tests.ui` probes in [`../tools/doc-facts.json`](../tools/doc-facts.json) and fails on drift. All code constants and conflict probes are cross-checked in [`invariants.tsv`](invariants.tsv).
 
 ## Matrix
 
 | Surface | Command / entry | Expected result |
 | --- | --- | --- |
 | Build | `xcodebuild -project Duiyi.xcodeproj -scheme Duiyi -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build` | exit 0 |
-| Unit tests | `tools/test-unit.sh` | 576 pass; known simulator speech skips are not failures |
-| UI tests | `tools/test-ui.sh` | 13 pass; no new skip |
+| Unit tests | `tools/test-unit.sh` | 575 logical / 610 expanded pass; no skip allowed |
+| UI tests | `tools/test-ui.sh` | 12 pass + 1 known simulator speech skip; any other skip fails |
 | Tools | `tools/test-tools.sh` | all Python tooling tests pass |
 | Static | `tools/check-static.sh` | exit 0 on a clean tree |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |
@@ -37,7 +37,7 @@ These flags are operator contracts for fixture/mic A/B runs; they have no produc
 | `-duiyi.fixtureModule` | `tools/fixture-run.sh`, `Duiyi/App/DebugAudioFixture.swift` |
 | `-duiyi.fixtureUserLanguage` | `tools/fixture-run.sh`, `Duiyi/App/DebugAudioFixture.swift` |
 | `-duiyi.fixturePeerLanguage` | `tools/fixture-run.sh`, `Duiyi/App/DebugAudioFixture.swift` |
-| `-duiyi.micABSettleSeconds` | `tools/mic-ab-run.sh`, `Duiyi/App/DebugMicABRun.swift` |
+| `-duiyi.micABSettleSeconds` | `Duiyi/App/DebugMicABRun.swift` (the script uses the default 4 s) |
 | `-duiyi.asrContextTerms` | `Duiyi/Services/Speech/BilingualSpeechEngine.swift` |
 
 ## Device baseline
