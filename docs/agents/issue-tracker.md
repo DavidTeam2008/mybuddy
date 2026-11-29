@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-GitHub issues are the only work queue for this repo. Requirements live in `docs/specs/`; proposed behavior changes live in `docs/changes/`. Use the `gh` CLI for issue operations.
+Queue policy: [`../work-queue.md`](../work-queue.md). Requirements live in `docs/specs/`; proposed behavior changes live in `docs/changes/`. Use the `gh` CLI for issue operations.
 
 ## Conventions
 

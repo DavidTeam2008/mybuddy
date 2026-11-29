@@ -115,7 +115,7 @@ SOLE_SOURCE_ALLOWED = {
 }
 FACT_HOME_FILES = {
     "docs/01-product-design.md", "docs/02-architecture.md", "docs/03-tech-choices.md",
-    "docs/04-roadmap.md", "docs/05-architecture-backlog.md", "docs/decisions.md",
+    "docs/04-roadmap.md", "docs/decisions.md",
     "docs/verification.md",
 }
 EVIDENCE_FILES = {"docs/case-startup-performance.md"}

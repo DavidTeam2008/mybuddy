@@ -13,11 +13,10 @@
 | Current user-observable behavior | [`01-product-design.md`](01-product-design.md) | module `AGENTS.md`, issues |
 | Implementation mechanism or an invisible threshold | [`02-architecture.md`](02-architecture.md) | module `AGENTS.md` body, `01` |
 | Framework choice or rejected alternative | [`03-tech-choices.md`](03-tech-choices.md) | `01`, issues |
-| Theme/priority view (now/next/later) | [`04-roadmap.md`](04-roadmap.md) | issue status, `05` |
-| Candidate idea not yet selected | [`05-architecture-backlog.md`](05-architecture-backlog.md) | roadmap status |
+| Theme/priority view (now/next/later) | [`04-roadmap.md`](04-roadmap.md) | issue status |
 | A capability contract with scenarios | [`specs/<capability>.md`](specs/) | issue body, module `AGENTS.md` |
 | A proposed behavior change | [`changes/<id>/`](changes/) | a second plan file |
-| Work to do, in progress or done | a GitHub issue | roadmap status, `05`, research, `work-queue.md` |
+| Work to do, in progress or done | a GitHub issue | roadmap status, research, `work-queue.md` |
 | Durable answer to a research question | `research/<topic>-YYYY-MM-DD.md` | live docs, roadmap |
 | One investigation, bug or root cause | `research/<topic>-YYYY-MM-DD.md` (record header) | live docs, a next-step table |
 | Operational how-to | [`agents/<topic>.md`](agents/) | `01`/`02` |
@@ -26,7 +25,7 @@
 
 ## 2. Required headers
 
-Fact-home docs only: `01`–`05`, `decisions.md`, `verification.md`, `research/startup-performance-case.md`, `GLOSSARY.md`, `specs/*.md`, `changes/**/*.md`, `research/*.md`, `archive/*.md`. Router, indexes and module `AGENTS.md` carry no status header; templates are examples and are exempt from the header rule.
+Fact-home docs only: `01`–`04`, `decisions.md`, `verification.md`, `research/startup-performance-case.md`, `GLOSSARY.md`, `specs/*.md`, `changes/**/*.md`, `research/*.md`, `archive/*.md`. Router, indexes and module `AGENTS.md` carry no status header; templates are examples and are exempt from the header rule.
 
 - Fact home: `> Status: current | snapshot | draft | imported | superseded | archived` and `> Provenance: mybuddy@<sha>; parent@<sha>:<path>`; optional `> Verified: YYYY-MM-DD` and `> Known conflicts: #N`.
 - Research: the same plus `> Date: YYYY-MM-DD`, `> Class: durable | snapshot`, `> Question: <one question>`, `> Confidence: confirmed | hypothesis | unverified`, `> Evidence: portable | local-only`.
@@ -64,12 +63,11 @@ Archive:
 
 ## 4. Evidence rules
 
-- Evidence answers one question; it is not a plan. No owner/priority/next-step tables.
+- Evidence answers one question; it is not a plan. No owner/priority/next-step tables; queue role: [`work-queue.md`](work-queue.md).
 - State the confidence layer in the header and in each conclusion: `confirmed` (reproduced or code-confirmed), `hypothesis` (plausible, untested), `unverified` (not run).
 - A/B claims state fixture, build, interleaving, sample size, metric and limits; one sample is not causal. Single ASR/translation noise is never written as cause.
 - Raw evidence goes to `.device-state/<topic>/`; commit only redacted conclusions, commands and paths.
 - A record is complete only with: symptom, repro command, evidence path/run ID/commit/device, root-cause layers, excluded items, fix and rollback/flag, residual risk, do-not list.
-- Research must not carry a “next steps” table; file a queue issue and link it.
 
 ## 5. Links, format and provenance
 
@@ -82,9 +80,8 @@ Archive:
 ## 6. New, moved, retired docs
 
 - New: choose the layer, add the header, register in [`README.md`](README.md) or the layer README, then run the checker.
-- Move: keep a three-line redirect stub at the old path for one migration phase: `> Moved: [new path](...). This stub is removed after migration.` No content copy.
+- Move: update every inbound link; keep a redirect stub only when immutable archived content names the old path. A permanent stub is recorded in [`archive/README.md`](archive/README.md). No content copy.
 - Retire: move to `archive/`, add reason and `Superseded by` to [`archive/README.md`](archive/README.md), update inbound links.
-- A moved case study keeps D1’s link valid until the stub is removed in Phase 5.
 
 ## 7. Verification
 

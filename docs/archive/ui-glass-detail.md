@@ -1,9 +1,12 @@
 # 任务详情页系统 chrome（#61）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: per-ticket Liquid Glass record superseded by the secondary-page final acceptance
+> Superseded by: [../research/ui-secondary-final-audit.md](../research/ui-secondary-final-audit.md)
 > Question: Does the task-detail system chrome meet the #61 acceptance criteria?
 > Confidence: confirmed
 > Evidence: local-only

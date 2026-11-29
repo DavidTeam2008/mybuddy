@@ -34,7 +34,7 @@ No issue is currently parked in Later. Work is opened as an issue before it appe
 
 ## Deferred (not filed)
 
-Unfiled candidates are not queued. C## remains only in the [`05-architecture-backlog.md`](05-architecture-backlog.md) historical snapshot; promote one only by opening an issue.
+Unfiled candidates are not queued. C## remains only in the archived [`05-architecture-backlog.md`](archive/05-architecture-backlog.md) snapshot; promotion rule: [`work-queue.md`](work-queue.md).
 
 ## History
 

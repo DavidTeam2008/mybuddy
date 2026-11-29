@@ -1,9 +1,12 @@
 # 历史页系统 chrome（#60）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: per-ticket Liquid Glass record superseded by the secondary-page final acceptance
+> Superseded by: [../research/ui-secondary-final-audit.md](../research/ui-secondary-final-audit.md)
 > Question: Does the history system chrome meet the #60 acceptance criteria?
 > Confidence: confirmed
 > Evidence: local-only
@@ -19,7 +22,7 @@
 
 ## 验证
 
-- 截图：`docs/research/ui-glass-history/history-light.png`、`history-dark.png`（大标题、玻璃 toolbar、不透明 chips）。
+- 截图：`docs/archive/ui-glass-history/history-light.png`、`history-dark.png`（大标题、玻璃 toolbar、不透明 chips）。
 - 全量单测/静态/UI 结果见 PR。
 - 共享 toolbar：本票落地大标题 + 首页的 `HistoryToolbar`；详情变体随 #61 落地（避免先提交未使用的代码）。
 

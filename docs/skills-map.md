@@ -15,7 +15,7 @@
 | `record-change` (repo skill) | GitHub issue + `docs/changes/templates/` | `docs/changes/<id>/` + delta spec | issue is planning; `docs/specs` is the contract; never copy the issue body |
 | `archive-change` (repo skill) | completed `docs/changes/<id>/` + issue evidence | `docs/changes/archive/<id>/` + manifest + merged spec | archive only after tasks/evidence; does not commit or close |
 | `implement-spec` | `docs/changes/<id>/tasks.md` | code + checked tasks + evidence | one checkbox per task; no second status source |
-| `to-tickets` | `docs/04` view, `docs/05` candidates, specs | GitHub issues | GitHub issues are the queue |
+| `to-tickets` | `docs/04` view, specs | GitHub issues | GitHub issues are the queue |
 | `triage` | open issues, [`agents/triage-labels.md`](agents/triage-labels.md) | labels on issues | label strings are the five canonical roles |
 | `wayfinder` | map issue + [`agents/issue-tracker.md`](agents/issue-tracker.md) | sub-issues, blockers, claims | issues remain the queue; no local map file |
 | `pr` | issue, spec/change, evidence | PR body links | do not copy acceptance criteria into the PR |

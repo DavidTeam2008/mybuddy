@@ -1,7 +1,7 @@
 # Changes
 
 > Layer index. Docs map: [`../README.md`](../README.md); rules: [`../AGENTS.md`](../AGENTS.md) §3.
-> A change is a plan attached to exactly one GitHub issue. It is not a queue, a status ledger or a second spec home.
+> A change is a plan attached to exactly one GitHub issue. Queue/status role: [`../work-queue.md`](../work-queue.md); it is not a second spec home.
 
 ## Lifecycle
 

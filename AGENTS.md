@@ -20,7 +20,7 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | change product behavior / requirements | [`docs/01-product-design.md`](docs/01-product-design.md) → [`docs/specs/README.md`](docs/specs/README.md) → [`docs/changes/README.md`](docs/changes/README.md) → run `/record-change #N` after `/to-spec` when behavior changes |
 | change architecture | [`docs/02-architecture.md`](docs/02-architecture.md) → nearest module `AGENTS.md` |
 | know why a choice was made | [`docs/03-tech-choices.md`](docs/03-tech-choices.md) → [`docs/decisions.md`](docs/decisions.md) |
-| find / claim work | GitHub issues (`gh issue list --state open`) — the only queue; [`docs/04-roadmap.md`](docs/04-roadmap.md) is a now/next view |
+| find / claim work | GitHub issues (`gh issue list --state open`) — queue policy and claim rule: [`docs/work-queue.md`](docs/work-queue.md); [`docs/04-roadmap.md`](docs/04-roadmap.md) is a now/next view |
 | investigate a bug / research | [`docs/agents/device-testing.md`](docs/agents/device-testing.md) → [`docs/AGENTS.md`](docs/AGENTS.md) §4 → [`docs/research/README.md`](docs/research/README.md) → write `docs/research/<topic>-YYYY-MM-DD.md` |
 | read pre-extraction history | [Provenance boundary](#provenance-boundary) below; parent repo is read-only |
 
@@ -29,20 +29,17 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | Layer | Only home | Must not be restated in |
 | --- | --- | --- |
 | Router | `AGENTS.md` → `docs/README.md` → `docs/AGENTS.md` | any other doc |
-| Live truth | `docs/01`–`05`, `docs/decisions.md`, `GLOSSARY.md` | module `AGENTS.md`, issues |
+| Live truth | `docs/01`–`04`, `docs/decisions.md`, `GLOSSARY.md` | module `AGENTS.md`, issues |
 | Requirements | `docs/specs/`, `docs/changes/` | issue bodies, module `AGENTS.md` |
 | Evidence | `docs/research/`, `docs/archive/` | live docs, roadmap |
-| Work queue | GitHub issues | roadmap, `docs/05`, change `tasks.md` |
+| Work queue | GitHub issues | roadmap, change `tasks.md` |
 
 The fact-by-fact ownership matrix is written once in [`docs/ownership-matrix.tsv`](docs/ownership-matrix.tsv) and summarized in [`docs/README.md`](docs/README.md); do not copy it here.
 Module contracts: [`Duiyi/Features/AGENTS.md`](Duiyi/Features/AGENTS.md), [`Duiyi/Services/AGENTS.md`](Duiyi/Services/AGENTS.md), [`DuiyiTests/AGENTS.md`](DuiyiTests/AGENTS.md), [`DuiyiUITests/AGENTS.md`](DuiyiUITests/AGENTS.md) — incremental rules only; they link `docs/02`, never restate it.
 
 ## One work queue
 
-GitHub issues in `DavidTeam2008/mybuddy` are the only queue: status, priority, assignment, blockers.
-`docs/04-roadmap.md` is a now/next/later view that links open issues; `docs/05` is a historical snapshot, not a queue.
-A change under `docs/changes/<id>/` is a plan attached to one issue; its `tasks.md` is not a queue.
-Research or evidence may recommend work; they must not carry owner/status next steps — file an issue and link it.
+Queue policy, claim rule and artifact roles: [`docs/work-queue.md`](docs/work-queue.md).
 
 ## Provenance boundary
 

@@ -2,6 +2,11 @@
 
 > Status: snapshot
 > Provenance: mybuddy@c3d21c3
+> Date: 2026-11-27
+> Class: snapshot
+> Question: How should face-to-face manual turn-taking select and switch the active speaker?
+> Confidence: unverified
+> Evidence: portable
 
 > 状态：已实现（2026-11-27，PR #92；待真机）。触发：面对面自动语种路由在真实对话里仍会出现串音、错误分侧和双路故障；单路 A/B 已证明单语言识别足以对齐同传。产品决定：**手动模式作为默认，自动模式作为备选**。
 >

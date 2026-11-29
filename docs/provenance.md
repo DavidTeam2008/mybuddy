@@ -16,7 +16,7 @@
 - The parent is the sibling clone `../realtimeTranslatorOptimize`, or the path in `$PARENT_REPO`; it is read-only context.
 - `parent@4e23e69` is the parent HEAD at design time. The `v1.1.0` tag is the extraction snapshot and is **9 commits behind** that HEAD; never write “parent HEAD v1.1.0”.
 - Parent-only commits referenced by the startup case study: `64c70d7` (2026-09-23), `a24038d`, `1b2206d` (2026-09-24) [parent]. They exist in the parent repo, not here.
-- `37f0a50` (P1-1 code review fixes, 2026-11-24) exists in **this** repo; `04` and `05` references to it are valid and must not be “fixed” as dangling.
+- `37f0a50` (P1-1 code review fixes, 2026-11-24) exists in **this** repo; the archived `05` reference to it is valid and must not be “fixed” as dangling.
 
 ## Rules
 
@@ -26,10 +26,6 @@
 - Absolute local paths (`/Users/...`, `/home/...`, drive letters) must not appear in tracked docs. Local evidence lives under `.device-state/` and is written `local-evidence:<relative>` or `.device-state/<topic>/...`; it is never portable proof.
 - D-B*/D-AI* are parent governance decisions. `docs/decisions.md` keeps only a one-line pointer to `parent@4e23e69:docs/decisions.md`; if one still constrains product behavior, promote it to a new D# instead of redefining it silently.
 - Do not copy parent harness material, L0/L1/L2, receipts, `delivery_check` or `evidence_chain` unless a new D# adopts it.
-
-## Former migration debt (resolved)
-
-Phase 4 annotated the remaining pre-extraction dates and parent commits in the archived roadmap journal, the 05 snapshot, the moved startup case study, and the device-testing/segmentation evidence. `DOC008` now reports zero findings; the annotations are the portable replacement for the earlier local-only history.
 
 ## Verification
 

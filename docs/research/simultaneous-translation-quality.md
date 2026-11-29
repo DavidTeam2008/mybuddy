@@ -10,7 +10,7 @@
 
 > 日期：2026-11-25。对照材料：用户 iPhone 同传导出（2026-11-25 08:58–10:13，English → 中文，175 条）；TED 官方 transcript（Lauren Weinstein, *Don't believe everything you think*, TEDxPaloAlto）。代码基线：`main` = `0b1c626`（Xcode 27.1 / iOS 27.1 SDK）。逐条对照数据与脚本留在本机 `.device-state/simultaneous-comparison.md`，未入库。
 >
-> 落地状态（2026-11-26）：P0-2b 合并前缀 final → #70 / PR #73；P0-2 final 权威 → #71 / PR #74；P0-3 U+FFFD 完整性闸门 → #72 / PR #75；P0-5 trusted locale → PR #77；P0-4 停止 finalize/drain → PR #78；P0-1 outbound 无损队列 → PR #79；P1-2 稳定单元 preview → PR #82（#80 因基线分支删除自动关闭，内容相同）；P0-6a 结束竞态回填 → PR #81；P1-4a 每任务诊断 + P1-1 range-aware 组装 → PR #84（merge `1cc8df6`）。**剩余**：P1-4b 设备回放因环境人声暂停（未验证）、P1-3 ASR 精度 A/B（未开始，等同一夹具）、P0-6b 重试/可见状态（未开始）；P1-5/其余 P2 暂缓。
+> 验收与设备验证跟踪：GitHub issues #95–#100、#102–#105；本页只记录 2026-11-25 的调研结论。
 
 ## 0. 结论
 
@@ -21,7 +21,7 @@
 5. **乱码不是 App 代码产生的**：全仓没有 lossy decode、字节切片或构造 U+FFFD 的路径；导出是合法 UTF-8，两个替换字符是“存进去的数据”。最可能是框架结果（优先怀疑 `TranslationSession.Response.targetText`，其次是 ASR）在流式边界损坏，而管线没有完整性闸门，且“更短的干净 final 可能被丢弃/拒绝”，于是坏 preview 被永久保留。需要打点确认到层。
 6. **还有几条“丢句/丢译文”的代码级风险（本次导出未成为主因，但违反无损要求）**：单个 `outboundJob` 槽位 + 单个防抖任务会在 host 读取前覆盖 final；`stop()` 直接 `cancelAndFinishNow()`，从不 finalize analyzer，暂停/结束/切模块/进后台会丢掉最后一句；单语种同传仍走脚本纯度门，含一个汉字或纯数字的英文结果会被整句丢弃；翻译失败与结束任务竞态没有重试/回填。
 7. **iPhone 13 没有 Apple 智能**：`.highFidelity` 翻译与 Foundation Models 后编辑在参考机上不可用（框架会回退），不能作为本次问题的解；P0/P1 的确定性改进必须能在 iPhone 13 上生效。
-8. **建议执行顺序**：P0-2b（合并重复 final）→ P0-2（final 权威）→ P0-3（U+FFFD 闸门）→ P1-2（按稳定单元翻译）→ P1-3（ASR 精度选项）→ P1-1（range-aware 组装）→ P0-1/P0-4/P0-5/P0-6（其余丢译文路径）→ P2 实验。前三项小、可单测、直接打击这次测到的错误。
+8. **修复范围**：分句/final 权威、U+FFFD 完整性闸门、无损交付队列与 ASR 精度选项；后续验收与设备验证由 GitHub issues #95–#100、#102–#105 跟踪。
 
 ## 1. 对照结果
 
@@ -155,7 +155,7 @@ e9 a9 9a   ef bf bd   ef bf bd   e7 84 b6
 
 这些路径在本次 TED 导出中没有成为主因（源文覆盖 99.12%，也没有空译行），但它们直接违反“不丢句/不漏翻译”，必须作为正确性项修复。
 
-> 2026-11-26：脚本纯度门（P0-5）、停止/结束/新建任务以及 `resetPipelineKeepingStream`/`restartSingle` 的 finalize+drain（P0-4）、单槽 outbound（P0-1：有界有序队列 + 每句防抖 + sequence/去重）、结束竞态的迟到 final 回填（P0-6a）已修；翻译失败重试与可见状态（P0-6b）仍未修，排在 P1-4 之后。
+> 验收与设备验证跟踪：GitHub issues #95–#100、#102–#105；本节只保留代码级风险与排除项。
 
 ### 2.4 U+FFFD
 
@@ -184,11 +184,11 @@ e9 a9 9a   ef bf bd   ef bf bd   e7 84 b6
 
 实现上建议用一个纯 Swift 的 `UtteranceTranslationLedger`（按 utteranceID 记录 phase、最新 final sequence、已应用的 final sequence、失败原因），而不是把这些状态散落在 VM、pipeline、projection 三处。
 
-## 4. 方案（按执行顺序）
+## 4. 方案与设计依据
 
-### 第一批：P0 正确性（小改动、可单测）
+### A. final 权威、断句与完整性
 
-**P0-2b. 合并静音前缀重复 final（先做）**
+**P0-2b. 合并静音前缀重复 final**
 
 - `UtteranceAssembler` 保留最近一条 final 的 `utteranceID + text`（按语言，短窗口如 3 s）；新 final 是它的前缀扩展/refinement 时复用同一 ID，发布完整文本的 final 修订，而不是新开一行。
 - 投影与存储都按 ID upsert（`CaptionProjection.ingest`、`SwiftDataTaskStore.append`），文字稿只留一行；完整 final 重新翻译，final 覆盖前缀译文。
@@ -209,31 +209,37 @@ e9 a9 9a   ef bf bd   ef bf bd   e7 84 b6
 - 日志：阶段、job/utterance ID、源/目标长度、U+FFFD 数、`Response.sourceLanguage`/`targetLanguage`、策略、是否接受；正文用 `.private` 或 DEBUG-only。
 - 单测：注入坏译文 → pane/transcript/导出均无 U+FFFD；重试与永久失败路径；合法中文不误杀。
 
-### 第二批：P1 保真与连续性
+### B. 保真与连续性
 
 **P1-2. 翻译稳定单元，而不是词片段**
 
-- **状态（2026-11-26）**：已实现 preview 门控于 PR #82（原 #80 因基线分支删除自动关闭）。`TranslationTrigger.action(for:language:)` 三选一：句末/从句标点（含仅看末字符时的 ASCII `.`；`ClauseSplitter` 本身不加 `.`，避免 TTS 小数分割）→ `.sendNow`；≥4 estimated words（英文按词数，越南语按音节/2，中/日/韩按脚本字符/2，泰语按字符/3）→ `.debounce`（沿用各 feature 的 40/90 ms，voiceOut 25/50 ms）；更短 → `.drop`，不形成 job。首包的有用 preview 过去立即发送，现在也走首包防抖；final 仍旁路。未做 `15:28` 的尾部补全（需要 range/volatile 尾部信息，归 P1-1）。单测覆盖三态、丢弃与短修订取消 pending preview；真机未验证，`有害断句 ≤2%` 指标不能由 preview 门控单独达成，仍需 P1-4 夹具 + P1-1。已知边界：末字符 `.` 会把 `Dr.`/`U.S.`/`3.` 之类当成稳定边界而提前 preview；只影响 preview 的额外成本，final 仍是整句权威，精确判定留 P1-1 的 range/标点组装。
-- **真机手动步骤（待设备）**：iPhone 13 同传英→中；先说 2–3 个词后停顿，断言没有新增片段译文；继续说满 ≥4 词，断言首包防抖后出现译文、final 随后覆盖；说 `OK.` 这类句末标点短句，断言立即出现译文；结束任务后确认 final 完整。无法操作设备时保留单测证据并记录原因。
+- 跟踪：GitHub issue #98。
+
 - final 是权威路径；preview 只在“足够有用”时发（完整从句/≥4–6 个英文词），2 个词的片段不翻译；长句可发从句级 preview，但标记为 preview，final 全句重译并覆盖。
 - 保留句末标点（`.?!。？！`）作为稳定边界；逗号只用于 preview/TTS 分句。不要为“实时感”无限提高频率（roadmap 明确不做）。
 - 对 15:28 这类“静音 final 丢尾巴”，优先用后续 volatile/final 的尾部补全再翻译，而不是全局延迟端点。
 - 指标：有害断句 ≤2% 行；final p95 ≤3 s、覆盖率 ≥99%（`docs/decisions.md:45`）。
+- 已知边界：末字符 `.` 会把 `Dr.`/`U.S.`/`3.` 当成稳定边界而提前 preview；只影响 preview 的额外成本，final 仍是整句权威，精确判定留 P1-1。
+- `有害断句 ≤2%` 不能由 preview 门控单独达成，仍需 P1-4 夹具 + P1-1。
 
 **P1-3. ASR 精度选项（在延迟预算内）**
 
-- **状态（2026-11-26）**：未开始。等 P1-4b 的同一段夹具与诊断数据，先做 `.fastResults` 去留 A/B；`AnalysisContext.contextualStrings` 与 `transcriptionConfidence` 只作为诊断/候选，不因低置信度丢 final。改 ASR 选项前先确认 P1-4b 的源文覆盖、重复 final 与 final 延迟基线。
+- 跟踪：GitHub issue #104。
+
 - A/B 去掉 `.fastResults`（保留 `.volatileResults`）；用 `AnalysisContext.contextualStrings` 提示人名/术语；`transcriptionConfidence` 只做诊断，不因低置信度丢 final。`.etiquetteReplacements` 是否保留按“逐字保真”产品口径决定。
 - 现实上限：本次 ASR 错误多是合法词替换（`shared→Sheer`、`past→pastor`），这些不会被 contextual strings 或更慢的 ASR 稳定修复，需要上下文修复（P2-1）或翻译模型本身带上下文。
 
 **P1-1. Range-aware ASR 组装**
 
-- **状态（2026-11-26，已实现于 PR #84 / merge `1cc8df6`，待真机）**：`UtteranceAssembler` 新增 range-aware `ingest`：每个 `SpeechTranscriber.Result` 以 `(text, range, isFinal)` 进入；当前行 = 已 final 的 phrase 前缀 + 开放 range 的 volatile 尾部，range 连续性决定“续上一条”，句末标点（`.?!。？！`）决定换行；range 间隔 >0.75 s（volatile 或 final）也开新行。空 volatile 撤销开放尾部：有 final 前缀时回退并发 final revision（投影才能覆盖已 settled 行）；无前缀时无法清空旧行，记录为已知限制。`range`/`resultsFinalizationTime` 只在引擎消费处读取并写诊断，文本启发式路径仅为无 range 的兼容/测试保留。静音时引擎先 `analyzer.finalize(through: nil)` 并等待 350 ms，转写器自己的 final 优先；超时才合成 final 并标 synthetic。合成/迟到 final 按 range 重叠匹配最近关闭的行（最多 8 行，不设时间窗）并复用 `Utterance.id`（`isRevision`）；迟到 final 只覆盖其 range：在该 range 内文本权威（即使比合成猜测短），并与该行已 final 的 phrase 前缀合并，不能把整行缩成最后一个 phrase（2026-11-27 回归修复）。同一轮还修了两条同源路径：① 下一个不同 range 的 phrase/ final 到达时，旧的开放 volatile 先并入已定稿 phrase（Apple 不保证 volatile 会重发 final；旧代码直接丢弃，导致连续短句只剩最后一句）；② 源短语剥离开头的续句标点（`,..`、`...`）、4+ 连续点折叠为 `...`，译文在 `TranslationPipeline.accept` 按目标语言规范省略号（中文/日文 `……`），并修正句末标点后跨 phrase 拼接缺空格。③ 真机第二轮又修：final 只在 range 覆盖原 phrase 时替换文本；更窄的 final 不截断，覆盖但丢掉原文本一半以上的 final 按截断处理保留更全的 volatile；纯标点结果忽略（避免 `.` 行和替换开放 volatile）；关闭行后被扩展 range 的 late volatile，或文本不含旧 tail 的 late final，在新行为空或当前行 range 重叠时开/续新行（暂停恢复第一句）。D8 不变：ID 仍由 assembler 独占；dual-locale 的脚本纯度、抢占、crosstalk hold 与 greeting name-swap 保持（name-swap 不登记为可修订 range）。final 去重签名加入 utterance ID，同一句在新行重复时不会被丢弃。单测覆盖 volatile 增长、连续 final 合并、标点换行、空 volatile 撤销、静音后迟到 final 复用/覆盖更短、range 间隔、中英拼接空格、strict 串音与 name swap；2026-11-27 iPhone 13 同传英→中真机复测通过（包含暂停恢复、首句结算、标点显示）。同日面对面回归又补一条：尾随 ASCII 省略号（2+ `.`）是续句标记，不再触发换行；同一行后续 phrase 接入时去掉省略号并按正常词距拼接（不硬拼缺失音节的片段）。
+- 跟踪：GitHub issue #100。
+
 - 这是比 P0-2b 更彻底的方案，但改动共享 assembler（Conversation/Meeting 也用），必须保持 D8 与现有 crosstalk 行为。
+- 已知限制：没有已 final 前缀时，空 volatile 无法清空旧行；name-swap 不登记为可修订 range；迟到 final 按 range 匹配最近 8 行，不设时间窗。
 
 **P1-4. 诊断与 TED 离线夹具**
 
-- **状态（2026-11-26，P1-4a 已实现于 PR #84 / merge `1cc8df6`，P1-4b 未完成）**：`DiagnosticsRecorder`（Services）提供每任务有界 ring buffer（默认 4096 事件）+ 增量聚合 + DEBUG JSON 导出；`TaskLifecycle` 在任务开始/恢复/结束时 begin/end 会话，结束后的迟到事件仍写入最近任务；同一活动任务重复 bootstrap/restore 不重置缓冲。ASR 事件在 `BilingualSpeechEngine` 消费 `SpeechTranscriber.Result` 处记录 language、`range.start/duration`、`resultsFinalizationTime`、text 长度、isFinal、synthetic、脚本不匹配、accepted/published、utterance/revision；合成 final 标 synthetic。翻译事件由 `TranslationPipeline` 记录 submit（含 sequence/isFinal/源目标/长度/策略/text hash）与 apply（applied/原因/U+FFFD/提交→应用延迟），`TranslationJobPump` 记录 Response 语言、translated 长度、U+FFFD、重试次数与失败类；聚合 settled 数、final job 数、final 应用数、永久失败数、被拒损坏数。JSON 只含 ID/长度/语言/时间/失败类/版本元数据，不含正文；设置页 `#if DEBUG` 的「导出诊断 JSON」写入 Documents 并走 ShareLink，不上传。单测覆盖计数、ring 淘汰、会话保留、语言字段、延迟、拒收原因与 JSON。**P1-4b 未执行**：真机已安装 Debug 构建并成功创建任务，但设备麦克风持续收到房间人声（回放前即出现无关英文行），会污染夹具指标；已暂停听写并保留任务，环境静音后需重新新建任务回放。手动步骤：① Mac 生成 13 分钟 TTS 夹具（cue 132–331，195 句，110 个 ≥1.1 s 间隔）并通过扬声器回放；② iPhone 13 同传英→中新建任务开始聆听，整段回放后结束任务；③ 设置 → 导出诊断 JSON，`devicectl` 拷出；④ 用诊断事件统计重复 final、settled/final 应用、U+FFFD 与 final 延迟，并与 `.device-state/simultaneous-comparison.md` 对照。
+- 跟踪：GitHub issues #102（P1-4a）和 #103（P1-4b）。
+
 - 用同一段 TED 音频（或可授权夹具）回放真机 → 导出 → 跑本次的对齐脚本；指标见 §5。**这是把上面所有假设变成证据的唯一办法。**
 
 **P1-5. `.highFidelity` 翻译评估（需决策）**
@@ -241,36 +247,38 @@ e9 a9 9a   ef bf bd   ef bf bd   e7 84 b6
 - `.highFidelity`（iOS 26.4+，Apple Intelligence）只用于 final-only 的独立 host；preview 仍用 `.lowLatency`。参考机 iPhone 13 会回退，必须保证回退路径可用。
 - D6 目前限定 Apple 智能只用于总结；启用 highFidelity 需要改决策并做真机 A/B（流畅≠忠实，Apple 没有质量承诺）。
 
-### 第三批：P0 其余丢译文路径
+### C. 无损交付与失败可见
 
 **P0-1. final 交付无损（队列 + ledger）**
 
-- **状态（2026-11-26）**：已实现于 PR #79。`TranslationPipeline` 的单槽 `outboundJob` 改为有界有序 outbound 队列（同句最多一条、替换保留首位、final 不被迟到 preview 取代、preview 积压上限 64 且 final 不丢）；防抖按 `utteranceID` 独立；`TranslationJob` 加单调 `sequence`，`accept` 拒绝同句更旧 sequence、按 job ID 去重；`outboundRevision` + `takeNextOutboundJob()` 让 Host 每次渲染后 drain 到空。Bridge/pump 未改；final 对 preview 的权威规则不变。单测覆盖连续 final 双到达、跨句防抖互不取消、final 不被 preview 取代、旧 sequence 拒绝、重复结果拒绝、preview 上限；真机/真翻译验收**未执行**（需要 burst 说话与设备声学环境；待用户确认后执行）。真机手动步骤：iPhone 13 上连续快速说两句、在两句话之间**暂停**（Host 仍在），确认两句 final 译文都出现且不重复；结束任务时的在途译文回填归 P0-6，本票不承诺。再观察长会话 p95（当前无诊断数据，归 P1-4）。
+- 跟踪：GitHub issue #97。
+
 - 实现要点：用有界有序 outbound 队列 + 每 utterance 防抖替代单槽；final 永不被 preview 取消；`TranslationJob` 加单调 `sequence`，`accept` 只拒绝更旧 sequence，并记录已应用 job ID 防重复。
 - Bridge/pump 保持现状（它的 per-utterance 合并/final 优先是对的），只保证更多 job 能到达它。
 - 这会修改 `Duiyi/Features/AGENTS.md` §3 与 `docs/02-architecture.md` §5.3 的“单槽”不变量，需要显式改文档。
 
 **P0-4. 停止时 finalize，结束任务前 drain**
 
-- **状态（2026-11-26）**：已实现于 PR #78。`stop()` 先停采集/输入，调用 `finalizeAndFinishThroughEndOfInput()`（1 s 上限），给消费者 300 ms 收 final，再用 `silenceTimedOut()` 做兜底；`resetPipelineKeepingStream`/`restartSingle` 走同样的 finalize；三个 VM 在 `endTask`/`stop`/`beginTask` 前 await `speechTask`（500 ms 上限），不再先 cancel consumer。单测覆盖 end/stop/新建任务三条路径；真机验收**未执行**（设备已连接，但需人工声学/暂停时序，且设备上可能有未结束任务；待用户确认后执行）。本票只保证 ASR final 进入快照；在途翻译的回填仍归 P0-6。
-- **真机手动步骤（待设备）**：iPhone 13 上在同传/面对面/会议各说一句，在 final 到达前点暂停、结束或新建任务；断言最后一句进入文字稿/历史/导出且不重复；再验证暂停后继续不丢行。无法操作设备时记录原因并保留单测证据。
+- 跟踪：GitHub issue #95。
+
 - `stop()`：先停采集/输入，`inputContinuation.finish()`，`analyzer.finalizeAndFinishThroughEndOfInput()`（或 `finalize(through:)` 再 finish），给消费者有限窗口（300–500 ms）收 final，再取消剩余任务；不要先取消消费者。
 - 结束任务：在 `endTask` 前等待在途 final（有界超时），或让迟到的 final 通过 `TaskStoreV2.updateTranslations` 回填已结束任务；不要在 final 在途时 `resetCaptions()`。
 
 **P0-5. 单语种信任 locale**
 
-- **状态（2026-11-26）**：已实现于 PR #77；真正的单语种 live-caption 请求使用 `.trustedLocale`；请求了双 locale 但资源降级、以及 `meetingNotes` 保持 `.strict`。单测覆盖混合脚本、`OK`/纯数字（volatile 与 final）及 strict 对照；真机验收**未执行**（设备已连接，但触发单路需要人工准备；待用户确认后执行）。
+- 跟踪：GitHub issue #96。
+
 - **范围说明**：Meeting 行级的 `resolvedLanguage` 过滤保持现状，本票未改。
-- **真机手动步骤（待设备）**：在 iPhone 13 上让双 locale 资源预留失败、或选一个只有单语资源的语言对进入单路同传；说 `I studied 中文 at Tsinghua.` 与 `2024`，确认两行都出现且不整句丢弃；恢复双路资源后重跑，确认 Conversation/Meeting 双路仍按 `.strict` 拒绝明显异语、不串侧。若无法稳定触发单路，记录原因并保留单测证据。
 - 给 assembler 加 `languagePurity`：单语种同传用 `.trustedLocale`（非空结果都接受，只记录脚本不匹配），双 locale 的 Conversation/Meeting 保持 `.strict`。
 - 单测：`I studied 中文 at Tsinghua.`、`2024`、`OK` 等不能被丢；双 locale 行为不变。
 
 **P0-6. 翻译失败重试与可见状态**
 
-- **状态（2026-11-26，已按用户确认拆成两半）**：**P0-6a（PR #81）** 已实现结束竞态回填：`TaskLifecycle.endTask` 与 `prepareForNewTask` 都保留最近一个已结束任务的快照；结束/新建任务/重置后到达的 final 译文通过 `TaskStoreV2.updateTranslations` 回填（preview 不落库，损坏文本拒绝），`fulfill` 不再因为 projection 已 reset 而静默丢掉 final 译文。结束写入在途时到达的 final 由 `LateTranslationBackfill` 先暂存，写入返回后回填，避免快照与 projection 之间的竞态。单测覆盖迟到 final 回填、迟到/在途 preview 不回填、结束写入在途 final、新建任务结束路径、损坏文本、未知条目与只回填最近结束任务；真机未验证，手动步骤：说一句后立即结束任务，确认历史/导出中该行有译文且不重复。**P0-6b（未开始）**：重试分类（取消/资源未就绪/不支持语言对/瞬时错误）与 `permanentFailure` 可见状态，等 P1-4 诊断/设备数据后再做，避免在没有错误分布数据时猜 UI 与重试预算。
+- 跟踪：GitHub issues #99（P0-6a）和 #105（P0-6b）。
+
 - 区分取消（不算失败）、语言包/下载/未就绪（提示并保留 job）、不支持语言对（不无限重试）、瞬时错误（2 次短退避）；耗尽后进入 `permanentFailure`，在 UI/文字稿可查，不静默丢。
 
-### 实验（P2）
+### D. 实验
 
 - **P2-1 Foundation Models 后编辑**：只对 final 译文做受限润色（保留数字/人名/否定/隐喻，输出仅中文），用于术语/上下文；4,096 token 上下文、3B/2-bit、非翻译引擎、无延迟承诺；**iPhone 13 不支持**；D6 需改。先做设备 A/B，不能作为 P0 依赖。
 - **P2-2 不要把上一句拼进 `TranslationSession`**：单字符串、无 context 参数，拼接后无法可靠切回，可能静默丢/重；需要上下文就用 P2-1。

@@ -1,16 +1,22 @@
 # Documentation migration plan
 
+> Status: archived
+> Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: all migration phases 0–5 are complete; retained as history
+> Superseded by: [../AGENTS.md](../AGENTS.md) §6
+
 > Execution plan for the docs migration. The design rationale and baseline evidence stay local under `.device-state/doc-baseline/`; this page is the committed plan.
 > One phase = one revertible commit. Nothing moves until its replacement exists and is linked.
 
 ## Principles
 
-- Router-first: `AGENTS.md` → [`README.md`](README.md) → [`AGENTS.md`](AGENTS.md) is the read order.
-- One fact, one home: the matrix is [`ownership-matrix.tsv`](ownership-matrix.tsv); no second copy.
+- Router-first: `AGENTS.md` → [README.md](../README.md) → [AGENTS.md](../AGENTS.md) is the read order.
+- One fact, one home: the matrix is [ownership-matrix.tsv](../ownership-matrix.tsv); no second copy.
 - The checker is subordinate to the ownership matrix: a rule without a home is not added.
 - The baseline is the rollback valve: known findings are suppressed, new blocking findings fail, each phase may only shrink the total.
-- Product conflicts are registered only in [`known-conflicts.md`](known-conflicts.md); the migration does not decide them.
-- No `.claude/skills/**/SKILL.md` is edited; skills are mapped by pointer in [`skills-map.md`](skills-map.md).
+- Product conflicts are registered only in [known-conflicts.md](../known-conflicts.md); the migration does not decide them.
+- No `.claude/skills/**/SKILL.md` is edited; skills are mapped by pointer in [skills-map.md](../skills-map.md).
 
 ## Phase status
 
@@ -26,7 +32,7 @@
 ## Phase 0 — tooling (done)
 
 - `8a02628` records the code-referenced `Unavailable language` catalog key and drops the empty Xcode extraction key from the working tree.
-- `906db28` adds [`../tools/check-docs.py`](../tools/check-docs.py), [`../tools/check-docs.sh`](../tools/check-docs.sh), [`../tools/test-check-docs.py`](../tools/test-check-docs.py), [`../tools/doc-facts.json`](../tools/doc-facts.json), the clean fixture, and [`../tools/check-docs-baseline.json`](../tools/check-docs-baseline.json).
+- `906db28` adds [../tools/check-docs.py](../../tools/check-docs.py), [../tools/check-docs.sh](../../tools/check-docs.sh), [../tools/test-check-docs.py](../../tools/test-check-docs.py), [../tools/doc-facts.json](../../tools/doc-facts.json), the clean fixture, and [../tools/check-docs-baseline.json](../../tools/check-docs-baseline.json).
 - No docs changed in Phase 0.
 - Gate: 33/33 mutation cases; fixture 35 Markdown / 0 findings; repository baseline 407 findings suppressed / 0 new.
 
@@ -34,12 +40,12 @@
 
 Deliverables:
 
-- root [`../AGENTS.md`](../AGENTS.md), this map, directory rules, [`ownership-matrix.tsv`](ownership-matrix.tsv);
-- [`work-queue.md`](work-queue.md), [`provenance.md`](provenance.md), [`known-conflicts.md`](known-conflicts.md), [`skills-map.md`](skills-map.md), [`verification.md`](verification.md), [`invariants.tsv`](invariants.tsv);
-- layer indexes: [`specs/README.md`](specs/README.md), [`research/README.md`](research/README.md), [`changes/README.md`](changes/README.md), [`evidence/README.md`](evidence/README.md), [`archive/README.md`](archive/README.md);
-- change templates and archive skeleton under [`changes/`](changes/);
-- `Status` / `Provenance` headers on `01`–`05`, [`decisions.md`](decisions.md) and [`../GLOSSARY.md`](../GLOSSARY.md);
-- the seven broken `../../` links in the test `AGENTS.md` files and the hardcoded decision-range shortcut in [`agents/domain.md`](agents/domain.md).
+- root [../AGENTS.md](../../AGENTS.md), this map, directory rules, [ownership-matrix.tsv](../ownership-matrix.tsv);
+- [work-queue.md](../work-queue.md), [provenance.md](../provenance.md), [known-conflicts.md](../known-conflicts.md), [skills-map.md](../skills-map.md), [verification.md](../verification.md), [invariants.tsv](../invariants.tsv);
+- layer indexes: [specs/README.md](../specs/README.md), [research/README.md](../research/README.md), [changes/README.md](../changes/README.md), [evidence/README.md](../evidence/README.md), [archive/README.md](../archive/README.md);
+- change templates and archive skeleton under [changes/](../changes/);
+- `Status` / `Provenance` headers on `01`–`05`, [decisions.md](../decisions.md) and [../GLOSSARY.md](../../GLOSSARY.md);
+- the seven broken `../../` links in the test `AGENTS.md` files and the hardcoded decision-range shortcut in [agents/domain.md](../agents/domain.md).
 
 Gate:
 
@@ -58,9 +64,9 @@ The last command must exit 0 with fewer than 407 total findings and no added key
 
 - Open only the B1/B2 set: 13 issues (#94–#106), five canonical triage labels, product/device work `ready-for-human`, executable work `ready-for-agent`.
 - B3, B4 and the C## candidates are **not** filed; they remain in the frozen journal and the 05 snapshot as deferred evidence.
-- Rewrite `04-roadmap.md` as a now/next/later view; every row links an issue. Freeze the old body under [`archive/`](archive/) with `Status: archived`, `Archived`, `Reason`, `Superseded by` and a provenance header.
+- Rewrite `04-roadmap.md` as a now/next/later view; every row links an issue. Freeze the old body under [archive/](../archive/) with `Status: archived`, `Archived`, `Reason`, `Superseded by` and a provenance header.
 - Mark `05-architecture-backlog.md` `Status: snapshot`; new candidates enter through an issue, not a new row.
-- Trim the unused PR-triage and wayfinder blocks from [`agents/issue-tracker.md`](agents/issue-tracker.md); remove the maintenance note from [`agents/triage-labels.md`](agents/triage-labels.md).
+- Trim the unused PR-triage and wayfinder blocks from [agents/issue-tracker.md](../agents/issue-tracker.md); remove the maintenance note from [agents/triage-labels.md](../agents/triage-labels.md).
 
 Gate: the open-issue title set equals the expected 13 titles exactly; `DOC001`, `DOC007` and `DOC019` are clean under the baseline; the strict checker total is lower than Phase 1; the frozen journal contains no live-status claim.
 
@@ -69,15 +75,15 @@ Gate: the open-issue title set equals the expected 13 titles exactly; `DOC001`, 
 - Add headers to the four existing specs: three imported from the parent, one snapshot from the handwritten design.
 - Seed exactly one change, `promote-transcript-export`, attached to #107; its proposal, design, tasks and delta carry `Status: draft`, provenance, `Issue` and `Base`.
 - The seed change adds the Purpose, requirement IDs and scenarios for transcript export; the other three specs stay untouched.
-- Do not create a separate requirements directory; [`specs/README.md`](specs/README.md) and [`changes/README.md`](changes/README.md) are the only requirement homes.
+- Do not create a separate requirements directory; [specs/README.md](../specs/README.md) and [changes/README.md](../changes/README.md) are the only requirement homes.
 
 Gate: `DOC009`, `DOC010` and `DOC011` are clean or baseline-only; the seed change is structurally complete; no `TBD` remains outside imported specs.
 
 ## Phase 4 — evidence, facts and conflicts (done)
 
-- Add research headers (`Status: snapshot`, `Class: durable|snapshot`, `Date`, `Question`, `Confidence`, `Evidence`) to the pages listed in [`research/README.md`](research/README.md).
-- Move the startup case study into `research/` with a one-phase redirect stub; update [`provenance.md`](provenance.md) and the inbound link.
-- Keep [`doc-facts.json`](../tools/doc-facts.json) and [`invariants.tsv`](invariants.tsv) in sync; every fact has one home and every conflict has one probe.
+- Add research headers (`Status: snapshot`, `Class: durable|snapshot`, `Date`, `Question`, `Confidence`, `Evidence`) to the pages listed in [research/README.md](../research/README.md).
+- Move the startup case study into `../research/` with a one-phase redirect stub; update [provenance.md](../provenance.md) and the inbound link.
+- Keep [doc-facts.json](../../tools/doc-facts.json) and [invariants.tsv](../invariants.tsv) in sync; every fact has one home and every conflict has one probe.
 - File one issue per open conflict, replace the planned `P4` marker with `#N`, and add `Known conflicts: #N` to the claim home header.
 - Register each conflict; do not fix the product behavior in this migration.
 
@@ -86,7 +92,7 @@ Gate: `DOC008`, `DOC012`, `DOC013`, `DOC014` and `DOC018` are clean or baseline-
 ## Phase 5 — contract and enforcement (done)
 
 - Delete redirect stubs and temporary compatibility aliases; no inbound link may point at a retired path.
-- Shrink module `AGENTS.md` files to incremental rules plus links to [`02-architecture.md`](02-architecture.md).
+- Shrink module `AGENTS.md` files to incremental rules plus links to [02-architecture.md](../02-architecture.md).
 - Wire `python3 tools/check-docs.py --guard-skills` and the docs checker into `.githooks/pre-commit` after `check-static.sh`.
 - Shrink the baseline to open-conflict entries only, or to an explicitly registered residual set. The target is zero new findings, not a permanently broad baseline.
 
