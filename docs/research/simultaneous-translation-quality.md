@@ -1,6 +1,14 @@
 # 同传质量调研：TED 演讲对照与改进方案
 
-> 日期：2026-11-25。对照材料：用户 iPhone 同传导出（2026-11-25 08:58–10:13，English → 中文，175 条）；TED 官方 transcript（Lauren Weinstein, *Don't believe everything you think*, TEDxPaloAlto）。代码基线：`main` = `0b1c626`（Xcode 27.1 / iOS 27.1 SDK）。逐条对照数据与脚本留在本机 `/tmp/simultaneous-comparison.md`，未入库。
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: How does simultaneous interpretation compare with a TED reference, and what improves it?
+> Confidence: confirmed
+> Evidence: portable
+
+> 日期：2026-11-25。对照材料：用户 iPhone 同传导出（2026-11-25 08:58–10:13，English → 中文，175 条）；TED 官方 transcript（Lauren Weinstein, *Don't believe everything you think*, TEDxPaloAlto）。代码基线：`main` = `0b1c626`（Xcode 27.1 / iOS 27.1 SDK）。逐条对照数据与脚本留在本机 `.device-state/simultaneous-comparison.md`，未入库。
 >
 > 落地状态（2026-11-26）：P0-2b 合并前缀 final → #70 / PR #73；P0-2 final 权威 → #71 / PR #74；P0-3 U+FFFD 完整性闸门 → #72 / PR #75；P0-5 trusted locale → PR #77；P0-4 停止 finalize/drain → PR #78；P0-1 outbound 无损队列 → PR #79；P1-2 稳定单元 preview → PR #82（#80 因基线分支删除自动关闭，内容相同）；P0-6a 结束竞态回填 → PR #81；P1-4a 每任务诊断 + P1-1 range-aware 组装 → PR #84（merge `1cc8df6`）。**剩余**：P1-4b 设备回放因环境人声暂停（未验证）、P1-3 ASR 精度 A/B（未开始，等同一夹具）、P0-6b 重试/可见状态（未开始）；P1-5/其余 P2 暂缓。
 
@@ -225,7 +233,7 @@ e9 a9 9a   ef bf bd   ef bf bd   e7 84 b6
 
 **P1-4. 诊断与 TED 离线夹具**
 
-- **状态（2026-11-26，P1-4a 已实现于 PR #84 / merge `1cc8df6`，P1-4b 未完成）**：`DiagnosticsRecorder`（Services）提供每任务有界 ring buffer（默认 4096 事件）+ 增量聚合 + DEBUG JSON 导出；`TaskLifecycle` 在任务开始/恢复/结束时 begin/end 会话，结束后的迟到事件仍写入最近任务；同一活动任务重复 bootstrap/restore 不重置缓冲。ASR 事件在 `BilingualSpeechEngine` 消费 `SpeechTranscriber.Result` 处记录 language、`range.start/duration`、`resultsFinalizationTime`、text 长度、isFinal、synthetic、脚本不匹配、accepted/published、utterance/revision；合成 final 标 synthetic。翻译事件由 `TranslationPipeline` 记录 submit（含 sequence/isFinal/源目标/长度/策略/text hash）与 apply（applied/原因/U+FFFD/提交→应用延迟），`TranslationJobPump` 记录 Response 语言、translated 长度、U+FFFD、重试次数与失败类；聚合 settled 数、final job 数、final 应用数、永久失败数、被拒损坏数。JSON 只含 ID/长度/语言/时间/失败类/版本元数据，不含正文；设置页 `#if DEBUG` 的「导出诊断 JSON」写入 Documents 并走 ShareLink，不上传。单测覆盖计数、ring 淘汰、会话保留、语言字段、延迟、拒收原因与 JSON。**P1-4b 未执行**：真机已安装 Debug 构建并成功创建任务，但设备麦克风持续收到房间人声（回放前即出现无关英文行），会污染夹具指标；已暂停听写并保留任务，环境静音后需重新新建任务回放。手动步骤：① Mac 生成 13 分钟 TTS 夹具（cue 132–331，195 句，110 个 ≥1.1 s 间隔）并通过扬声器回放；② iPhone 13 同传英→中新建任务开始聆听，整段回放后结束任务；③ 设置 → 导出诊断 JSON，`devicectl` 拷出；④ 用诊断事件统计重复 final、settled/final 应用、U+FFFD 与 final 延迟，并与 `/tmp/simultaneous-comparison.md` 对照。
+- **状态（2026-11-26，P1-4a 已实现于 PR #84 / merge `1cc8df6`，P1-4b 未完成）**：`DiagnosticsRecorder`（Services）提供每任务有界 ring buffer（默认 4096 事件）+ 增量聚合 + DEBUG JSON 导出；`TaskLifecycle` 在任务开始/恢复/结束时 begin/end 会话，结束后的迟到事件仍写入最近任务；同一活动任务重复 bootstrap/restore 不重置缓冲。ASR 事件在 `BilingualSpeechEngine` 消费 `SpeechTranscriber.Result` 处记录 language、`range.start/duration`、`resultsFinalizationTime`、text 长度、isFinal、synthetic、脚本不匹配、accepted/published、utterance/revision；合成 final 标 synthetic。翻译事件由 `TranslationPipeline` 记录 submit（含 sequence/isFinal/源目标/长度/策略/text hash）与 apply（applied/原因/U+FFFD/提交→应用延迟），`TranslationJobPump` 记录 Response 语言、translated 长度、U+FFFD、重试次数与失败类；聚合 settled 数、final job 数、final 应用数、永久失败数、被拒损坏数。JSON 只含 ID/长度/语言/时间/失败类/版本元数据，不含正文；设置页 `#if DEBUG` 的「导出诊断 JSON」写入 Documents 并走 ShareLink，不上传。单测覆盖计数、ring 淘汰、会话保留、语言字段、延迟、拒收原因与 JSON。**P1-4b 未执行**：真机已安装 Debug 构建并成功创建任务，但设备麦克风持续收到房间人声（回放前即出现无关英文行），会污染夹具指标；已暂停听写并保留任务，环境静音后需重新新建任务回放。手动步骤：① Mac 生成 13 分钟 TTS 夹具（cue 132–331，195 句，110 个 ≥1.1 s 间隔）并通过扬声器回放；② iPhone 13 同传英→中新建任务开始聆听，整段回放后结束任务；③ 设置 → 导出诊断 JSON，`devicectl` 拷出；④ 用诊断事件统计重复 final、settled/final 应用、U+FFFD 与 final 延迟，并与 `.device-state/simultaneous-comparison.md` 对照。
 - 用同一段 TED 音频（或可授权夹具）回放真机 → 导出 → 跑本次的对齐脚本；指标见 §5。**这是把上面所有假设变成证据的唯一办法。**
 
 **P1-5. `.highFidelity` 翻译评估（需决策）**
@@ -328,7 +336,7 @@ e9 a9 9a   ef bf bd   ef bf bd   e7 84 b6
 - `docs/decisions.md` D3（iPhone 13 发布阻断）、D6（Apple 智能仅总结）、D8（utterance identity）、§45 质量口径（覆盖率 ≥99%、final p95 ≤3 s）。
 - `Duiyi/Features/AGENTS.md` §3；`docs/02-architecture.md` §4/§5/§7。
 - [TED 官方 transcript](https://www.ted.com/talks/lauren_weinstein_don_t_believe_everything_you_think/transcript)（Lauren Weinstein, TEDxPaloAlto；本次解析 333 条 cue）。
-- 用户导出的同传文字稿（本机文件，未入库）；逐条对齐脚本与数据在 `/tmp/simultaneous-comparison.md`。
+- 用户导出的同传文字稿（本机文件，未入库）；逐条对齐脚本与数据在 `.device-state/simultaneous-comparison.md`。
 
 ## 8. 未验证与风险
 

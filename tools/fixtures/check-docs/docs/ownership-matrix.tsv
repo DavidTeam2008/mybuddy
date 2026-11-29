@@ -1,0 +1,7 @@
+fact	home	consumers	update_trigger	checker_rule
+User-visible behavior	docs/01-product-design.md	specs and README link	behavior change	DOC012, DOC013, DOC014
+Frozen decision (D#)	docs/decisions.md	all docs cite D# only	decision change	DOC006, DOC020
+Architecture and thresholds	docs/02-architecture.md	module docs link	code change	DOC012, DOC013
+Work queue	GitHub issues	04 view links #N	state change	DOC019
+Capability contract	docs/specs/<capability>.md	changes link	behavior change	DOC009
+Test counts	docs/verification.md	other docs link	count change	DOC013

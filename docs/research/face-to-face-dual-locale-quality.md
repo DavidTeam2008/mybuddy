@@ -1,5 +1,13 @@
 # 面对面双 locale 听写质量：A/B 实验方案
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-27
+> Provenance: mybuddy@c3d21c3
+> Question: Why is face-to-face dual-locale recognition worse, and does single-locale reduce the gap?
+> Confidence: confirmed
+> Evidence: portable
+
 > 日期：2026-11-27。触发：iPhone 13 面对面播放同一条 TED 片段（BV1aFHh6FE1v，起点相同）时，英文词被切到两行、翻译出错，整体明显差于同传。对照任务：面对面 task 9（12:58:16–12:59:36）与同传 task 8（12:48:55–12:53:20），两份 DEBUG 诊断 JSON 由用户从设置页导出。
 >
 > 本文只定义实验，不改听写策略。P0（尾随 `...` 不关行）已作为独立修复处理；本实验回答的是“为什么面对面的英文识别本身更差”，尤其是双 locale 并发的成本。

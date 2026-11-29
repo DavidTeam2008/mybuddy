@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "changes": {
+    "2026-11-29-add-swipe": {
+      "files": {
+        "proposal.md": "c5601f86562bf125423576b50178be6aab2ffae921b7f81ef1038ab1dadc712f",
+        "design.md": "b26b5cc6fe1c366e9e7bdb87bd53a1f2c6215c2726c530b5ab8d0d37ee4e6d17",
+        "tasks.md": "83b8032665752cf27504c5983b0e5f3dfc8a70b096e00110551e9ff7a25b4b6a",
+        "specs/navigation/spec.md": "b6e9f02adb9a08de3d3d3b2f160db0262acd8087ec3fb988c9ed2a56a2f326e9"
+      }
+    }
+  }
+}

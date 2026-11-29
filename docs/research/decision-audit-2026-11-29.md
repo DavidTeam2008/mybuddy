@@ -1,4 +1,12 @@
-# 决策记录审计（D1–D14）
+# 决策记录审计
+
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-29
+> Provenance: mybuddy@c3d21c3
+> Question: Which important product and engineering decisions are missing from the decision record?
+> Confidence: confirmed
+> Evidence: portable
 
 > 日期：2026-11-29。触发：用户要求“对项目整体复盘和检查，看看哪些重要决策是没有记录的”。
 >
@@ -9,10 +17,10 @@
 ## 0. 结论
 
 1. **决策管理是分层的，不是所有决策都进 D 表**：
-   - `docs/decisions.md`：D1–D14，产品/工程决策的唯一真源；
+   - `docs/decisions.md`：D 系列，产品/工程决策的决策记录；
    - `docs/03-tech-choices.md`：技术栈选择；
    - `docs/02-architecture.md`：架构与行为不变量；
-   - `docs/04-roadmap.md`：排期与验收真源；
+   - `docs/04-roadmap.md`：issue 的 now/next 视图，不拥有状态；
    - `*/AGENTS.md`：工程执行约束。
 2. **本轮补记**：D12（Release 默认 B）、D13（面对面默认手动换手）、D14（端侧/无后端/无第三方边界）。此前 D12/D13 只散落在 research/roadmap/architecture，没有 D 编号。
 3. **仍有 D 级或代码/文档冲突项**，优先级最高的是：
@@ -62,7 +70,7 @@
 
 - 文档：`02-architecture.md` §8 / `03-tech-choices.md` §7.2 只描述“7 天清理机制”，没有产品/隐私决策。
 - 代码：`TranscriptExportService` 把完整文字稿+总结写入 `Caches/TranscriptExports`，只按 mtime 7 天清理；删除任务只删 SwiftData，不删快照。
-- 证据：`Duiyi/Services/Export/TranscriptExportService.swift:5,78-128`；`HistoryViewModel.swift:68-73`、`TaskDetailViewModel.swift:118`。
+- 证据：`TranscriptExportService`；`HistoryViewModel.swift:68-73`、`TaskDetailViewModel.swift:118`。
 - 影响：用户删除任务后，完整文字稿仍可能在 Caches 保留最多 7 天；与“删除任务”的直觉和隐私预期不一致。
 - 建议：明确决策——删除任务时删除同 task UUID 的快照，或保留但写入隐私说明；不要只靠注释。
 
@@ -73,7 +81,7 @@
 | 候选 | 证据 | 为什么重要 | 建议 |
 | --- | --- | --- | --- |
 | 会议多语言对固定 `[display, display.defaultPeer]` | `01-product-design.md:147`；`02-architecture.md:362`；`MeetingRecognition.languages` | 用户不能自由选第二语言；D4 只写六语实验，没写会议配对规则 | 产品确认后加 D 或在 01/02 明确“v1 固定配对” |
-| 双路 `.strict` / 单路 `.trustedLocale` 纯度策略 | `02-architecture.md:207`；`03-tech-choices.md`；`Services/AGENTS.md:13` | 直接决定混读/数字/专名是否被丢；P1-3 的质量核心 | 加 D 或 D8 附录，写清适用范围与降级 |
+| 双路 `.strict` / 单路 `.trustedLocale` 纯度策略 | `02-architecture.md:207`；`03-tech-choices.md`；`Duiyi/Services/AGENTS.md` | 直接决定混读/数字/专名是否被丢；P1-3 的质量核心 | 加 D 或 D8 附录，写清适用范围与降级 |
 | 双路资源不足降到单路、失败 transcriber 单路重启、Conversation fallback=peer | `BilingualSpeechEngine.swift:203-208,303-330,530-586`；`ConversationViewModel.swift:743-758` | 一侧语言可能静默停止字幕；用户无提示 | 记录策略；评估是否加可见提示 |
 | 语种路由/抢占阈值（1.0 s hold、`1.5×+2`、confidence 门槛） | `UtteranceAssembler.swift:1526-1538,1554-1568`；`ConversationViewModel.swift:674-679` | 决定串音和抢占行为；D12 只定发布行为，没定阈值 | 记录在 D8/D12 附录，避免调参无依据 |
 | 行边界常量（0.75 s gap、12 s/120 字 cap、3 s reconciliation、8 条 closed history） | `UtteranceAssembler.swift:157-163,180-193` | 决定字幕行/翻译/TTS 单元 | 作为 D8 的实现附录，不必单独 D |

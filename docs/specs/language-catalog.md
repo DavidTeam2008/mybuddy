@@ -1,5 +1,8 @@
 # language-catalog Specification
 
+> Status: imported
+> Provenance: mybuddy@c3d21c3; parent@4e23e69:openspec/specs/language-catalog/spec.md (byte-identical at v1.1.0)
+
 ## Purpose
 TBD - created by archiving change cache-language-capabilities. Update Purpose after archive.
 

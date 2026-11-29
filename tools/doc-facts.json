@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "provenance": {
+    "extract_date": "2026-11-23",
+    "known_commits": [
+      "6cb33b8",
+      "c3d21c3",
+      "37f0a50"
+    ],
+    "parent_head": "parent@4e23e69"
+  },
+  "facts": [
+    {
+      "id": "meeting.transcript_limit",
+      "value": "20000",
+      "aliases": [
+        "20,000",
+        "2 万字"
+      ],
+      "home": "docs/01-product-design.md",
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Domain/TaskSession.swift",
+        "kind": "regex",
+        "pattern": "transcriptCharacterLimit\\s*=\\s*([0-9_]+)"
+      }
+    },
+    {
+      "id": "interpretation.display_limit",
+      "value": "50",
+      "aliases": [
+        "50 条"
+      ],
+      "home": "docs/01-product-design.md",
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Domain/Models/Clause.swift",
+        "kind": "regex",
+        "pattern": "static let historyLimit = ([0-9]+)"
+      }
+    },
+    {
+      "id": "conversation.pane_history_limit",
+      "value": "3",
+      "aliases": [
+        "最多 3 条"
+      ],
+      "home": "docs/01-product-design.md",
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Domain/Models/ConversationLayout.swift",
+        "kind": "regex",
+        "pattern": "paneHistoryLimit = ([0-9]+)"
+      }
+    },
+    {
+      "id": "tts.queue_hard_limit",
+      "value": "10",
+      "aliases": [
+        "队列硬上限 10"
+      ],
+      "home": "docs/decisions.md",
+      "scope": [
+        "docs/decisions.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Domain/Models/Clause.swift",
+        "kind": "regex",
+        "pattern": "speechQueueLimit = ([0-9]+)"
+      }
+    },
+    {
+      "id": "assembler.range_gap_seconds",
+      "value": "0.75",
+      "aliases": [
+        "0.75 s"
+      ],
+      "home": "docs/02-architecture.md",
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Services/Speech/UtteranceAssembler.swift",
+        "kind": "regex",
+        "pattern": "rangeGapLimit: TimeInterval = ([0-9.]+)"
+      }
+    },
+    {
+      "id": "assembler.max_row_seconds",
+      "value": "12",
+      "aliases": [
+        "12 s"
+      ],
+      "home": "docs/02-architecture.md",
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Services/Speech/UtteranceAssembler.swift",
+        "kind": "regex",
+        "pattern": "maxRowDuration: TimeInterval = ([0-9]+)"
+      }
+    },
+    {
+      "id": "assembler.max_row_chars",
+      "value": "120",
+      "aliases": [
+        "120 字"
+      ],
+      "home": "docs/02-architecture.md",
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Services/Speech/UtteranceAssembler.swift",
+        "kind": "regex",
+        "pattern": "maxRowCharacters = ([0-9]+)"
+      }
+    },
+    {
+      "id": "interpretation.settle_delay_ms",
+      "value": "380",
+      "aliases": [
+        "380 ms"
+      ],
+      "home": "docs/02-architecture.md",
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/Features/Interpretation/InterpretationViewModel.swift",
+        "kind": "regex",
+        "pattern": "speechSettleDelay: Duration = \\.milliseconds\\((\\d+)\\)"
+      }
+    },
+    {
+      "id": "preferences.voice_out_default",
+      "value": "false",
+      "aliases": [
+        "「读出译文」默认关闭"
+      ],
+      "home": "docs/01-product-design.md",
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/App/PreferencesStore.swift",
+        "kind": "manual",
+        "review_by": "2026-12-15",
+        "reason": "defaults.bool(forKey:) returning false when absent is a runtime default; the static probe must be reviewed by a human"
+      }
+    },
+    {
+      "id": "preferences.listening_mode_default",
+      "value": "manual",
+      "aliases": [
+        "默认手动"
+      ],
+      "home": "docs/decisions.md",
+      "scope": [
+        "docs/decisions.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/App/PreferencesStore.swift",
+        "kind": "regex",
+        "pattern": "conversationListeningMode = \\.(\\w+)"
+      }
+    },
+    {
+      "id": "canvas.dark",
+      "value": "0x0B0C10",
+      "aliases": [
+        "0x0B0C10"
+      ],
+      "home": "docs/01-product-design.md",
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
+      "probe": {
+        "path": "Duiyi/DesignSystem/Tokens.swift",
+        "kind": "regex",
+        "pattern": "dark: (0x[0-9A-Fa-f]+)"
+      }
+    },
+    {
+      "id": "tests.unit",
+      "value": "576",
+      "aliases": [
+        "576 个单测"
+      ],
+      "home": "docs/verification.md",
+      "scope": [
+        "docs/verification.md"
+      ],
+      "probe": {
+        "path": "DuiyiTests",
+        "kind": "count",
+        "pattern": "@Test\\b"
+      }
+    },
+    {
+      "id": "tests.ui",
+      "value": "13",
+      "aliases": [
+        "13 个 UI"
+      ],
+      "home": "docs/verification.md",
+      "scope": [
+        "docs/verification.md"
+      ],
+      "probe": {
+        "path": "DuiyiUITests",
+        "kind": "count",
+        "pattern": "func test"
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "d6.summary_digest_fallback",
+      "status": "open",
+      "issue": "#108",
+      "review_by": "2026-12-15",
+      "home": "docs/decisions.md",
+      "code": {
+        "path": "Duiyi/Services/Summary/FoundationModelsSummarizer.swift",
+        "kind": "present",
+        "pattern": "Self\\.digest\\("
+      }
+    },
+    {
+      "id": "tts.queue_hard_limit_and_oldest_eviction",
+      "status": "open",
+      "issue": "#109",
+      "review_by": "2026-12-15",
+      "home": "docs/decisions.md",
+      "code": {
+        "path": "Duiyi/Features/Interpretation/InterpretationViewModel.swift",
+        "kind": "absent",
+        "pattern": "evictOldest|dropOldest"
+      }
+    },
+    {
+      "id": "preferences.manual_default_docs_stale",
+      "status": "open",
+      "issue": "#110",
+      "review_by": "2026-12-15",
+      "home": "docs/decisions.md",
+      "code": {
+        "path": "Duiyi/App/PreferencesStore.swift",
+        "kind": "present",
+        "pattern": "conversationListeningMode = \\.manual"
+      }
+    },
+    {
+      "id": "tts.assistive_preference_missing",
+      "status": "open",
+      "issue": "#111",
+      "review_by": "2026-12-15",
+      "home": "docs/decisions.md",
+      "code": {
+        "path": "Duiyi",
+        "kind": "absent",
+        "pattern": "prefersAssistiveTechnologySettings"
+      }
+    },
+    {
+      "id": "interpretation.auto_start_mismatch",
+      "status": "open",
+      "issue": "#112",
+      "review_by": "2026-12-15",
+      "home": "docs/01-product-design.md",
+      "code": {
+        "path": "Duiyi/Features/Interpretation/InterpretationViewModel.swift",
+        "kind": "present",
+        "pattern": "autoStart: false"
+      }
+    },
+    {
+      "id": "language.capability_gate_partial",
+      "status": "open",
+      "issue": "#113",
+      "review_by": "2026-12-15",
+      "home": "docs/decisions.md",
+      "code": {
+        "path": "Duiyi/Features/Settings/HomeSettingsSheet.swift",
+        "kind": "manual",
+        "review_by": "2026-12-15",
+        "reason": "only HomeSettingsSheet passes unavailableLanguages; confirm by reading every LanguageChipGrid call site"
+      }
+    },
+    {
+      "id": "history.delete_export_snapshot",
+      "status": "open",
+      "issue": "#114",
+      "review_by": "2026-12-15",
+      "home": "docs/01-product-design.md",
+      "code": {
+        "path": "Duiyi/Features/History/HistoryViewModel.swift",
+        "kind": "manual",
+        "review_by": "2026-12-15",
+        "reason": "product intent is unrecorded; verify deleteTask and TranscriptExportService cleanup together"
+      }
+    }
+  ]
+}

@@ -1,7 +1,15 @@
 # 案例：把 200ms 启动目标证伪 —— 一次诚实的负结果
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-09-24 [parent]
+> Provenance: mybuddy@c3d21c3; parent@4e23e69
+> Question: What does the startup A/B show about the 200 ms cold-start target?
+> Confidence: confirmed
+> Evidence: local-only
+
 > **一句话结论**：200ms 冷启动目标被最小对照组地板挡住（同口径空壳 App p50=210ms），上一轮启动优化在真机上无显著收益（280ms→279ms，p=0.605），**启动微优化已暂停**。
-> 状态：已结案（2026-09-24 暂停）。原始启动过程文档（原 `docs/14`–`docs/18`）随本批文档治理归档删除，全文可从 git 历史取回。
+> 状态：已结案（2026-09-24 [parent] 暂停）。原始启动过程文档（原 parent@4e23e69:docs/14–docs/18）随本批文档治理归档删除，全文可从 git 历史取回。
 > 口径：未特别说明的数字均来自真机 Release 测量（iPhone 13 / iOS 26.7）；复测需同设备、同构建类型、同命令、同样本量。
 
 ## 结论速览
@@ -29,7 +37,7 @@
 
 ## 2. 方法与实验设计
 
-1. **真机 A/B（验证上一轮优化）**：对照 `a24038d`（优化前，HEAD~2）vs 优化后 `1b2206d`（当时 HEAD），Release/iphoneos/arm64，同一台真机；给旧版本补上**完全相同**的埋点与终点定义后再比，用置换检验判断显著性。
+1. **真机 A/B（验证上一轮优化）**：对照 `parent@a24038d`（优化前，HEAD~2）vs 优化后 `parent@1b2206d`（当时 HEAD），Release/iphoneos/arm64，同一台真机；给旧版本补上**完全相同**的埋点与终点定义后再比，用置换检验判断显著性。
 2. **可行性对照（回答"目标能否达成"）**：临时 detached worktree 中只把首页内容替换为 `Text("x")` 做 control，**保留** App 生命周期、埋点（`AppLaunchTracker`/`EarlyLaunchMark`）、根视图、`onAppear`、`task`、`sheet` 等外围，以及 Release 构建与同一测量命令；control 与 candidate 同设备、同 profile：iPhone 13 / iOS 26.7 / physical / Release / **warmup 3（不计入样本）/ n=20 / 间隔 5s**，指标 `startup.cold.first_frame`。
 3. **分段与归因**：C 构造函数测 pre-main；`STORE open took Nms` 直接测真实开库（区别于后台调度延迟）；`body` 首次求值打点（`beginOnce`）拆视图树；另建**空白 SwiftUI App** 在最细粒度上做对照。
 4. **消融实验**（真机，每组 3–4 次取中位数）：`NavigationStack`、SF Symbols + 卡片结构、无障碍修饰、首页内容换 `Text("x")` 四项分别验证。
@@ -97,7 +105,7 @@ candidate（当前首页）      n=20，p50=262.5ms，CV=8.3%，usable
 ## 4. 结论与决策
 
 - **不可达**：200ms 低于空壳对照组地板（210ms），靠局部优化无法达成。
-- **暂停**（2026-09-24）：启动耗时已不是短板（真机约 240ms，Apple 建议首帧 ≤600ms 以内）；继续投入 ROI 不划算。
+- **暂停**（2026-09-24 [parent]）：启动耗时已不是短板（真机约 240ms，Apple 建议首帧 ≤600ms 以内）；继续投入 ROI 不划算。
 - **已排除方向（不必再试）**：
 
 | 方向 | 实测结论 |
@@ -110,16 +118,16 @@ candidate（当前首页）      n=20，p50=262.5ms，CV=8.3%，usable
 
 - **明确不要做**：不重启启动微优化；不用模拟器证明性能；不手写 `Order/App.order`（必须由脚本从 Release 二进制再生，且只在 Release 生效）。
 - **若要重启**：先改变一个架构级变量（例如把目标改成可达范围，或评估换掉 SwiftUI 场景机），再重建与 candidate 同口径的 control 测量；否则任何优化都无法验证。
-- **当前事实源**：排期与验收见 [`04-roadmap.md`](04-roadmap.md)；口径决策见 [`decisions.md`](decisions.md) D1；铁律见 [`04-roadmap.md`](04-roadmap.md) §4（不重启启动微优化、不用模拟器证明性能）。
+- **当前事实源**：排期与验收见 [`04-roadmap.md`](../04-roadmap.md)；口径决策见 [`decisions.md`](../decisions.md) D1；铁律见 [`04-roadmap.md`](../04-roadmap.md) §4（不重启启动微优化、不用模拟器证明性能）。
 
 ## 5. 可复核线索
 
-- **commit**：`64c70d7`（被验证的那轮启动优化）、对照 `a24038d`（优化前）、优化后 `1b2206d`。
-- **测量产物（不入库，需重跑）**：原 `harness/runs/` 目录未随本仓库提取；口径见正文。
+- **commit**：`parent@64c70d7`（被验证的那轮启动优化）、对照 `parent@a24038d`（优化前）、优化后 `parent@1b2206d`。
+- **测量产物（不入库，需重跑）**：原 `parent@4e23e69:harness/runs/` 目录未随本仓库提取；口径见正文。
 - **机器结论**：可行性 JSON 随本批治理从树中移除，摘要即本文 §3.4；原始记录见 git 历史。
 - **埋点入口**：`EarlyLaunchMark.c`（C 构造函数测 pre-main）、`AppLaunchTracker`（分阶段 + 首帧日志）、`DeferredTaskStore`（`STORE open took Nms`）。
 - **测量口径**：Release / 真机 / warmup 3 / n=20（可行性）或 n≥5–8（A/B）/ 指标 `startup.cold.first_frame`；复测须保持同设备、同构建、同命令、同样本量。
-- **原始长文**：原 `docs/14`–`docs/18` 已删，全文可从 git 历史取回（`git log --diff-filter=D -- docs/`）。
+- **原始长文**：原 parent@4e23e69:docs/14–docs/18 已删，全文可从 git 历史取回（`git log --diff-filter=D -- docs/`）。
 
 ## 6. 能学到什么（Harness Engineering 视角）
 

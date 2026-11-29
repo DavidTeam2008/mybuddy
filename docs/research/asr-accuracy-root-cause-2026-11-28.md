@@ -1,5 +1,13 @@
 # ASR 准确率根因与安全方案（P1-3 / P1-1，2026-11-28）
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-28
+> Provenance: mybuddy@c3d21c3
+> Question: What causes the remaining ASR accuracy loss, and which safe options can improve it?
+> Confidence: confirmed
+> Evidence: portable
+
 > 状态：研究结论与实施计划；不是 P1-3/P1-1 签收。Apple API 结论来自本机 iOS 27.1 SDK 与官方 DocC/论坛；夹具结论只适用于同一 WAV / iPhone 13 / 当前 OS，不外推为 API 语义。
 >
 > 相关决策：[D9/D10](../decisions.md)；夹具研究：[speech-transcriber-segmentation.md](speech-transcriber-segmentation.md) §8.4；语义评审：[fixture-semantic-review-2026-11-28.md](fixture-semantic-review-2026-11-28.md)。
@@ -160,9 +168,9 @@
 
 - `Duiyi/Services/Speech/BilingualSpeechEngine.swift`（ASR config、contextualStrings no-op、confidence 丢弃）
 - `Duiyi/Services/Speech/UtteranceAssembler.swift`（preemption、closed-range late volatile）
-- `.device-state/fixture-runs/p13-a-baseline-360/transcript.tsv`、`p13-a2b-baseline-360/duiyi-diagnostics.json`
-- `.device-state/fixture-runs/p13-c-context-360/transcript.tsv`、`p13-c2-context-360/transcript.tsv`
-- `.device-state/fixture-runs/p13-b-nofast-360/transcript.tsv`、`p13-d-nofast-context-360/transcript.tsv`
-- `.device-state/fixture-runs/row82-fix-full-1/transcript.tsv`、`corruption-fallback-full-3/transcript.tsv`
-- `.device-state/fixture-runs/p13-full-context-1/score.json`、`p13-full-context-2/score.json`
+- `.device-state/fixture-runs/p13-a-baseline-360/transcript.tsv`、`.device-state/fixture-runs/p13-a2b-baseline-360/duiyi-diagnostics.json`
+- `.device-state/fixture-runs/p13-c-context-360/transcript.tsv`、`.device-state/fixture-runs/p13-c2-context-360/transcript.tsv`
+- `.device-state/fixture-runs/p13-b-nofast-360/transcript.tsv`、`.device-state/fixture-runs/p13-d-nofast-context-360/transcript.tsv`
+- `.device-state/fixture-runs/row82-fix-full-1/transcript.tsv`、`.device-state/fixture-runs/corruption-fallback-full-3/transcript.tsv`
+- `.device-state/fixture-runs/p13-full-context-1/score.json`、`.device-state/fixture-runs/p13-full-context-2/score.json`
 - `tools/fixtures/ted-cue132-331.tsv`、`tools/fixtures/ted-baseline.json`

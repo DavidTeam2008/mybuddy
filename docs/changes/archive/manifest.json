@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "changes": {
+    "2026-11-29-promote-transcript-export": {
+      "files": {
+        "design.md": "f31b431f08b13fb613918a3750f1d1257f6a67f22fc8da0e7a3b4961f2d1dca6",
+        "proposal.md": "c85c895d9910f197762b3a762a9faf6d5fae2028f667fc613d4e0e1bbfb346e7",
+        "specs/transcript-export/spec.md": "208fb84daa75cf46c67e3da4ad8b91f95cc08076f3f881c532a8f54abe7f3f1c",
+        "tasks.md": "babbf0977688f7b7ff714673a792053cd0e5e8c254bb8f7e9f33a62619d18037"
+      }
+    }
+  }
+}

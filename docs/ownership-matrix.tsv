@@ -1,0 +1,24 @@
+fact	home	consumers	update_trigger	checker_rule
+Product vocabulary / term meaning	GLOSSARY.md	all docs use the term; never copy the definition	term added or meaning changed	DOC014 (vocabulary aliases)
+Frozen decision (D#) and v1 frozen scope	docs/decisions.md	01-05, specs, changes, code comments and issues cite D# only; never restate the row	decision confirmed or superseded	DOC006, DOC020
+Current user-visible behavior, defaults and visible limits	docs/01-product-design.md	specs, README and issues link; module AGENTS and research never restate	behavior or default change	DOC012, DOC013, DOC014
+Architecture, mechanism, module contracts and invisible thresholds	docs/02-architecture.md	module AGENTS link; 03 may cite; 01 and module bodies never restate	code structure or mechanism change	DOC012, DOC013, DOC014
+Tech choice, rationale and rejected alternatives	docs/03-tech-choices.md	02 and decisions link; 01 and issues never restate	choice change	DOC014
+Priority themes (now/next/later view)	docs/04-roadmap.md	queue and README link; is not a status ledger	theme reorder	DOC019
+Acceptance criteria and history	docs/archive/roadmap-journal-2026-11-29.md	specs, changes and issues link; research never claims current	new archive entry	DOC007, DOC019
+Candidate ideas (C##)	docs/05-architecture-backlog.md	04 and issues link; is not a second todo queue	candidate added or promoted	DOC019
+Work queue, live status, priority, assignee, blockers	GitHub issues DavidTeam2008/mybuddy	04, 05 and changes link by #N; never copy state into docs	every state change	DOC019
+Current capability contract (R#/S#)	docs/specs/<capability>.md	01, changes and tests link; issue bodies and module AGENTS never restate	behavior change or archive	DOC009
+Change proposal, design, tasks and delta	docs/changes/<id>/	issue and PR link; 04, 05 and research never host a second plan	propose, apply or archive	DOC010
+Archived change history	docs/changes/archive/<id>/	spec changelog and issue link; live docs never restate	archive (immutable)	DOC011
+Durable research answer	docs/research/<topic>-YYYY-MM-DD.md (Status: snapshot; Class: durable)	decisions, specs and issues link; live docs and roadmap never restate	research complete	DOC007, DOC014
+Investigation / root-cause record	docs/research/<topic>-YYYY-MM-DD.md (Status: snapshot + record header)	issue and PR link; live docs and roadmap never restate	investigation complete	DOC007
+Test counts, verification matrix and device baseline	docs/verification.md	02, 03, 04 and README link; no other doc repeats a number	test, device or measurement change	DOC012, DOC013, DOC014
+Build, test and run commands	README.md	verification and router link; live truth never restates	command change	DOC002
+Code constants and defaults (prose value)	class owner in 01/02/decisions; tools/doc-facts.json is only a probe, not a second truth	specs and changes may cite with a D# trace; other current docs never restate	code or decision change	DOC012, DOC013, DOC014
+Operational how-to	docs/agents/<topic>.md	router and module AGENTS link; 01/02 never restate	process or tooling change	DOC007 (exempt), DOC016
+Module incremental rules	Duiyi/*/AGENTS.md	router links; docs/02 owns the mechanism	module rule change	DOC004
+Assets (diagrams, images, media)	docs/diagrams|images|media plus this matrix	live docs embed or link; no duplicate copies	asset add or change	DOC015, DOC021
+Router and process rules	AGENTS.md, docs/README.md and docs/AGENTS.md	all docs follow; no other doc restates a route or rule	route or rule change	DOC017, DOC022
+Provenance boundary	docs/provenance.md	router, docs/README and evidence headers link; no other doc restates it	history boundary or parent metadata change	DOC008
+Known code-doc conflicts	docs/known-conflicts.md	harness issues and home headers cite the register; is not a second truth	conflict opened, changed or closed	DOC018

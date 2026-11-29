@@ -1,5 +1,8 @@
 # 03 技术选型（当前实现）
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 > 记录**现在采用的方案、理由和边界**，不是早期设计稿。
 > 架构细节见 [`02-architecture.md`](02-architecture.md)，问题与排期见 [`04-roadmap.md`](04-roadmap.md)。
 
@@ -118,7 +121,7 @@
 
 - 系统离线合成，六种语言都有系统 voice；不引入第三方 TTS。
 - 只读**已经 final 的从句**；volatile 不读，运行时不可达的 volatile 分支在 v1 删除。
-- `speechSettleDelay = 380 ms` 合并 ASR 尾修；队列硬上限 10，超限先丢短确认语，再丢最旧任务。
+- `speechSettleDelay = `speechSettleDelay`` 合并 ASR 尾修；TTS 队列硬上限，超限先丢短确认语，再丢最旧任务。
 - 语速以 `default * 1.28` 为基线（上限钳制）；设置 `prefersAssistiveTechnologySettings` 尊重辅助技术。
 - 无对应 voice → 关闭读出，字幕继续；不静默 fallback 成英语。
 
@@ -132,7 +135,7 @@
 - 外放（builtInSpeaker）时禁止打开读出，并提示需要耳机。
 - 同传朗读时 category 用 `.playAndRecord/.default`，`overrideOutputAudioPort(.none)`；不使用 `.voiceChat`，避免把桌面上的对方当回声压掉。
 
-`AVAudioSession.routeChangeNotification` 是耳机状态的唯一真源；不信任用户口头开关。
+`AVAudioSession.routeChangeNotification` 是耳机状态的唯一来源；不信任用户口头开关。
 
 ---
 
@@ -231,7 +234,7 @@
 | 双路资源 | 超限降级单路/去 Detector | 会丢一句，用户无提示 |
 | 翻译桥 | `TranslationJobBridge` 按 `utteranceID` 每句只留一条 pending（保留首次位置），final 优先；取消时仍是最新的 job requeue 给新 consumer；`TranslationJobPump` 每次唤醒 drain 到空 | 同一句只翻最新文本，积压不随会话增长；final 不因 pump 重启丢失；队列合并已完成，真机验证已于 2026-11-24 通过（用户确认） |
 | 持久化 | 主线程 ModelContext + 显式 save（autosave off）+ 全量快照 upsert | 降级已显性；长会写放大与迁移计划仍待后续（P0-3/P3-1） |
-| 长会话 | Conversation 3 条/侧、SI 50 条仅显示、Meeting 2 万字累计；transcript 全量 | 显示窗口有界，落盘全量；D7 续集组后续 wave（P0-2） |
+| 长会话 | Conversation 3 条/侧、SI 同传显示窗口仅显示、Meeting 会议字符边界累计；transcript 全量 | 显示窗口有界，落盘全量；D7 续集组后续 wave（P0-2） |
 | 语言切换 | config 变化重建 task，旧译文靠字数丢弃 | 可能漏一句/串语言（P1-3） |
 | 语种融合 | 脚本纯度门禁较严 | 中英混读可能丢句（P1-4） |
 | 目录能力 | `SystemLanguageCatalog` 缓存；门禁仅首页（v1 扩展） | 选到不支持的语言才失败（P2） |
