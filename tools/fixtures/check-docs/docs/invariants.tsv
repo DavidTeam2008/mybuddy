@@ -1,0 +1,4 @@
+id	kind	code_symbol	actual_value	doc_home	check_rule
+meeting.transcript_limit	fact	MeetingLayout.transcriptCharacterLimit	20000	docs/01-product-design.md	DOC013 probe
+tests.unit	fact	DuiyiTests @Test	2	docs/verification.md	DOC013 count probe
+d6.summary_digest_fallback	conflict	Summarizer -> Self.digest	present	docs/01-product-design.md	DOC018 probe

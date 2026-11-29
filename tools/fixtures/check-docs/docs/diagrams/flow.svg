@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="fixture flow">
+  <rect x="4" y="6" width="40" height="28" rx="6" fill="#0B0C10"/>
+  <text x="24" y="24" fill="#F4EFE6" font-size="8" text-anchor="middle">ASR</text>
+  <path d="M48 20 H72" stroke="#0B0C10" stroke-width="2"/>
+  <rect x="76" y="6" width="40" height="28" rx="6" fill="#0B0C10"/>
+  <text x="96" y="24" fill="#F4EFE6" font-size="8" text-anchor="middle">TTS</text>
+</svg>

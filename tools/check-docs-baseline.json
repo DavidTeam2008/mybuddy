@@ -1,0 +1,2854 @@
+{
+  "version": 1,
+  "violations": [
+    {
+      "rule": "DOC001",
+      "path": "DuiyiTests/AGENTS.md",
+      "line": 4,
+      "message": "link escapes repo root: ../../README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC001",
+      "path": "DuiyiTests/AGENTS.md",
+      "line": 4,
+      "message": "link escapes repo root: ../../docs/04-roadmap.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC001",
+      "path": "DuiyiTests/AGENTS.md",
+      "line": 4,
+      "message": "link escapes repo root: ../../docs/decisions.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC001",
+      "path": "DuiyiUITests/AGENTS.md",
+      "line": 4,
+      "message": "link escapes repo root: ../../README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC001",
+      "path": "DuiyiUITests/AGENTS.md",
+      "line": 4,
+      "message": "link escapes repo root: ../../docs/decisions.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC001",
+      "path": "DuiyiUITests/AGENTS.md",
+      "line": 40,
+      "message": "link escapes repo root: ../../docs/case-startup-performance.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC001",
+      "path": "DuiyiUITests/AGENTS.md",
+      "line": 40,
+      "message": "link escapes repo root: ../../docs/decisions.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 50,
+      "message": "backticked path does not exist: Domain/FeatureID.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 51,
+      "message": "backticked path does not exist: App/AppCoordinator.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 52,
+      "message": "backticked path does not exist: App/FeatureRegistry.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 54,
+      "message": "backticked path does not exist: App/AppRoute.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 22,
+      "message": "backticked path does not exist: Features/Shared/TranslationHostView.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 24,
+      "message": "backticked path does not exist: Features/Shared/TranslationJobPump.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 44,
+      "message": "backticked path does not exist: App/PreviewSupport.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "DuiyiTests/AGENTS.md",
+      "line": 15,
+      "message": "backticked path does not exist: App/PreviewSupport.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "DuiyiTests/AGENTS.md",
+      "line": 27,
+      "message": "backticked path does not exist: harness/test-baseline.json",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/04-roadmap.md",
+      "line": 234,
+      "message": "backticked path does not exist: .hvigor/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/04-roadmap.md",
+      "line": 234,
+      "message": "backticked path does not exist: build/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/04-roadmap.md",
+      "line": 235,
+      "message": "backticked path does not exist: tools/generate-order-file.sh",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/05-architecture-backlog.md",
+      "line": 44,
+      "message": "backticked path does not exist: Domain/LanguageCatalog.swift",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/agents/device-testing.md",
+      "line": 254,
+      "message": "backticked path does not exist: Documents/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/agents/device-testing.md",
+      "line": 254,
+      "message": "backticked path does not exist: Library/Caches/TranscriptExports/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/agents/domain.md",
+      "line": 9,
+      "message": "backticked path does not exist: docs/adr/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/case-startup-performance.md",
+      "line": 4,
+      "message": "backticked path does not exist: docs/14",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/case-startup-performance.md",
+      "line": 4,
+      "message": "backticked path does not exist: docs/18",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/case-startup-performance.md",
+      "line": 118,
+      "message": "backticked path does not exist: harness/runs/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/case-startup-performance.md",
+      "line": 122,
+      "message": "backticked path does not exist: docs/14",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/case-startup-performance.md",
+      "line": 122,
+      "message": "backticked path does not exist: docs/18",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 5,
+      "message": "backticked glob matches nothing: Assets/*.svg",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 35,
+      "message": "backticked glob matches nothing: Assets/*.svg",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 285,
+      "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 292,
+      "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 531,
+      "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 544,
+      "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 557,
+      "message": "backticked path does not exist: AppIcon.icon/",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 163,
+      "message": "backticked path does not exist: p13-a2b-baseline-360/duiyi-diagnostics.json",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 164,
+      "message": "backticked path does not exist: p13-c2-context-360/transcript.tsv",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 165,
+      "message": "backticked path does not exist: p13-d-nofast-context-360/transcript.tsv",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 166,
+      "message": "backticked path does not exist: corruption-fallback-full-3/transcript.tsv",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 167,
+      "message": "backticked path does not exist: p13-full-context-2/score.json",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 65,
+      "message": "backticked path does not exist: Duiyi/Services/Export/TranscriptExportService.swift:5,78-128",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 76,
+      "message": "backticked path does not exist: Services/AGENTS.md:13",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/history-delete-list-crash.md",
+      "line": 68,
+      "message": "backticked path does not exist: DuiyiUITests/HistoryDeleteTests",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 3,
+      "message": "backticked path escapes repo root: /tmp/simultaneous-comparison.md",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 228,
+      "message": "backticked path escapes repo root: /tmp/simultaneous-comparison.md",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 331,
+      "message": "backticked path escapes repo root: /tmp/simultaneous-comparison.md",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/ui-final-audit.md",
+      "line": 18,
+      "message": "backticked path does not exist: DuiyiUITests/HitTargetTests",
+      "blocking": false
+    },
+    {
+      "rule": "DOC002",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 47,
+      "message": "backticked path does not exist: DuiyiUITests/HitTargetTests",
+      "blocking": false
+    },
+    {
+      "rule": "DOC004",
+      "path": "AGENTS.md",
+      "line": 1,
+      "message": "router does not link GLOSSARY.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "AGENTS.md",
+      "line": 1,
+      "message": "router does not link README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 1,
+      "message": "module AGENTS.md is not linked from the root router",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 1,
+      "message": "module AGENTS.md is not linked from the root router",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "DuiyiUITests/AGENTS.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/01-product-design.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/02-architecture.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/03-tech-choices.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/04-roadmap.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/05-architecture-backlog.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/README.md",
+      "line": 1,
+      "message": "required docs index is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/device-testing.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/device-testing.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/domain.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/domain.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/issue-tracker.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/issue-tracker.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/triage-labels.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/agents/triage-labels.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/archive/README.md",
+      "line": 1,
+      "message": "required docs index is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/case-startup-performance.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/changes/README.md",
+      "line": 1,
+      "message": "required docs index is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "not registered in docs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/evidence/README.md",
+      "line": 1,
+      "message": "required docs index is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/media/README.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/README.md",
+      "line": 1,
+      "message": "required docs index is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/face-to-face-dual-locale-quality.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/fixture-injection.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/history-delete-list-crash.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/history-delete-list-crash.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-final-audit.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-final-audit.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-chrome.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-chrome.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-detail.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-detail.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-history.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-history.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-home.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-home.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-interpretation.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-interpretation.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-meeting.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-glass-meeting.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-secondary-final-audit.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-secondary-final-audit.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-tokens.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/ui-tokens.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/xcode-27-appearance-audit.md",
+      "line": 1,
+      "message": "not registered in docs/research/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/research/xcode-27-appearance-audit.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/README.md",
+      "line": 1,
+      "message": "required docs index is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 1,
+      "message": "not registered in docs/specs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/language-catalog.md",
+      "line": 1,
+      "message": "not registered in docs/specs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/language-catalog.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/navigation.md",
+      "line": 1,
+      "message": "not registered in docs/specs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/navigation.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/transcript-export.md",
+      "line": 1,
+      "message": "not registered in docs/specs/README.md",
+      "blocking": true
+    },
+    {
+      "rule": "DOC004",
+      "path": "docs/specs/transcript-export.md",
+      "line": 1,
+      "message": "orphan: no inbound Markdown link",
+      "blocking": true
+    },
+    {
+      "rule": "DOC005",
+      "path": "docs/02-architecture.md",
+      "line": 419,
+      "message": "forbidden placeholder: 占位",
+      "blocking": true
+    },
+    {
+      "rule": "DOC005",
+      "path": "docs/specs/language-catalog.md",
+      "line": 4,
+      "message": "forbidden placeholder: TBD",
+      "blocking": true
+    },
+    {
+      "rule": "DOC005",
+      "path": "docs/specs/navigation.md",
+      "line": 4,
+      "message": "forbidden placeholder: TBD",
+      "blocking": true
+    },
+    {
+      "rule": "DOC005",
+      "path": "docs/specs/transcript-export.md",
+      "line": 4,
+      "message": "forbidden placeholder: TBD",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "GLOSSARY.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "GLOSSARY.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/01-product-design.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/01-product-design.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/02-architecture.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/02-architecture.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/03-tech-choices.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/03-tech-choices.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/04-roadmap.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/04-roadmap.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/05-architecture-backlog.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/05-architecture-backlog.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/case-startup-performance.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/case-startup-performance.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/case-startup-performance.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/app-icon-launch-screen.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/face-to-face-dual-locale-quality.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/face-to-face-dual-locale-quality.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/face-to-face-dual-locale-quality.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/fixture-injection.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/fixture-injection.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/fixture-injection.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/history-delete-list-crash.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/history-delete-list-crash.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/history-delete-list-crash.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-final-audit.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-final-audit.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-final-audit.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-chrome.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-chrome.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-chrome.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-detail.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-detail.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-detail.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-history.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-history.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-history.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-home.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-home.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-home.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-interpretation.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-interpretation.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-interpretation.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-meeting.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-meeting.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-glass-meeting.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-secondary-final-audit.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-secondary-final-audit.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-secondary-final-audit.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-tokens.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-tokens.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/ui-tokens.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/xcode-27-appearance-audit.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/xcode-27-appearance-audit.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/research/xcode-27-appearance-audit.md",
+      "line": 1,
+      "message": "research/case docs require `> Evidence: portable|local-only`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/language-catalog.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/language-catalog.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/navigation.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/navigation.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/transcript-export.md",
+      "line": 1,
+      "message": "missing `> Provenance:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC007",
+      "path": "docs/specs/transcript-export.md",
+      "line": 1,
+      "message": "missing `> Status:` header",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/04-roadmap.md",
+      "line": 16,
+      "message": "pre-extraction date without [parent]: 2026-11-02",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/04-roadmap.md",
+      "line": 17,
+      "message": "pre-extraction date without [parent]: 2026-11-02",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/04-roadmap.md",
+      "line": 18,
+      "message": "pre-extraction date without [parent]: 2026-11-17",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/04-roadmap.md",
+      "line": 141,
+      "message": "pre-extraction date without [parent]: 2026-11-17",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/04-roadmap.md",
+      "line": 228,
+      "message": "pre-extraction date without [parent]: 2026-11-02",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/05-architecture-backlog.md",
+      "line": 6,
+      "message": "pre-extraction date without [parent]: 2026-11-02",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/agents/device-testing.md",
+      "line": 247,
+      "message": "commit 978307200 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/agents/device-testing.md",
+      "line": 252,
+      "message": "commit 978307200 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 4,
+      "message": "pre-extraction date without [parent]: 2026-09-24",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 32,
+      "message": "commit 1b2206d cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 32,
+      "message": "commit a24038d cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 100,
+      "message": "pre-extraction date without [parent]: 2026-09-24",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 117,
+      "message": "commit 1b2206d cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 117,
+      "message": "commit 64c70d7 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/case-startup-performance.md",
+      "line": 117,
+      "message": "commit a24038d cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 282,
+      "message": "commit 79005416 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 508,
+      "message": "commit e3cde4b4 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 698,
+      "message": "commit 42530634 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 698,
+      "message": "commit 42530634 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 699,
+      "message": "commit 79005416 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 699,
+      "message": "commit 79005416 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC008",
+      "path": "docs/research/ui-hit-targets.md",
+      "line": 41,
+      "message": "commit 40000000000009 cannot be verified in this repo and is not annotated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 1,
+      "message": "no `### Requirement:` blocks",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 1,
+      "message": "spec has no `## Purpose`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 3,
+      "message": "Purpose is a placeholder",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 8,
+      "message": "requirement lacks an R ID: Cached language capabilities",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 11,
+      "message": "scenario lacks an S ID: Repeated refresh uses cached probe results",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 17,
+      "message": "scenario lacks an S ID: Capability lookup does not perform system I/O",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 22,
+      "message": "requirement lacks an R ID: Actual system capability mapping",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 25,
+      "message": "scenario lacks an S ID: Supported system probes map to a capable language",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 30,
+      "message": "scenario lacks an S ID: Unsupported probes map to a disabled language",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 35,
+      "message": "scenario lacks an S ID: Same-language translation is unsupported",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 40,
+      "message": "requirement lacks an R ID: Catalog-driven language selection",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 43,
+      "message": "scenario lacks an S ID: Unsupported language is disabled",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/language-catalog.md",
+      "line": 48,
+      "message": "scenario lacks an S ID: Current behavior is preserved before probing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/navigation.md",
+      "line": 3,
+      "message": "Purpose is a placeholder",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 3,
+      "message": "Purpose is a placeholder",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 8,
+      "message": "requirement lacks an R ID: Stable export snapshots",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 11,
+      "message": "scenario lacks an S ID: Preparing another export preserves an earlier snapshot",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 17,
+      "message": "scenario lacks an S ID: Tasks started in the same minute remain isolated",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 23,
+      "message": "scenario lacks an S ID: Changed task content produces a new snapshot",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 29,
+      "message": "requirement lacks an R ID: Current export content",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 32,
+      "message": "scenario lacks an S ID: Translation changes after an earlier preparation",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 37,
+      "message": "scenario lacks an S ID: Summary or export language changes after an earlier preparation",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 42,
+      "message": "requirement lacks an R ID: Retention-safe export cleanup",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 45,
+      "message": "scenario lacks an S ID: Fresh snapshots survive later preparations",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 50,
+      "message": "scenario lacks an S ID: Expired generated snapshots are eligible for cleanup",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 56,
+      "message": "scenario lacks an S ID: Cleanup is conservative at uncertain boundaries",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 61,
+      "message": "scenario lacks an S ID: Unrelated files and directories are preserved",
+      "blocking": true
+    },
+    {
+      "rule": "DOC009",
+      "path": "docs/specs/transcript-export.md",
+      "line": 66,
+      "message": "scenario lacks an S ID: Snapshots prepared in the current process are protected",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/01-product-design.md",
+      "line": 1,
+      "message": "canvas.dark: home does not state the fact (['0x0B0C10'])",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "assembler.max_row_chars: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "assembler.max_row_seconds: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "assembler.range_gap_seconds: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "canvas.dark: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "conversation.pane_history_limit: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "d6.summary_digest_fallback: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "history.delete_export_snapshot: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "interpretation.auto_start_mismatch: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "interpretation.display_limit: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "interpretation.settle_delay_ms: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "invariants table is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "language.capability_gate_partial: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "meeting.transcript_limit: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "preferences.listening_mode_default: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "preferences.manual_default_docs_stale: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "preferences.voice_out_default: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "tts.assistive_preference_missing: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "tts.queue_hard_limit: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "docs/invariants.tsv",
+      "line": 1,
+      "message": "tts.queue_hard_limit_and_oldest_eviction: missing from invariants.tsv",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "tools/doc-facts.json",
+      "line": 1,
+      "message": "tests.ui: home does not exist: 'docs/verification.md'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC012",
+      "path": "tools/doc-facts.json",
+      "line": 1,
+      "message": "tests.unit: home does not exist: 'docs/verification.md'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 25,
+      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 30,
+      "message": "preferences.listening_mode_default is restated outside its home (docs/decisions.md): '默认手动'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 38,
+      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Features/AGENTS.md",
+      "line": 38,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 15,
+      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 15,
+      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 15,
+      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "GLOSSARY.md",
+      "line": 108,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/01-product-design.md",
+      "line": 96,
+      "message": "preferences.listening_mode_default is restated outside its home (docs/decisions.md): '默认手动'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/01-product-design.md",
+      "line": 130,
+      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/02-architecture.md",
+      "line": 329,
+      "message": "conversation.pane_history_limit is restated outside its home (docs/01-product-design.md): '最多 3 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/02-architecture.md",
+      "line": 341,
+      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/02-architecture.md",
+      "line": 359,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '20,000'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/02-architecture.md",
+      "line": 470,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/03-tech-choices.md",
+      "line": 121,
+      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/03-tech-choices.md",
+      "line": 121,
+      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/03-tech-choices.md",
+      "line": 234,
+      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/03-tech-choices.md",
+      "line": 234,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 21,
+      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 21,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 29,
+      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 29,
+      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 29,
+      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 39,
+      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 79,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '20,000'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 83,
+      "message": "conversation.pane_history_limit is restated outside its home (docs/01-product-design.md): '最多 3 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/04-roadmap.md",
+      "line": 137,
+      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/agents/device-testing.md",
+      "line": 128,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/agents/device-testing.md",
+      "line": 188,
+      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/decisions.md",
+      "line": 15,
+      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/decisions.md",
+      "line": 15,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/decisions.md",
+      "line": 46,
+      "message": "conversation.pane_history_limit is restated outside its home (docs/01-product-design.md): '最多 3 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 17,
+      "message": "preferences.listening_mode_default is restated outside its home (docs/decisions.md): '默认手动'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 45,
+      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 79,
+      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 79,
+      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 79,
+      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/face-to-face-dual-locale-quality.md",
+      "line": 227,
+      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/fixture-injection.md",
+      "line": 73,
+      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 223,
+      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 13,
+      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 370,
+      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 370,
+      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/ui-glass-interpretation.md",
+      "line": 10,
+      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC014",
+      "path": "docs/research/ui-glass-meeting.md",
+      "line": 9,
+      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/data-pipeline.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/platform-layers.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/platform-modules.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/screen-layout.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/si-pipeline.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/si-system.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/diagrams/system-architecture.svg",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/images/conversation.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/images/interpretation.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/images/settings.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/images/social-preview.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-final-audit/home-dark.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-final-audit/home-light.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-glass-chrome/face-to-face-failed-dark.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/dark-conversation.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/dark-history.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/dark-interpretation.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/dark-meeting.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/dark-onboarding.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/dark-settings.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/light-conversation.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/light-history.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/light-interpretation.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/light-meeting.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/light-onboarding.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC015",
+      "path": "docs/research/ui-tokens/light-settings.png",
+      "line": 1,
+      "message": "asset is not referenced by any Markdown file and is not in the docs/README asset registry",
+      "blocking": true
+    },
+    {
+      "rule": "DOC016",
+      "path": "docs/verification.md",
+      "line": 1,
+      "message": "code flag has no documented home: -duiyi.fixtureModule",
+      "blocking": false
+    },
+    {
+      "rule": "DOC016",
+      "path": "docs/verification.md",
+      "line": 1,
+      "message": "code flag has no documented home: -duiyi.fixturePeerLanguage",
+      "blocking": false
+    },
+    {
+      "rule": "DOC016",
+      "path": "docs/verification.md",
+      "line": 1,
+      "message": "code flag has no documented home: -duiyi.fixtureUserLanguage",
+      "blocking": false
+    },
+    {
+      "rule": "DOC016",
+      "path": "docs/verification.md",
+      "line": 1,
+      "message": "code flag has no documented home: -duiyi.micABSettleSeconds",
+      "blocking": false
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/01-product-design.md",
+      "line": 1,
+      "message": "history.delete_export_snapshot: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/01-product-design.md",
+      "line": 1,
+      "message": "interpretation.auto_start_mismatch: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "d6.summary_digest_fallback: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "language.capability_gate_partial: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "preferences.manual_default_docs_stale: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "tts.assistive_preference_missing: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC018",
+      "path": "docs/decisions.md",
+      "line": 1,
+      "message": "tts.queue_hard_limit_and_oldest_eviction: home header does not list `Known conflicts: P4`",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "Duiyi/Services/AGENTS.md",
+      "line": 33,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "GLOSSARY.md",
+      "line": 88,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "GLOSSARY.md",
+      "line": 93,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/01-product-design.md",
+      "line": 52,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/01-product-design.md",
+      "line": 98,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/01-product-design.md",
+      "line": 148,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/01-product-design.md",
+      "line": 162,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/01-product-design.md",
+      "line": 169,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/01-product-design.md",
+      "line": 172,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/02-architecture.md",
+      "line": 363,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/02-architecture.md",
+      "line": 384,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/02-architecture.md",
+      "line": 406,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/04-roadmap.md",
+      "line": 29,
+      "message": "live status outside the issue queue: 待真机",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/04-roadmap.md",
+      "line": 31,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/04-roadmap.md",
+      "line": 32,
+      "message": "live status outside the issue queue: 待验证",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/04-roadmap.md",
+      "line": 33,
+      "message": "live status outside the issue queue: 部分实现",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/04-roadmap.md",
+      "line": 85,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/research/simultaneous-translation-quality.md",
+      "line": 223,
+      "message": "live status outside the issue queue: 待真机",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/research/speech-transcriber-segmentation.md",
+      "line": 618,
+      "message": "live status outside the issue queue: 待真机",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/research/ui-glass-chrome.md",
+      "line": 10,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/specs/conversation-manual-turn.md",
+      "line": 3,
+      "message": "live status outside the issue queue: 待真机",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/specs/navigation.md",
+      "line": 21,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/specs/navigation.md",
+      "line": 66,
+      "message": "live status outside the issue queue: 进行中",
+      "blocking": true
+    },
+    {
+      "rule": "DOC019",
+      "path": "docs/work-queue.md",
+      "line": 1,
+      "message": "work-queue policy page is missing",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "AGENTS.md",
+      "line": 8,
+      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/04-roadmap.md",
+      "line": 6,
+      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/04-roadmap.md",
+      "line": 241,
+      "message": "hardcoded decision range: D1–D7; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/04-roadmap.md",
+      "line": 259,
+      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/04-roadmap.md",
+      "line": 260,
+      "message": "hardcoded decision range: D5–D7; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/agents/domain.md",
+      "line": 37,
+      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 1,
+      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC020",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 12,
+      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/01-product-design.md",
+      "line": 246,
+      "message": "retired canvas token #12141A in a live doc",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/data-pipeline.svg",
+      "line": 10,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/platform-layers.svg",
+      "line": 7,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/platform-modules.svg",
+      "line": 7,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/screen-layout.svg",
+      "line": 10,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/screen-layout.svg",
+      "line": 17,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/si-pipeline.svg",
+      "line": 10,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/si-pipeline.svg",
+      "line": 28,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/si-system.svg",
+      "line": 9,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC021",
+      "path": "docs/diagrams/system-architecture.svg",
+      "line": 9,
+      "message": "retired canvas token #12141A in an SVG asset",
+      "blocking": true
+    },
+    {
+      "rule": "DOC022",
+      "path": "docs/03-tech-choices.md",
+      "line": 135,
+      "message": "sole-source claim outside the allowed files: 唯一真源",
+      "blocking": true
+    },
+    {
+      "rule": "DOC022",
+      "path": "docs/04-roadmap.md",
+      "line": 6,
+      "message": "sole-source claim outside the allowed files: 唯一真源",
+      "blocking": true
+    },
+    {
+      "rule": "DOC022",
+      "path": "docs/04-roadmap.md",
+      "line": 241,
+      "message": "sole-source claim outside the allowed files: 唯一真源",
+      "blocking": true
+    },
+    {
+      "rule": "DOC022",
+      "path": "docs/04-roadmap.md",
+      "line": 259,
+      "message": "sole-source claim outside the allowed files: 唯一真源",
+      "blocking": true
+    },
+    {
+      "rule": "DOC022",
+      "path": "docs/research/decision-audit-2026-11-29.md",
+      "line": 12,
+      "message": "sole-source claim outside the allowed files: 唯一真源",
+      "blocking": true
+    }
+  ]
+}

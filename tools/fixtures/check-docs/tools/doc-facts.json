@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "provenance": {
+    "extract_date": "2026-11-23",
+    "known_commits": ["abc1234"]
+  },
+  "facts": [
+    {
+      "id": "meeting.transcript_limit",
+      "value": "20000",
+      "aliases": ["20,000"],
+      "home": "docs/01-product-design.md",
+      "scope": ["docs/01-product-design.md"],
+      "probe": {
+        "path": "Duiyi/Domain/TaskSession.swift",
+        "kind": "regex",
+        "pattern": "transcriptCharacterLimit\\s*=\\s*([0-9_]+)"
+      }
+    },
+    {
+      "id": "tests.unit",
+      "value": "2",
+      "aliases": ["2 个单测"],
+      "home": "docs/verification.md",
+      "scope": ["docs/verification.md"],
+      "probe": {
+        "path": "DuiyiTests",
+        "kind": "count",
+        "pattern": "@Test\\b"
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "d6.summary_digest_fallback",
+      "status": "open",
+      "issue": "#12",
+      "review_by": "2026-12-15",
+      "home": "docs/01-product-design.md",
+      "code": {
+        "path": "Duiyi/Services/Summarizer.swift",
+        "kind": "present",
+        "pattern": "return Self\\.digest"
+      }
+    }
+  ]
+}
