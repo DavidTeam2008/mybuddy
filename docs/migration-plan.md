@@ -19,7 +19,7 @@
 | 0 — tooling | done | checker, mutation suite, fixture and baseline are committed; `Localizable.xcstrings` was a separate commit |
 | 1 — router/ownership/provenance | done | root router, docs map, directory rules, ownership matrix, provenance, verification and layer indexes |
 | 2 — one queue | done | exactly the B1/B2 issues; 04 is a now/next/later view; 05 is a snapshot |
-| 3 — requirements | pending | spec headers, one seed change, templates and archive skeleton |
+| 3 — requirements | done | three imported specs, one snapshot spec, and seeded change #107 |
 | 4 — evidence/facts/conflicts | pending | research headers, case-study move, conflict issues, fact cross-checks |
 | 5 — contract | pending | remove stubs, shrink the baseline, make the docs gate blocking |
 
@@ -64,10 +64,10 @@ The last command must exit 0 with fewer than 407 total findings and no added key
 
 Gate: the open-issue title set equals the expected 13 titles exactly; `DOC001`, `DOC007` and `DOC019` are clean under the baseline; the strict checker total is lower than Phase 1; the frozen journal contains no live-status claim.
 
-## Phase 3 — requirements layer
+## Phase 3 — requirements layer (done)
 
 - Add headers to the four existing specs: three imported from the parent, one snapshot from the handwritten design.
-- Seed exactly one change, `promote-transcript-export`, attached to one issue; its proposal, design, tasks and delta carry `Status: draft`, provenance, `Issue` and `Base`.
+- Seed exactly one change, `promote-transcript-export`, attached to #107; its proposal, design, tasks and delta carry `Status: draft`, provenance, `Issue` and `Base`.
 - The seed change adds the Purpose, requirement IDs and scenarios for transcript export; the other three specs stay untouched.
 - Do not create a separate requirements directory; [`specs/README.md`](specs/README.md) and [`changes/README.md`](changes/README.md) are the only requirement homes.
 

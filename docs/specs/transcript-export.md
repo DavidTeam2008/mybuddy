@@ -1,5 +1,8 @@
 # transcript-export Specification
 
+> Status: imported
+> Provenance: mybuddy@c3d21c3; parent@4e23e69:openspec/specs/transcript-export/spec.md (byte-identical at v1.1.0)
+
 ## Purpose
 TBD - created by archiving change fix-transcript-export. Update Purpose after archive.
 

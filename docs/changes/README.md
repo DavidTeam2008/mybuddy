@@ -28,6 +28,12 @@ docs/changes/
     └── manifest.json
 ```
 
+## Active changes
+
+| Change | Issue | Scope |
+| --- | --- | --- |
+| [`2026-11-29-promote-transcript-export`](2026-11-29-promote-transcript-export/proposal.md) | #107 | Promote the imported transcript-export spec to current |
+
 ## Templates
 
 | Template | Use |
