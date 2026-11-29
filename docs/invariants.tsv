@@ -1,0 +1,21 @@
+id	kind	code_symbol	actual_value	doc_home	check_rule
+meeting.transcript_limit	fact	MeetingLayout.transcriptCharacterLimit	20000	docs/01-product-design.md	DOC013 probe (regex on Duiyi/Domain/TaskSession.swift)
+interpretation.display_limit	fact	InterpretationLayout.historyLimit	50	docs/01-product-design.md	DOC013 probe (regex on Duiyi/Domain/Models/Clause.swift)
+conversation.pane_history_limit	fact	ConversationLayout.paneHistoryLimit	3	docs/01-product-design.md	DOC013 probe (regex on Duiyi/Domain/Models/ConversationLayout.swift)
+tts.queue_hard_limit	fact	InterpretationLayout.speechQueueLimit	10	docs/decisions.md	DOC013 probe (regex on Duiyi/Domain/Models/Clause.swift)
+assembler.range_gap_seconds	fact	UtteranceAssembler.rangeGapLimit	0.75	docs/02-architecture.md	DOC013 probe (regex on Duiyi/Services/Speech/UtteranceAssembler.swift)
+assembler.max_row_seconds	fact	UtteranceAssembler.maxRowDuration	12	docs/02-architecture.md	DOC013 probe (regex on Duiyi/Services/Speech/UtteranceAssembler.swift)
+assembler.max_row_chars	fact	UtteranceAssembler.maxRowCharacters	120	docs/02-architecture.md	DOC013 probe (regex on Duiyi/Services/Speech/UtteranceAssembler.swift)
+interpretation.settle_delay_ms	fact	InterpretationViewModel.speechSettleDelay	380	docs/02-architecture.md	DOC013 probe (regex on Duiyi/Features/Interpretation/InterpretationViewModel.swift)
+preferences.voice_out_default	fact	PreferencesStore.voiceOutEnabled	false	docs/01-product-design.md	DOC013 manual probe + review_by
+preferences.listening_mode_default	fact	PreferencesStore.conversationListeningMode	manual	docs/decisions.md	DOC013 probe (regex on Duiyi/App/PreferencesStore.swift)
+canvas.dark	fact	TokenPalette.canvas dark	0x0B0C10	docs/01-product-design.md	DOC013 probe (regex on Duiyi/DesignSystem/Tokens.swift); DOC021 stale token
+tests.unit	fact	DuiyiTests @Test	576	docs/verification.md	DOC013 count probe (count @Test under DuiyiTests)
+tests.ui	fact	DuiyiUITests func test	13	docs/verification.md	DOC013 count probe (count func test under DuiyiUITests)
+d6.summary_digest_fallback	conflict	FoundationModelsSummarizer.summarize -> Self.digest	present	docs/decisions.md	DOC018 conflict probe (present) + tracker + home header
+tts.queue_hard_limit_and_oldest_eviction	conflict	InterpretationViewModel.dropSurplusShortConfirmations	absent	docs/decisions.md	DOC018 conflict probe (oldest eviction absent) + tracker + home header
+preferences.manual_default_docs_stale	conflict	PreferencesStore.conversationListeningMode = .manual	present	docs/decisions.md	DOC018 conflict probe (present) + tracker + home header
+tts.assistive_preference_missing	conflict	prefersAssistiveTechnologySettings	absent	docs/decisions.md	DOC018 conflict probe (absent) + tracker + home header
+interpretation.auto_start_mismatch	conflict	InterpretationViewModel/MeetingViewModel autoStart: false	present	docs/01-product-design.md	DOC018 conflict probe (present) + tracker + home header
+language.capability_gate_partial	conflict	HomeSettingsSheet.refreshCapabilities	manual	docs/decisions.md	DOC018 manual probe + review_by
+history.delete_export_snapshot	conflict	HistoryViewModel.deleteTask -> TranscriptExportService	manual	docs/01-product-design.md	DOC018 manual probe + review_by

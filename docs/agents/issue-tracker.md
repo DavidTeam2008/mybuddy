@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+GitHub issues are the only work queue for this repo. Requirements live in `docs/specs/`; proposed behavior changes live in `docs/changes/`. Use the `gh` CLI for issue operations.
 
 ## Conventions
 

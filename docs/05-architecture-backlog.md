@@ -1,5 +1,8 @@
 # 05 架构候选台账
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 > 本文保存 2026-11-23 架构审查的 17 项候选，以及针对 `main @ 37f0a50` 的复核结果。
 > **定位**：候选台账，不是承诺，也不是排期。它只回答“有哪些候选、做到哪一步、证据是什么、建议怎么分批”。
 > **真源**：产品行为、优先级与排期以 [`04-roadmap.md`](04-roadmap.md) 为准；架构现状见 [`02-architecture.md`](02-architecture.md)，选型理由见 [`03-tech-choices.md`](03-tech-choices.md)。本文件不复制 P0/P1 的验收判据。

@@ -1,5 +1,8 @@
 # 02 架构（当前实现）
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 > 本文以 `Duiyi/` 代码为准，描述 2026-11 的现状。
 > 产品行为见 [`01-product-design.md`](01-product-design.md)，选型理由见 [`03-tech-choices.md`](03-tech-choices.md)，
 > 已知问题与排期见 [`04-roadmap.md`](04-roadmap.md)。

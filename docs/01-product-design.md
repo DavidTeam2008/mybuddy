@@ -1,5 +1,8 @@
 # 01 产品设计（当前实现）
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 > 本文描述**当前代码实际提供的产品行为**，不是早期设计稿。
 > 界面截图见 [`images/`](images/)；与本文冲突时以代码为准。
 > 架构见 [`02-architecture.md`](02-architecture.md)，选型见 [`03-tech-choices.md`](03-tech-choices.md)。
@@ -243,7 +246,7 @@ Apple 智能不可用、生成失败或空结果时，只说明原因并保留�
 
 ## 9. 视觉与无障碍
 
-- 深色画布 `#12141A`，暖白正文 `#F4EFE6`，主操作金色 `#E8B86D`；语言徽章各有颜色。
+- 深色画布 `0x0B0C10`，暖白正文 `#F4EFE6`，主操作金色 `#E8B86D`；语言徽章各有颜色。
 - 系统字体（SF / PingFang），不嵌入第三方字体；每侧最多展示当前句 + 3 条历史。
 - 面对面：对方侧旋转 180°，`accessibilityHidden`；VoiceOver 只读用户侧。
 - 其他模块：主界面全部进入无障碍树，按钮/卡片有 label 与 hint。

@@ -1,5 +1,8 @@
 # 04 当前问题与优化路线
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 > 本文是**当前**的工程待办与风险清单，替代早期的 04/08/12 路线图与 13 的问题清单。
 > 架构见 [`02-architecture.md`](02-architecture.md)，选型见 [`03-tech-choices.md`](03-tech-choices.md)。
 > 每条都尽量给出代码依据；行号会漂移，以类型/函数名为准。

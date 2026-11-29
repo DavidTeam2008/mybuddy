@@ -1,5 +1,8 @@
 # 03 技术选型（当前实现）
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 > 记录**现在采用的方案、理由和边界**，不是早期设计稿。
 > 架构细节见 [`02-architecture.md`](02-architecture.md)，问题与排期见 [`04-roadmap.md`](04-roadmap.md)。
 

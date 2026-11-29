@@ -1,5 +1,8 @@
 # MyBuddy（对译）
 
+> Status: current
+> Provenance: mybuddy@c3d21c3
+
 MyBuddy 是一款端侧离线翻译 App：麦克风 → 系统听写 → 系统翻译 → 实时字幕；无账号、无后端、音频不落盘。本词汇表固定产品语言，不记录实现细节或决策。
 
 ## 产品与语言

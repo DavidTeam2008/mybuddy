@@ -1,41 +1,78 @@
-# MyBuddy
+# MyBuddy — agent router
 
-End-to-end, on-device iOS real-time translation app. See `README.md` for build/test entry points, `GLOSSARY.md` for product language, and `docs/decisions.md` for the frozen v1 scope.
+> **The only router.** Read this first.
+> Detailed map: [`docs/README.md`](docs/README.md). Directory rules: [`docs/AGENTS.md`](docs/AGENTS.md).
+> Vocabulary: [`GLOSSARY.md`](GLOSSARY.md). Build/test: [`README.md`](README.md).
+> Code, tests and latest verification are the fact source; docs explain them. A doc-code conflict is a queue issue, not a second truth.
 
-## Project rules
+## What this repo is
 
-- Architecture: `docs/02-architecture.md`; tech choices: `docs/03-tech-choices.md`; current issues and schedule: `docs/04-roadmap.md`.
-- Frozen v1 decisions: `docs/decisions.md` (D1–D14 + v1 冻结口径).
-- Domain vocabulary: `GLOSSARY.md`; use its terms in issues, tests, and proposals.
-- No third-party dependencies; iPhone portrait only; on-device, no backend, no API key.
+Product-only extraction of MyBuddy (对译), an end-to-end on-device iOS real-time translation app.
+No backend, no API key, no third-party dependencies; iPhone portrait only.
+Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 
-## 问题排查与根因记录
+## Route by task
 
-- 每次完成问题排查/根因分析（包括“不是 bug”“无法复现”的结论）后，必须把结论落到仓库：优先 `docs/research/<topic>-YYYY-MM-DD.md`，流程性结论写对应 `docs/agents/`；ticket 里链接该文件，不只留在对话或 commit message。
-- 记录至少包含：症状与复现命令、证据路径/运行 ID/commit/设备、根因分层（已证实/假设/未验证）、已排除项、修复及开关/回滚、残余风险与“不要做”清单。
-- 单次 ASR/翻译随机波动不能写成因果；A/B 必须同夹具、同构建、交错运行，并写明样本数、指标与限制。没有证据的结论标 `hypothesis`，不能写成 `confirmed`；完成判据/roadmap 只在证据满足时更新。
-- 排查过程中的临时 raw 证据、日志、设备产物留在本机 `.device-state/` 或等价目录，不提交正文；仓库只提交脱敏后的结论、命令和证据路径。
+| I need to... | Read, in order |
+| --- | --- |
+| onboard in 10 questions | this file → [`docs/README.md`](docs/README.md#10-onboarding-questions) → [`docs/AGENTS.md`](docs/AGENTS.md) |
+| build / test / run | [`README.md`](README.md) → [`docs/verification.md`](docs/verification.md) → [`docs/agents/device-testing.md`](docs/agents/device-testing.md) |
+| change product behavior / requirements | [`docs/01-product-design.md`](docs/01-product-design.md) → [`docs/specs/README.md`](docs/specs/README.md) → [`docs/changes/README.md`](docs/changes/README.md) → a change if behavior changes |
+| change architecture | [`docs/02-architecture.md`](docs/02-architecture.md) → nearest module `AGENTS.md` |
+| know why a choice was made | [`docs/03-tech-choices.md`](docs/03-tech-choices.md) → [`docs/decisions.md`](docs/decisions.md) |
+| find / claim work | GitHub issues (`gh issue list --state open`) — the only queue; [`docs/04-roadmap.md`](docs/04-roadmap.md) is the current roadmap and migration journal |
+| investigate a bug / research | [`docs/agents/device-testing.md`](docs/agents/device-testing.md) → [`docs/AGENTS.md`](docs/AGENTS.md) §4 → [`docs/research/README.md`](docs/research/README.md) → write `docs/research/<topic>-YYYY-MM-DD.md` |
+| read pre-extraction history | [Provenance boundary](#provenance-boundary) below; parent repo is read-only |
 
-## Agent skills
+## Five layers, one home each
 
-### Issue tracker
+| Layer | Only home | Must not be restated in |
+| --- | --- | --- |
+| Router | `AGENTS.md` → `docs/README.md` → `docs/AGENTS.md` | any other doc |
+| Live truth | `docs/01`–`05`, `docs/decisions.md`, `GLOSSARY.md` | module `AGENTS.md`, issues |
+| Requirements | `docs/specs/`, `docs/changes/` | issue bodies, module `AGENTS.md` |
+| Evidence | `docs/research/`, `docs/archive/` | live docs, roadmap |
+| Work queue | GitHub issues | roadmap, `docs/05`, change `tasks.md` |
 
-Issues and specs live as GitHub issues in `DavidTeam2008/mybuddy`, created and read with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+The fact-by-fact ownership matrix is written once in [`docs/ownership-matrix.tsv`](docs/ownership-matrix.tsv) and summarized in [`docs/README.md`](docs/README.md); do not copy it here.
+Module contracts: [`Duiyi/Features/AGENTS.md`](Duiyi/Features/AGENTS.md), [`Duiyi/Services/AGENTS.md`](Duiyi/Services/AGENTS.md), [`DuiyiTests/AGENTS.md`](DuiyiTests/AGENTS.md), [`DuiyiUITests/AGENTS.md`](DuiyiUITests/AGENTS.md) — incremental rules only; they link `docs/02`, never restate it.
 
-### Triage labels
+## One work queue
 
-Five canonical triage roles, each label string equal to its role name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+GitHub issues in `DavidTeam2008/mybuddy` are the only queue: status, priority, assignment, blockers.
+`docs/04-roadmap.md` is the current roadmap and migration journal; Phase 2 turns it into a now/next/later view that links issues; `docs/05` is a candidate ledger.
+A change under `docs/changes/<id>/` is a plan attached to one issue; its `tasks.md` is not a queue.
+Research or evidence may recommend work; they must not carry owner/status next steps — file an issue and link it.
 
-### Domain docs
+## Provenance boundary
 
-Single-context: `GLOSSARY.md` at the repo root and the D-series decision record in `docs/decisions.md`. See `docs/agents/domain.md`.
+This is a product-only extraction; current-repo history starts at `6cb33b8` (2026-11-23).
+Anything earlier — commits, dates, D-B*/D-AI*, OpenSpec history, `references/*`, harness — belongs to the parent
+repo (sibling clone `../realtimeTranslatorOptimize`, or `$PARENT_REPO`, HEAD `4e23e69`) [parent] and must be marked `[parent]` with path/SHA.
+Unmarked SHAs must resolve in this repo (`git cat-file -e <sha>^{commit}`). Never present parent facts as current facts.
 
-### Device testing
+## Hard rules
 
-Physical iPhone builds, signing, UI automation, acoustic smoke, and the DEBUG fixture-audio replay: see `docs/agents/device-testing.md`.
+- One fact, one home. Link, do not copy. Decisions only by D number; explain once in `docs/decisions.md`.
+- Known code-doc conflicts are registered once in [`docs/known-conflicts.md`](docs/known-conflicts.md); they are queue issues, not a second truth.
+- Requirements borrow OpenSpec methodology (Purpose / SHALL / Scenario / IDs / change / archive); no OpenSpec CLI.
+- A behavior change updates the owning doc/spec in the same PR; an investigation ends in a `docs/research/` file, not chat.
+- An investigation record includes symptom/repro, evidence path/run ID/commit/device, root-cause layers, exclusions, fix/flag/rollback, residual risk, do-not list.
+- Raw logs, device artifacts and run evidence stay in `.device-state/`; commit redacted conclusions and paths only.
+- Label evidence `confirmed` / `hypothesis` / `unverified`; one ASR sample is not causal.
+- `docs/archive/**` and `docs/changes/archive/**` are immutable; correct via a new change.
+- Do not edit `.claude/skills/**/SKILL.md`; map skills by pointer only.
+- Run `bash tools/check-docs.sh` before commit (warn-only + baseline); the phase gate uses the strict baseline form; Phase 5 makes the hook blocking.
 
-### Formal verification
+## Skill pointers (SKILL.md unchanged)
 
-`verify-utterance-identity` (`.claude/skills/verify-utterance-identity/SKILL.md`) checks the D8 utterance-identity promise with bounded exhaustive replay of the real assembler: `tools/verify-utterance-identity.sh`.
-
-`verify-tts-text-fidelity` (`.claude/skills/verify-tts-text-fidelity/SKILL.md`) checks that settled TTS clauses cover new meaning-bearing content, fabricate nothing, and settle idempotently: `tools/verify-tts-text-fidelity.sh`.
+| Skill | Works with |
+| --- | --- |
+| research / diagnosing-bugs | `docs/research/` |
+| domain-modeling | `GLOSSARY.md` + `docs/decisions.md` |
+| code-review / tdd | `docs/specs/` scenarios + `docs/AGENTS.md` |
+| to-spec / implement-spec | `docs/changes/<id>/` |
+| to-tickets / triage / wayfinder | GitHub issues + `docs/agents/triage-labels.md` |
+| pr | link issue / spec / evidence in the PR body |
+| writing-for-agents | this file + `docs/AGENTS.md` (budgets 78/150) |
+| prototype | `.device-state/`; write-up in `docs/research/` |

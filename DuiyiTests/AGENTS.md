@@ -1,7 +1,7 @@
 # AGENTS.md · DuiyiTests
 
 > 触发：新增/修改单元测试、调整测试替身或测试计数前先读本页。
-> 本页只写单元测试的增量约束；验证矩阵见 [`docs/decisions.md`](../../docs/decisions.md)「v1 冻结口径」与 [`docs/04-roadmap.md`](../../docs/04-roadmap.md)，测试入口见 [`README.md`](../../README.md)。
+> 本页只写单元测试的增量约束；验证矩阵见 [`docs/decisions.md`](../docs/decisions.md)「v1 冻结口径」与 [`docs/04-roadmap.md`](../docs/04-roadmap.md)，测试入口见 [`README.md`](../README.md)。
 
 ## 1. 框架与写法
 
@@ -12,7 +12,7 @@
 ## 2. 文件与命名
 
 - 新文件放 `DuiyiTests/<Subject>Tests.swift`，文件名按被测对象；不新建 target。
-- 复用现有风格：同文件内定义 `Mock*` / `Fake*` 替身，或使用 `App/PreviewSupport.swift` 的 `Preview*`。
+- 复用现有风格：同文件内定义 `Mock*` / `Fake*` 替身，或使用 `Duiyi/App/PreviewSupport.swift` 的 `Preview*`。
 
 ## 3. 测试替身
 
@@ -24,7 +24,7 @@
 ## 4. 只增不减
 
 - 测试只增不减：不删除、不改既有测试与断言；不得改期望值让失败变绿。
-- 新增测试后保持只增不减；计数以仓库当前测试结果为准（原 `harness/test-baseline.json` 未随提取保留）。
+- 新增测试后保持只增不减；计数以仓库当前测试结果为准（父仓库的 harness 测试基线未随提取保留）。
 - Xcode Test action 跑模拟器单元；原 `make check-tests` 计数门禁未随提取保留。
 - 方向性翻转（真·行为变更）必须在计划/PR 说明理由；修 bug 先补红测再修。
 
