@@ -28,7 +28,7 @@
 | Requirements | [`specs/README.md`](specs/README.md), [`changes/README.md`](changes/README.md) | behavior change or archive |
 | Evidence | [`research/README.md`](research/README.md), [`evidence/README.md`](evidence/README.md), [`archive/README.md`](archive/README.md), [`startup-performance-case.md`](research/startup-performance-case.md) | new evidence; never as current truth |
 | Verification | [`verification.md`](verification.md), [`invariants.tsv`](invariants.tsv) | test, device or measurement changes |
-| Process | [`agents/device-testing.md`](agents/device-testing.md), [`agents/domain.md`](agents/domain.md), [`agents/issue-tracker.md`](agents/issue-tracker.md), [`agents/triage-labels.md`](agents/triage-labels.md), [`work-queue.md`](work-queue.md), [`provenance.md`](provenance.md), [`known-conflicts.md`](known-conflicts.md), [`skills-map.md`](skills-map.md), [`migration-plan.md`](migration-plan.md) | workflow or tooling changes |
+| Process | [`agents/device-testing.md`](agents/device-testing.md), [`agents/domain.md`](agents/domain.md), [`agents/issue-tracker.md`](agents/issue-tracker.md), [`agents/triage-labels.md`](agents/triage-labels.md), [`agents/record-change.md`](agents/record-change.md), [`agents/archive-change.md`](agents/archive-change.md), [`work-queue.md`](work-queue.md), [`provenance.md`](provenance.md), [`known-conflicts.md`](known-conflicts.md), [`skills-map.md`](skills-map.md), [`migration-plan.md`](migration-plan.md) | workflow or tooling changes |
 | Assets | [`diagrams/`](diagrams/), [`images/`](images/), [`media/README.md`](media/README.md) | visual or media changes; same ownership rules |
 
 ## Ownership matrix
@@ -99,7 +99,7 @@ The register of unresolved code-vs-doc claims (D6 digest, TTS queue, manual defa
 
 ## Skills → doc home
 
-The full map is [`skills-map.md`](skills-map.md). Short form: research/diagnosing-bugs → `research/`; domain-modeling → `GLOSSARY.md` + `decisions.md`; code-review/tdd → `specs/` + `AGENTS.md`; to-spec/implement-spec → `changes/`; to-tickets/triage/wayfinder → GitHub issues; pr → issue/spec links; writing-for-agents → this file + `AGENTS.md`; codebase-design → `02`; prototype → `.device-state/`. No `.claude/skills/**/SKILL.md` is edited.
+The full map is [`skills-map.md`](skills-map.md). Short form: research/diagnosing-bugs → `research/`; domain-modeling → `GLOSSARY.md` + `decisions.md`; code-review/tdd → `specs/` + `AGENTS.md`; to-spec/implement-spec/record-change/archive-change → `changes/`; to-tickets/triage/wayfinder → GitHub issues; pr → issue/spec links; writing-for-agents → this file + `AGENTS.md`; codebase-design → `02`; prototype → `.device-state/`. Mattpocock and existing verification skills are untouched; the project adapters are allowlisted.
 
 ## Assets
 

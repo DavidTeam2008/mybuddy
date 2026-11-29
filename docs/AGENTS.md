@@ -54,6 +54,14 @@ Archive:
 2. Move to `<changes/archive/YYYY-MM-DD-slug/>`; add every file to `changes/archive/manifest.json` with its SHA-256; the directory is immutable afterwards.
 3. Merge the delta into `specs/<capability>.md`; update `Status`, `Verified`, `Supersedes`; add a one-line changelog entry; close the issue.
 
+## 3.1 to-spec checkpoint
+
+- After `/to-spec` creates a behavior-change issue and before implementation, run `/record-change #N`.
+- The issue is planning; `docs/changes/<id>/` is the plan; `docs/specs/<capability>.md` is the capability contract. Do not copy the issue body; link `Issue: #N`.
+- A bug fix, operational task, or research question with no capability change does not get a change; update the owning live doc or research page instead.
+- Procedure: [`agents/record-change.md`](agents/record-change.md).
+- After every task and acceptance evidence is complete, run `/archive-change #N`; it archives the change and merges the delta, but does not commit or close the issue.
+
 ## 4. Evidence rules
 
 - Evidence answers one question; it is not a plan. No owner/priority/next-step tables.
@@ -68,7 +76,7 @@ Archive:
 - Relative Markdown links only; no absolute local paths (`/Users/...`, `/home/...`); no line-number links (they drift).
 - Cite code by type/function/constant; cite a commit by SHA. Unmarked SHAs must resolve in this repo; pre-extraction dates need `[parent]` or `parent@`.
 - Do not restate a D# decision, default, threshold, test count or acceptance number outside its owning doc; link it.
-- Never modify `.claude/skills/**/SKILL.md`; skills point at docs, docs do not copy skills.
+- Never modify mattpocock or existing verification `.claude/skills/**/SKILL.md`; project adapters (`record-change`, `archive-change`) are the allowlisted exceptions. Skills point at docs; docs do not copy skills.
 - `diagrams/`, `images/`, `media/` follow the same ownership and provenance rules; no orphan assets.
 
 ## 6. New, moved, retired docs

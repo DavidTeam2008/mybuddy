@@ -5,12 +5,12 @@
 
 ## Lifecycle
 
-1. **Propose** — pick an open issue; create `<docs/changes/YYYY-MM-DD-slug/>` and write `proposal.md` (Why / What Changes / Out of Scope).
+1. **Propose** — run `/record-change #N` after `/to-spec` (or create the directory manually); write `proposal.md` (Why / What Changes / Out of Scope). The issue is planning, not the spec home.
 2. **Design** — `design.md` records Decisions (at least two alternatives, or an explicit “no alternative” plus reason), Risks, Verification and Rollback.
 3. **Plan** — `tasks.md` starts with the Delivery Contract (Change, Issue, Base, Scope allow, Scope deny, Acceptance, Verify, Evidence, Archive gate), then 3–7 `### Task N` blocks, each with exactly one checkbox and Files / Verify / Expected / Covers.
 4. **Delta** — `specs/<capability>/spec.md` holds `## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements` (only the sections that apply). ADDED/MODIFIED repeat the full Requirement/Scenario structure.
 5. **Apply** — implement the tasks; check each box only when its Verify passes; attach acceptance evidence to the issue.
-6. **Archive** — all tasks checked, acceptance evidenced, user confirmed: move to `archive/YYYY-MM-DD-<id>/`, record every file’s SHA-256 in [`archive/manifest.json`](archive/manifest.json), merge the delta into the capability spec, update the spec header and changelog, close the issue. Archive policy: [`archive/README.md`](archive/README.md).
+6. **Archive** — all tasks checked, acceptance evidenced, user confirmed: run `/archive-change #N`; it moves the change to `archive/YYYY-MM-DD-<id>/`, records every file’s SHA-256 in [`archive/manifest.json`](archive/manifest.json), merges the delta into the capability spec, and updates the spec header and changelog. Commit and close the issue separately. Archive policy: [`archive/README.md`](archive/README.md).
 
 ## Directory shape
 
@@ -47,6 +47,7 @@ Templates live only in `templates/`; there is no separate requirements compatibi
 ## Rules
 
 - No CLI: `python3 tools/check-docs.py --rules DOC009,DOC010,DOC011` is the validator. OpenSpec CLI remains a later A/B.
+- `/record-change #N` records a `to-spec` issue in this directory; `/archive-change #N` archives a completed change and merges its delta. Both keep the capability contract in `docs/specs`.
 - An active change is `Status: draft`; an archived change is `Status: archived` and immutable.
 - A change never defines product truth by itself; after archive, the merged spec is the truth and the change is history.
 - No checkboxes outside the task lines; steps are numbered lists.

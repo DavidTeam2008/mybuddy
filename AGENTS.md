@@ -17,7 +17,7 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | --- | --- |
 | onboard in 10 questions | this file → [`docs/README.md`](docs/README.md#10-onboarding-questions) → [`docs/AGENTS.md`](docs/AGENTS.md) |
 | build / test / run | [`README.md`](README.md) → [`docs/verification.md`](docs/verification.md) → [`docs/agents/device-testing.md`](docs/agents/device-testing.md) |
-| change product behavior / requirements | [`docs/01-product-design.md`](docs/01-product-design.md) → [`docs/specs/README.md`](docs/specs/README.md) → [`docs/changes/README.md`](docs/changes/README.md) → a change if behavior changes |
+| change product behavior / requirements | [`docs/01-product-design.md`](docs/01-product-design.md) → [`docs/specs/README.md`](docs/specs/README.md) → [`docs/changes/README.md`](docs/changes/README.md) → run `/record-change #N` after `/to-spec` when behavior changes |
 | change architecture | [`docs/02-architecture.md`](docs/02-architecture.md) → nearest module `AGENTS.md` |
 | know why a choice was made | [`docs/03-tech-choices.md`](docs/03-tech-choices.md) → [`docs/decisions.md`](docs/decisions.md) |
 | find / claim work | GitHub issues (`gh issue list --state open`) — the only queue; [`docs/04-roadmap.md`](docs/04-roadmap.md) is a now/next view |
@@ -61,17 +61,17 @@ Unmarked SHAs must resolve in this repo (`git cat-file -e <sha>^{commit}`). Neve
 - Raw logs, device artifacts and run evidence stay in `.device-state/`; commit redacted conclusions and paths only.
 - Label evidence `confirmed` / `hypothesis` / `unverified`; one ASR sample is not causal.
 - `docs/archive/**` and `docs/changes/archive/**` are immutable; correct via a new change.
-- Do not edit `.claude/skills/**/SKILL.md`; map skills by pointer only.
+- Do not edit mattpocock or existing verification skills; only allowlisted project adapters (`record-change`, `archive-change`) may add SKILL.md.
 - Run `python3 -I tools/check-docs.py` before commit; the pre-commit hook runs the strict checker and blocks on new findings.
 
-## Skill pointers (SKILL.md unchanged)
+## Skill pointers (mattpocock skills untouched)
 
 | Skill | Works with |
 | --- | --- |
 | research / diagnosing-bugs | `docs/research/` |
 | domain-modeling | `GLOSSARY.md` + `docs/decisions.md` |
 | code-review / tdd | `docs/specs/` scenarios + `docs/AGENTS.md` |
-| to-spec / implement-spec | `docs/changes/<id>/` |
+| to-spec / implement-spec / record-change / archive-change | issue → `docs/changes/<id>/` → `docs/specs`; issue is planning, docs/specs is the contract |
 | to-tickets / triage / wayfinder | GitHub issues + `docs/agents/triage-labels.md` |
 | pr | link issue / spec / evidence in the PR body |
 | writing-for-agents | this file + `docs/AGENTS.md` (budgets 78/150) |

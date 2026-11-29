@@ -19,3 +19,4 @@ CLAUDE.local.md
 Config/Local.xcconfig
 .device-state/
 .device-derived/
+.claude/worktrees/
