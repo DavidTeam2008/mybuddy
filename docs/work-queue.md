@@ -14,7 +14,7 @@
 
 | Artifact | Role | Never becomes |
 | --- | --- | --- |
-| [`04-roadmap.md`](04-roadmap.md) | current roadmap and pre-migration journal; Phase 2 rewrites it as a now/next/later theme view with `#N` rows | a status ledger, run log or WER/A-B table |
+| [`04-roadmap.md`](04-roadmap.md) | now/next/later theme view with `#N` rows; the frozen journal is in [`archive/roadmap-journal-2026-11-29.md`](archive/roadmap-journal-2026-11-29.md) | a status ledger, run log or WER/A-B table |
 | [`05-architecture-backlog.md`](05-architecture-backlog.md) | candidate ledger (C##): idea, evidence, promotion link | a second todo/in-progress list |
 | [`changes/<id>/tasks.md`](changes/) | execution checklist for exactly one issue | a cross-project plan or second state source |
 | [`research/`](research/) and [`evidence/`](evidence/) | evidence and recommendations | an owner/priority/next-step table |
@@ -30,4 +30,4 @@
 
 ## Migration note (until Phase 2)
 
-`docs/04-roadmap.md` still carries its pre-migration journal (about 20 live-status entries, long append-only cells). Until Phase 2 opens issues for those items and rewrites 04 as a view, treat its live-status lines as **snapshot evidence, not queue state**. The queue query is still `gh issue list --state open`. Phase 2 and its rollback are in [`migration-plan.md`](migration-plan.md).
+Phase 2 completed the queue split: `docs/04-roadmap.md` is now a now/next/later view of the 13 open issues, and the old journal is frozen at [`archive/roadmap-journal-2026-11-29.md`](archive/roadmap-journal-2026-11-29.md). The queue query remains `gh issue list --state open`; 04 is a view, not a state source. Phase 2 and its rollback are in [`migration-plan.md`](migration-plan.md).

@@ -24,7 +24,7 @@
 | Layer | Files | Owner / update trigger |
 | --- | --- | --- |
 | Router | [`../AGENTS.md`](../AGENTS.md), this file, [`AGENTS.md`](AGENTS.md) | only when routes or rules change |
-| Live truth | [`01-product-design.md`](01-product-design.md), [`02-architecture.md`](02-architecture.md), [`03-tech-choices.md`](03-tech-choices.md), [`04-roadmap.md`](04-roadmap.md), [`05-architecture-backlog.md`](05-architecture-backlog.md), [`decisions.md`](decisions.md), [`../GLOSSARY.md`](../GLOSSARY.md) | behavior/architecture/decision changes |
+| Live truth | [`01-product-design.md`](01-product-design.md), [`02-architecture.md`](02-architecture.md), [`03-tech-choices.md`](03-tech-choices.md), [`04-roadmap.md`](04-roadmap.md), [`decisions.md`](decisions.md), [`../GLOSSARY.md`](../GLOSSARY.md); [`05-architecture-backlog.md`](05-architecture-backlog.md) is a historical snapshot | behavior/architecture/decision changes |
 | Requirements | [`specs/README.md`](specs/README.md), [`changes/README.md`](changes/README.md) | behavior change or archive |
 | Evidence | [`research/README.md`](research/README.md), [`evidence/README.md`](evidence/README.md), [`archive/README.md`](archive/README.md), [`case-startup-performance.md`](case-startup-performance.md) | new evidence; never as current truth |
 | Verification | [`verification.md`](verification.md), [`invariants.tsv`](invariants.tsv) | test, device or measurement changes |
@@ -79,7 +79,7 @@ Fact-home documents start with a blockquote header; router, indexes and module `
 ## One work queue
 
 `DavidTeam2008/mybuddy` GitHub issues are the only queue; [`work-queue.md`](work-queue.md) records the boundary and is not itself a queue.
-- `04-roadmap.md` is the current roadmap and pre-migration journal; Phase 2 rewrites it as a now/next/later view that links issues and owns no status. Until then, treat its journal lines as snapshot evidence (see [`work-queue.md`](work-queue.md)).
+- `04-roadmap.md` is a now/next/later view that links open issues and owns no status; the pre-migration journal is frozen under [`archive/roadmap-journal-2026-11-29.md`](archive/roadmap-journal-2026-11-29.md).
 - `05-architecture-backlog.md` is a candidate ledger (C##): idea, evidence, promotion link; it owns no status.
 - `changes/<id>/tasks.md` is the execution checklist for exactly one issue.
 - `research/` and `evidence/` may recommend work; file an issue instead of adding a next-step table.
@@ -115,7 +115,7 @@ Every asset is referenced by a doc or registered here. The checker (DOC015) acce
 ## Read budget and do-not-read
 
 - Start with the router + this page (~210 lines). Then read at most two documents from the route table; open `02` by section, not linearly.
-- Do not read `04-roadmap.md` linearly: it still carries a pre-migration journal; use the top view after Phase 2.
+- Do not read `04-roadmap.md` linearly: it is a now/next/later view; use the issue table.
 - Do not read raw research evidence as current behavior; read the live doc first, then the research page that names it.
 - Do not read `changes/archive/`, `archive/`, `media/` or SVG sources unless the task is about that history or asset.
 - Do not use an issue body, a change `tasks.md`, or a research page as a spec home.

@@ -17,8 +17,8 @@
 | Phase | State | Outcome |
 | --- | --- | --- |
 | 0 — tooling | done | checker, mutation suite, fixture and baseline are committed; `Localizable.xcstrings` was a separate commit |
-| 1 — router/ownership/provenance | current | root router, docs map, directory rules, ownership matrix, provenance, verification and layer indexes |
-| 2 — one queue | pending | exactly the B1/B2 issues; 04 becomes a now/next/later view; 05 becomes a snapshot |
+| 1 — router/ownership/provenance | done | root router, docs map, directory rules, ownership matrix, provenance, verification and layer indexes |
+| 2 — one queue | done | exactly the B1/B2 issues; 04 is a now/next/later view; 05 is a snapshot |
 | 3 — requirements | pending | spec headers, one seed change, templates and archive skeleton |
 | 4 — evidence/facts/conflicts | pending | research headers, case-study move, conflict issues, fact cross-checks |
 | 5 — contract | pending | remove stubs, shrink the baseline, make the docs gate blocking |
@@ -30,7 +30,7 @@
 - No docs changed in Phase 0.
 - Gate: 33/33 mutation cases; fixture 35 Markdown / 0 findings; repository baseline 407 findings suppressed / 0 new.
 
-## Phase 1 — router, ownership and provenance (current)
+## Phase 1 — router, ownership and provenance (done)
 
 Deliverables:
 
@@ -56,7 +56,7 @@ The last command must exit 0 with fewer than 407 total findings and no added key
 
 ## Phase 2 — one queue
 
-- Open only the B1/B2 set: 13 issues, five canonical triage labels, product/device work `ready-for-human`, executable work `ready-for-agent`.
+- Open only the B1/B2 set: 13 issues (#94–#106), five canonical triage labels, product/device work `ready-for-human`, executable work `ready-for-agent`.
 - B3, B4 and the C## candidates are **not** filed; they remain in the frozen journal and the 05 snapshot as deferred evidence.
 - Rewrite `04-roadmap.md` as a now/next/later view; every row links an issue. Freeze the old body under [`archive/`](archive/) with `Status: archived`, `Archived`, `Reason`, `Superseded by` and a provenance header.
 - Mark `05-architecture-backlog.md` `Status: snapshot`; new candidates enter through an issue, not a new row.

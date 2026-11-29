@@ -52,29 +52,8 @@
     },
     {
       "rule": "DOC002",
-      "path": "docs/04-roadmap.md",
-      "line": 237,
-      "message": "backticked path does not exist: .hvigor/",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
-      "path": "docs/04-roadmap.md",
-      "line": 237,
-      "message": "backticked path does not exist: build/",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
-      "path": "docs/04-roadmap.md",
-      "line": 238,
-      "message": "backticked path does not exist: tools/generate-order-file.sh",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
       "path": "docs/05-architecture-backlog.md",
-      "line": 47,
+      "line": 48,
       "message": "backticked path does not exist: Domain/LanguageCatalog.swift",
       "blocking": false
     },
@@ -801,41 +780,6 @@
     },
     {
       "rule": "DOC008",
-      "path": "docs/04-roadmap.md",
-      "line": 19,
-      "message": "pre-extraction date without [parent]: 2026-11-02",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/04-roadmap.md",
-      "line": 20,
-      "message": "pre-extraction date without [parent]: 2026-11-02",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/04-roadmap.md",
-      "line": 21,
-      "message": "pre-extraction date without [parent]: 2026-11-17",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/04-roadmap.md",
-      "line": 144,
-      "message": "pre-extraction date without [parent]: 2026-11-17",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/04-roadmap.md",
-      "line": 231,
-      "message": "pre-extraction date without [parent]: 2026-11-02",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
       "path": "docs/05-architecture-backlog.md",
       "line": 9,
       "message": "pre-extraction date without [parent]: 2026-11-02",
@@ -1277,69 +1221,6 @@
     },
     {
       "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 24,
-      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 24,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 32,
-      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 32,
-      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 32,
-      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 42,
-      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 82,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '20,000'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 86,
-      "message": "conversation.pane_history_limit is restated outside its home (docs/01-product-design.md): '最多 3 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/04-roadmap.md",
-      "line": 140,
-      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
       "path": "docs/agents/device-testing.md",
       "line": 128,
       "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
@@ -1599,41 +1480,6 @@
     },
     {
       "rule": "DOC019",
-      "path": "docs/04-roadmap.md",
-      "line": 32,
-      "message": "live status outside the issue queue: 待真机",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/04-roadmap.md",
-      "line": 34,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/04-roadmap.md",
-      "line": 35,
-      "message": "live status outside the issue queue: 待验证",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/04-roadmap.md",
-      "line": 36,
-      "message": "live status outside the issue queue: 部分实现",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/04-roadmap.md",
-      "line": 88,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
       "path": "docs/research/simultaneous-translation-quality.md",
       "line": 223,
       "message": "live status outside the issue queue: 待真机",
@@ -1672,34 +1518,6 @@
       "path": "docs/specs/navigation.md",
       "line": 66,
       "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC020",
-      "path": "docs/04-roadmap.md",
-      "line": 9,
-      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
-      "blocking": true
-    },
-    {
-      "rule": "DOC020",
-      "path": "docs/04-roadmap.md",
-      "line": 244,
-      "message": "hardcoded decision range: D1–D7; link decisions.md instead",
-      "blocking": true
-    },
-    {
-      "rule": "DOC020",
-      "path": "docs/04-roadmap.md",
-      "line": 262,
-      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
-      "blocking": true
-    },
-    {
-      "rule": "DOC020",
-      "path": "docs/04-roadmap.md",
-      "line": 263,
-      "message": "hardcoded decision range: D5–D7; link decisions.md instead",
       "blocking": true
     },
     {
@@ -1783,27 +1601,6 @@
       "rule": "DOC022",
       "path": "docs/03-tech-choices.md",
       "line": 138,
-      "message": "sole-source claim outside the allowed files: 唯一真源",
-      "blocking": true
-    },
-    {
-      "rule": "DOC022",
-      "path": "docs/04-roadmap.md",
-      "line": 9,
-      "message": "sole-source claim outside the allowed files: 唯一真源",
-      "blocking": true
-    },
-    {
-      "rule": "DOC022",
-      "path": "docs/04-roadmap.md",
-      "line": 244,
-      "message": "sole-source claim outside the allowed files: 唯一真源",
-      "blocking": true
-    },
-    {
-      "rule": "DOC022",
-      "path": "docs/04-roadmap.md",
-      "line": 262,
       "message": "sole-source claim outside the allowed files: 唯一真源",
       "blocking": true
     },

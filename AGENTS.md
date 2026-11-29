@@ -20,7 +20,7 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | change product behavior / requirements | [`docs/01-product-design.md`](docs/01-product-design.md) → [`docs/specs/README.md`](docs/specs/README.md) → [`docs/changes/README.md`](docs/changes/README.md) → a change if behavior changes |
 | change architecture | [`docs/02-architecture.md`](docs/02-architecture.md) → nearest module `AGENTS.md` |
 | know why a choice was made | [`docs/03-tech-choices.md`](docs/03-tech-choices.md) → [`docs/decisions.md`](docs/decisions.md) |
-| find / claim work | GitHub issues (`gh issue list --state open`) — the only queue; [`docs/04-roadmap.md`](docs/04-roadmap.md) is the current roadmap and migration journal |
+| find / claim work | GitHub issues (`gh issue list --state open`) — the only queue; [`docs/04-roadmap.md`](docs/04-roadmap.md) is a now/next view |
 | investigate a bug / research | [`docs/agents/device-testing.md`](docs/agents/device-testing.md) → [`docs/AGENTS.md`](docs/AGENTS.md) §4 → [`docs/research/README.md`](docs/research/README.md) → write `docs/research/<topic>-YYYY-MM-DD.md` |
 | read pre-extraction history | [Provenance boundary](#provenance-boundary) below; parent repo is read-only |
 
@@ -40,7 +40,7 @@ Module contracts: [`Duiyi/Features/AGENTS.md`](Duiyi/Features/AGENTS.md), [`Duiy
 ## One work queue
 
 GitHub issues in `DavidTeam2008/mybuddy` are the only queue: status, priority, assignment, blockers.
-`docs/04-roadmap.md` is the current roadmap and migration journal; Phase 2 turns it into a now/next/later view that links issues; `docs/05` is a candidate ledger.
+`docs/04-roadmap.md` is a now/next/later view that links open issues; `docs/05` is a historical snapshot, not a queue.
 A change under `docs/changes/<id>/` is a plan attached to one issue; its `tasks.md` is not a queue.
 Research or evidence may recommend work; they must not carry owner/status next steps — file an issue and link it.
 

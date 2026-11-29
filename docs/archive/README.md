@@ -20,12 +20,11 @@
 
 | Path | Archived | Reason | Superseded by |
 | --- | --- | --- | --- |
-| (none yet) | — | The current archive is empty. The first entries arrive in migration Phase 2/4. | — |
+| [`roadmap-journal-2026-11-29.md`](roadmap-journal-2026-11-29.md) | 2026-11-29 | Phase 2 replaced the live roadmap with a GitHub-issue view | [`../04-roadmap.md`](../04-roadmap.md) |
 
-## Planned first entries
+## Planned later entries
 
 These moves are designed but **not executed** yet (see [`../migration-plan.md`](../migration-plan.md)):
 
-- `<docs/archive/roadmap-journal-2026-11-29.md>` — the frozen pre-migration body of `docs/04-roadmap.md` after Phase 2 rewrites 04 as a now/next/later view.
 - Superseded UI-audit snapshots, if Phase 4 decides a newer audit replaces one; each keeps its `Superseded by` link.
 - Old paths of moved docs (for example the startup case study) keep a stub for one phase before the stub itself is removed in Phase 5.
