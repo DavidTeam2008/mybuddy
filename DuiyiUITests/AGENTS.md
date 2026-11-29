@@ -11,7 +11,7 @@
 
 ## 2. 启动前置
 
-- 每次 `app.launch()` 前加 `-duiyi.onboardingComplete YES`，否则 `fullScreenCover` 盖住首页、按钮 not hittable。
+- 所有用例经 `UITestApp.make` 启动：它加 `-duiyi.onboardingComplete YES`（否则 `fullScreenCover` 盖住首页、按钮 not hittable），并用 `-duiyi.storeFile` / `-duiyi.prefsSuite` 把 SwiftData 和 UserDefaults 重定向到本次测试专用的容器；真机跑 UI 测试不得碰开发者真实历史、语言对或换手偏好。
 - 该参数只跳过引导，不授予麦克风/语音识别权限；权限用 SpringBoard 轮询显式点“允许”，不要只靠 `addUIInterruptionMonitor`。
 - 依赖全新安装状态时先卸载 App（模拟器 `simctl uninstall`），不要依赖残留状态。
 
@@ -30,13 +30,15 @@
 
 ## 5. 语音用例
 
-- `testSimultaneousListeningPressure` 在模拟器 `XCTSkip` 是预期（无 `SpeechTranscriber`），skip 原因必须写清；不得 mock 能力检查或改断言变绿。
-- 真机验证：Mac 用 `say -v Samantha` 外放，手机放扬声器旁 30–50 cm；用 `listening-control` 文案变化判断真的开始听，不能只看按钮存在。
-- 该用例抓到的字幕会打到日志，可直接与原句比对；不要放宽断言掩盖识别差异。
+- `testSimultaneousListeningPressure` 只在模拟器 `XCTSkip`（无 `SpeechTranscriber`），skip 原因必须写清；真机上 `SpeechTranscriber.isAvailable == false` 直接失败，不得用 skip 掩盖能力缺失，也不得 mock 能力检查或改断言变绿。
+- 真机验证：先启动测试，等 App 进入同传并开始监听（`listening-control` 文案变化）后，Mac 用 `say -v Samantha` 外放并持续到采集窗口结束；手机放扬声器旁 30–50 cm。先播完再跑会在 build/安装和测试前置期间播完，导致假失败。
+- `measure` 会先跑一次丢弃的暖场再跑计时（`iterationCount + 1`）；本用例两次窗口都采集字幕，任一次听到语音即可。没有可听语音时失败是有意的：语音测试不接受无声环境下的假绿。
+- 用例断言至少一行 `caption-history`、行内容非空、且至少一行含汉字译文（本用例固定 English → 中文；译文未落定时 `displayText` 会回退英文原文）。字幕/译文的确定性质量门禁在 `tools/fixture-run.sh`（`emptyTranslationRows == 0` 等），语义正确性仍按 `docs/research/simultaneous-translation-quality.md` 人工评审。
+- 日志里的字幕可直接与原句比对；不要放宽断言掩盖识别差异。
 
 ## 6. 性能用例
 
-- `testColdLaunch` 用 `XCTApplicationLaunchMetric`；当前用例是 Debug/模拟器 3 次迭代的回归冒烟，不能支撑性能结论。`AppLaunchTracker` 240–280ms 是“进程创建 → 首帧提交”口径；0.31–0.33s 仅作历史参考，两者不可混引。
+- `testColdLaunch` 用 `XCTApplicationLaunchMetric`，并与其他 UI 用例一样跳过引导、使用隔离 store/prefs；当前用例是 Debug/模拟器 3 次迭代的回归冒烟，不能支撑性能结论。`AppLaunchTracker` 240–280ms 是“进程创建 → 首帧提交”口径；0.31–0.33s 仅作历史参考，两者不可混引。
 - 模拟器会把 pre-main 高估 20 倍以上；性能结论必须 Release 真机、n≥10、同口径（见 [`docs/decisions.md`](../docs/decisions.md) D1 与 [`docs/research/startup-performance-case.md`](../docs/research/startup-performance-case.md)）。
 
 ## 7. 完成判据

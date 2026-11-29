@@ -94,6 +94,8 @@ xcodebuild test -project Duiyi.xcodeproj -scheme Duiyi \
   -resultBundlePath /tmp/duiyi-device-ui.xcresult
 ```
 
+所有 UI 用例通过 `UITestApp.make` 带上隔离 store/prefs，不会写开发者的真实历史与设置。`testSimultaneousListeningPressure` 在真机上 `SpeechTranscriber.isAvailable == false` 会失败（不是 skip），且必须有可听语音才会产出字幕/翻译断言。先启动测试，等 App 进入同传并开始监听（`listening-control` 文案变化）后再按 §5 持续播放到采集窗口结束；先播完再跑会被 build/安装和 8+3 秒前置耗尽，造成假失败。
+
 已知问题：Xcode 27.1 + iOS 27.2.1 下 runner 可能以 code 74 退出（`failed to background` / `IDE disconnection`）。先按 §1 检查锁屏、UI 自动化、Xcode 退出与 USB；仍失败则改用 §3 的 agent-device。
 
 失败时导出设备侧诊断，先看 `testmanagerd.log` 与 `StandardOutputAndStandardError.txt`：

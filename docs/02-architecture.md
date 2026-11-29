@@ -462,7 +462,7 @@ MeetingRecognition.languages(multilingual:pinned:display:)
 | 诊断 | ring buffer 淘汰、聚合计数、会话 begin/end、submit→apply 延迟、拒收原因、JSON 字段 | `DuiyiTests`（`DiagnosticsRecorderTests`、`TranslationPipelineDiagnosticsTests`） |
 | 真机 | 语音、翻译、TTS、持久化、长会话 | 真机手动验证（原 harness 脚本未随提取保留） |
 
-基线：以仓库当前 `DuiyiTests` / `DuiyiUITests` 结果为准；原 harness 的基线计数未随提取保留。模拟器没有 `SpeechTranscriber` 时 `testSimultaneousListeningPressure` 会 skip；真机上 `SpeechTranscriber.isAvailable == false` 也会 skip，skip 不等于通过。
+基线：以仓库当前 `DuiyiTests` / `DuiyiUITests` 结果为准；原 harness 的基线计数未随提取保留。`testSimultaneousListeningPressure` 只在模拟器（没有 `SpeechTranscriber`）skip；真机上 `SpeechTranscriber.isAvailable == false` 直接失败，skip 不等于通过，真机能力缺失也不允许静默跳过。
 
 ---
 

@@ -1,32 +1,30 @@
 import Speech
 import XCTest
 
-/// 端到端压力 + 翻译自验证脚本。
+/// 端到端压力 + 字幕/翻译断言。
 ///
 /// 拆成两个用例，因为两件事对**运行环境**的要求不同：
-/// - `testSimultaneousListeningPressure`：需要真实端侧听写，只能在支持
+/// - `testSimultaneousListeningPressure`：需要真实端侧听写和可听语音，只能在支持
 ///   `SpeechTranscriber` 的真机跑；模拟器上显式 skip 并写明原因。
 /// - `testHomeModuleNavigation`：纯导航，任何环境都能跑，保留覆盖率。
 final class SimultaneousFlowTests: XCTestCase {
     private let timeout: TimeInterval = 15
+    private var isolationID = ""
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        isolationID = UITestApp.isolationID(for: self)
     }
 
-    /// 启动 App 并声明前置条件：引导页已完成。
+    /// 启动 App 并隔离本次运行的数据。
     ///
-    /// 起因：全新安装时 `duiyi.onboardingComplete` 为 false，RootView 会用
-    /// fullScreenCover 盖一层 OnboardingView。首页按钮在无障碍树里「存在」，
-    /// 但被覆盖层挡住 → `waitForExistence` 通过、`tap()` 抛
-    /// "Failed to not hittable"。这个用例之前靠模拟器里残留的旧状态才通过，
-    /// 属于依赖环境的假绿。
-    ///
-    /// 走 UserDefaults 的 argument domain（优先级最高），不需要改生产代码，
-    /// 也不需要依赖 OnboardingView 的文案与结构。
+    /// 引导页、SwiftData 与 UserDefaults 的隔离统一由 `UITestApp.make` 负责；
+    /// 真机跑 UI 测试时不会碰开发者真实的历史、语言对或换手偏好。
     private func launchApp() -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launchArguments += ["-duiyi.onboardingComplete", "YES"]
+        let app = UITestApp.make(
+            storeFile: "simultaneous-\(isolationID)",
+            prefsSuite: "simultaneous-\(isolationID)"
+        )
         app.launch()
         handleSystemAlerts(app)
         return app
@@ -38,37 +36,39 @@ final class SimultaneousFlowTests: XCTestCase {
     /// main thread），所以这里不能 `await`。`isAvailable` 已足够——实测中
     /// locale(en-US)/locale(zh-CN) 都受支持，唯一失败项就是 `isAvailable`；
     /// 真正的 locale 不匹配会由 App 自己抛出 `languageUnsupported`。
-    private var speechTranscriptionUnavailableReason: String? {
-        SpeechTranscriber.isAvailable
-            ? nil
-            : "SpeechTranscriber.isAvailable=false（该运行时没有端侧转写器；iOS 模拟器属于此类）"
-    }
-
     func testSimultaneousListeningPressure() throws {
-        if let reason = speechTranscriptionUnavailableReason {
+        guard SpeechTranscriber.isAvailable else {
+            #if targetEnvironment(simulator)
             throw XCTSkip("""
-                跳过真实听写路径：\(reason)。
-                实测依据见 references/verification.md（模拟器无 SpeechTranscriber）：
-                locale(en-US)=en_US、locale(zh-CN)=zh_CN 均受支持，SFSpeechRecognizer
-                .available/.onDevice 均为 true，但 SpeechTranscriber.isAvailable=false，
-                App 因此正确显示「这台设备暂时不能离线识别这段语言。」。
-                该路径请在真机验证。
+                跳过真实听写路径：模拟器没有端侧转写器（SpeechTranscriber.isAvailable=false）。
+                该路径必须在真机验证；真机上能力缺失会让本用例失败，而不是 skip。
                 """)
+            #else
+            XCTFail("""
+                真机 SpeechTranscriber.isAvailable=false：端侧转写能力缺失。
+                能力缺失在真机上不是可接受的 skip，请检查设备与语言资源。
+                """)
+            return
+            #endif
         }
 
         let app = launchApp()
 
-        // 内存/CPU/时钟度量：只跑 1 次迭代
+        // XCTest 先跑一次丢弃的暖场，再跑 1 次计时（iterationCount + 1）。
+        // 两次窗口都采集字幕：操作者只需在测试运行期间播放，任一次听到即可；
+        // 只保留最后一次会因“语音落在暖场”而假失败。
         let options = XCTMeasureOptions()
         options.iterationCount = 1
+        var snapshots: [CaptionSnapshot] = []
         measure(metrics: [XCTMemoryMetric(), XCTCPUMetric(), XCTClockMetric()], options: options) {
             enterSimultaneousAndStart(app)
             sleep(20)
-            dumpCaptions(app, tag: "AFTER-20S")
+            snapshots.append(captureCaptions(app, tag: "AFTER-20S-\(snapshots.count + 1)"))
             tapListeningControl(app)
             app.buttons["nav-home"].tap()
         }
 
+        assertCaptionsProduced(snapshots)
         try assertHomeModuleNavigation(app)
     }
 
@@ -242,21 +242,69 @@ final class SimultaneousFlowTests: XCTestCase {
         }
     }
 
-    private func dumpCaptions(_ app: XCUIApplication, tag: String) {
+    private struct CaptionSnapshot {
+        var live = ""
+        var history: [String] = []
+        var source = ""
+    }
+
+    /// Reads and prints the caption column, then returns the labels so the
+    /// caller can assert after the measurement block.
+    private func captureCaptions(_ app: XCUIApplication, tag: String) -> CaptionSnapshot {
+        let live = app.staticTexts.matching(identifier: "caption-live").firstMatch
+        let source = app.staticTexts.matching(identifier: "caption-source").firstMatch
+        let history = app.staticTexts.matching(identifier: "caption-history").allElementsBoundByIndex
+
+        let snapshot = CaptionSnapshot(
+            live: live.exists ? live.label : "",
+            history: history.map { $0.label },
+            source: source.exists ? source.label : ""
+        )
+
         print("===CAPTIONS-\(tag)-LIVE===")
-        for e in app.staticTexts.matching(identifier: "caption-live").allElementsBoundByIndex {
-            print("live: [\(e.label)]")
-        }
+        print("live: [\(snapshot.live)]")
         print("===CAPTIONS-\(tag)-HISTORY===")
-        for e in app.staticTexts.matching(identifier: "caption-history").allElementsBoundByIndex {
-            print("hist: [\(e.label)]")
+        for line in snapshot.history {
+            print("hist: [\(line)]")
         }
         print("===CAPTIONS-\(tag)-SOURCE===")
-        for e in app.staticTexts.matching(identifier: "caption-source").allElementsBoundByIndex {
-            print("src: [\(e.label)]")
-        }
+        print("src: [\(snapshot.source)]")
         print("===CAPTIONS-\(tag)-MIC===")
         print("mic: [\(listeningLabel(app))]")
+        return snapshot
+    }
+
+    /// The pressure test is the only UI test that observes the real speech
+    /// path, so it must fail when no captions or no translation were produced.
+    ///
+    /// Translation-quality scoring (empty translations, U+FFFD, WER, coverage)
+    /// belongs to `tools/fixture-run.sh`, which runs the same pipeline from a
+    /// deterministic audio file and asserts `emptyTranslationRows == 0`.
+    private func assertCaptionsProduced(_ snapshots: [CaptionSnapshot]) {
+        let history = snapshots.flatMap { $0.history }
+        XCTAssertFalse(
+            history.isEmpty,
+            """
+            两个 20 秒采集窗口都没有 caption-history：听写/字幕链路没有产出。
+            真机运行期间确认 Mac 扬声器在播放语音（见 DuiyiUITests/AGENTS.md §5）。
+            """
+        )
+        XCTAssertTrue(
+            history.allSatisfy {
+                !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            },
+            "caption-history 含空行"
+        )
+
+        // 本用例固定 English → 中文。译文未落定时 displayText 会回退到英文
+        // 原文，所以“至少一行含汉字”能区分真译文与回退原文。
+        let translatedRows = history.filter {
+            $0.range(of: "\\p{Han}", options: .regularExpression) != nil
+        }
+        XCTAssertFalse(
+            translatedRows.isEmpty,
+            "有字幕行但没有任何中文译文：翻译链路没有产出"
+        )
     }
 
     private func listeningLabel(_ app: XCUIApplication) -> String {
