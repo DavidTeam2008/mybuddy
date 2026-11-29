@@ -1,9 +1,12 @@
 # 系统 chrome 与面对面玻璃（#45）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: per-ticket Liquid Glass record superseded by the final acceptance
+> Superseded by: [../research/ui-final-audit.md](../research/ui-final-audit.md)
 > Question: Does the shared system chrome and face-to-face glass meet the #45 acceptance criteria?
 > Confidence: confirmed
 > Evidence: local-only
@@ -23,7 +26,7 @@
 
 ## 验证
 
-- 截图：`docs/research/ui-glass-chrome/face-to-face-light.png`、`face-to-face-dark.png`（恢复任务后、未开始聆听 → 玻璃麦克风）；失败态见 `face-to-face-failed-light.png`（不透明 danger 圆 + 感叹号）。
+- 截图：`docs/archive/ui-glass-chrome/face-to-face-light.png`、`face-to-face-dark.png`（恢复任务后、未开始聆听 → 玻璃麦克风）；失败态见 `face-to-face-failed-light.png`（不透明 danger 圆 + 感叹号）。
 - `DuiyiUITests`：`nav-home`/`nav-history`/`taskbar-new-task`/`taskbar-end-task` 现在位于系统 toolbar，identifier 与禁用态由 `HitTargetTests.testModuleToolbarEntries` 覆盖；系统 toolbar item 的无障碍框由 Apple 管理（实测约 44×36），不再按自定义控件量测。
 - 自定义控件（DirectionBar、VoiceOut、chips、历史筛选、设置齿轮）仍按 ≥44×44 断言。
 - 单测/静态/UI 套件结果见 PR。

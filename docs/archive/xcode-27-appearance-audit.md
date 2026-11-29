@@ -1,9 +1,12 @@
 # Xcode 27 系统外观审计（#42）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: superseded by the semantic-token and final UI evidence
+> Superseded by: [../research/ui-tokens.md](../research/ui-tokens.md)
 > Question: What system component appearance does Xcode 27 produce at the current baseline?
 > Confidence: confirmed
 > Evidence: local-only

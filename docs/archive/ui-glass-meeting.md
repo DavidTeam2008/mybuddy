@@ -1,9 +1,12 @@
 # 会议记录系统 chrome（#48）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: per-ticket Liquid Glass record superseded by the final acceptance
+> Superseded by: [../research/ui-final-audit.md](../research/ui-final-audit.md)
 > Question: Does the meeting system chrome meet the #48 acceptance criteria?
 > Confidence: confirmed
 > Evidence: local-only
@@ -20,7 +23,7 @@
 
 ## 验证
 
-- 截图：`docs/research/ui-glass-meeting/meeting-light.png`、`meeting-dark.png`。
+- 截图：`docs/archive/ui-glass-meeting/meeting-light.png`、`meeting-dark.png`。
 - UI 测试：`testRestoredTaskShowsResumePrompt`（新建任务/恢复提示）、`testModuleToolbarEntries`（toolbar identifier）覆盖本模块；全部通过。
 - 单测/静态/UI 套件结果见 PR。
 

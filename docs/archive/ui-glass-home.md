@@ -1,9 +1,12 @@
 # 首页系统 chrome（#46）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: per-ticket Liquid Glass record superseded by the final acceptance
+> Superseded by: [../research/ui-final-audit.md](../research/ui-final-audit.md)
 > Question: Does the home system chrome meet the #46 acceptance criteria?
 > Confidence: confirmed
 > Evidence: local-only
@@ -20,7 +23,7 @@
 
 ## 验证
 
-- 截图：`docs/research/ui-glass-home/light-home.png`、`dark-home.png`（大标题、玻璃 toolbar、不透明卡片）。
+- 截图：`docs/archive/ui-glass-home/light-home.png`、`dark-home.png`（大标题、玻璃 toolbar、不透明卡片）。
 - `DuiyiUITests`：`assertHomeModuleNavigation`/`testHistoryFilterChips` 经 `home-history`（现在是 toolbar 项）进入历史；`testHomeSettingsSheetChipLayout` 经 `settings-open` 打开系统 sheet，均通过。
 - 单测/静态/UI 套件结果见 PR；generic iOS 真机构建通过。
 

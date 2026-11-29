@@ -1,9 +1,12 @@
 # 同声传译系统 chrome（#47）
 
-> Status: snapshot
+> Status: archived
 > Class: snapshot
 > Date: 2026-11-25
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: per-ticket Liquid Glass record superseded by the final acceptance
+> Superseded by: [../research/ui-final-audit.md](../research/ui-final-audit.md)
 > Question: Does the interpretation system chrome meet the #47 acceptance criteria?
 > Confidence: confirmed
 > Evidence: local-only
@@ -21,7 +24,7 @@
 
 ## 验证
 
-- 截图：`docs/research/ui-glass-interpretation/interpretation-light.png`、`interpretation-dark.png`。
+- 截图：`docs/archive/ui-glass-interpretation/interpretation-light.png`、`interpretation-dark.png`。
 - UI 测试：`assertHomeModuleNavigation`、`testDirectionBarAndVoiceOut`、`testLanguageChips` 覆盖本模块导航/方向条/语言 chip；全部通过。
 - 单测/静态/UI 套件结果见 PR。
 

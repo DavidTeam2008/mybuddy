@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Documentation gate. Warn-only against the checked-in baseline until migration Phase 5.
+# Documentation gate. Warn-only against the checked-in baseline.
 # Run from anywhere; it resolves the repo root itself.
 
 set -euo pipefail

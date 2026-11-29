@@ -1,15 +1,16 @@
 fact	home	consumers	update_trigger	checker_rule
 Product vocabulary / term meaning	GLOSSARY.md	all docs use the term; never copy the definition	term added or meaning changed	DOC014 (vocabulary aliases)
-Frozen decision (D#) and v1 frozen scope	docs/decisions.md	01-05, specs, changes, code comments and issues cite D# only; never restate the row	decision confirmed or superseded	DOC006, DOC020
+Frozen decision (D#) and v1 frozen scope	docs/decisions.md	01-04, specs, changes, code comments and issues cite D# only; never restate the row	decision confirmed or superseded	DOC006, DOC020
 Current user-visible behavior, defaults and visible limits	docs/01-product-design.md	specs, README and issues link; module AGENTS and research never restate	behavior or default change	DOC012, DOC013, DOC014
 Architecture, mechanism, module contracts and invisible thresholds	docs/02-architecture.md	module AGENTS link; 03 may cite; 01 and module bodies never restate	code structure or mechanism change	DOC012, DOC013, DOC014
 Tech choice, rationale and rejected alternatives	docs/03-tech-choices.md	02 and decisions link; 01 and issues never restate	choice change	DOC014
 Priority themes (now/next/later view)	docs/04-roadmap.md	queue and README link; is not a status ledger	theme reorder	DOC019
 Acceptance criteria and history	docs/archive/roadmap-journal-2026-11-29.md	specs, changes and issues link; research never claims current	new archive entry	DOC007, DOC019
-Candidate ideas (C##)	docs/05-architecture-backlog.md	04 and issues link; is not a second todo queue	candidate added or promoted	DOC019
-Work queue, live status, priority, assignee, blockers	GitHub issues DavidTeam2008/mybuddy	04, 05 and changes link by #N; never copy state into docs	every state change	DOC019
+Candidate ideas (C##)	docs/archive/05-architecture-backlog.md	04 and issues link; archived snapshot, not a queue	archived snapshot; new candidates enter as issues	DOC019
+Work queue, live status, priority, assignee, blockers	GitHub issues DavidTeam2008/mybuddy	04 and changes link by #N; never copy state into docs	every state change	DOC019
+Queue policy and artifact roles	docs/work-queue.md	AGENTS.md, docs/README.md and docs/agents/issue-tracker.md link; no other doc restates	queue rule or artifact-role change	DOC019, DOC022
 Current capability contract (R#/S#)	docs/specs/<capability>.md	01, changes and tests link; issue bodies and module AGENTS never restate	behavior change or archive	DOC009
-Change proposal, design, tasks and delta	docs/changes/<id>/	issue and PR link; 04, 05 and research never host a second plan	propose, apply or archive	DOC010
+Change proposal, design, tasks and delta	docs/changes/<id>/	issue and PR link; 04 and research never host a second plan	propose, apply or archive	DOC010
 Archived change history	docs/changes/archive/<id>/	spec changelog and issue link; live docs never restate	archive (immutable)	DOC011
 Durable research answer	docs/research/<topic>-YYYY-MM-DD.md (Status: snapshot; Class: durable)	decisions, specs and issues link; live docs and roadmap never restate	research complete	DOC007, DOC014
 Investigation / root-cause record	docs/research/<topic>-YYYY-MM-DD.md (Status: snapshot + record header)	issue and PR link; live docs and roadmap never restate	investigation complete	DOC007
