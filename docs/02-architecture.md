@@ -87,7 +87,7 @@ RootView.body
        └─ rebuildViewModelsIfNeeded()       // 四个常驻 VM
 ```
 
-启动优化已暂停，结论与证据链见 [`case-startup-performance.md`](case-startup-performance.md)。当前不重启微优化，也不用模拟器证明性能。
+启动优化已暂停，结论与证据链见 [`startup-performance-case.md`](research/startup-performance-case.md)。当前不重启微优化，也不用模拟器证明性能。
 D1 口径不变：首帧前不同步打开 `ModelContainer`；Wave 1 未新增启动路径 I/O，组合根只在首帧后的 utility task 调用 `prepare()`。
 
 ### 2.3 导航

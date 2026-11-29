@@ -24,6 +24,6 @@
 
 ## Enforcement
 
-- The checker's `--guard-skills` (H1) rejects a staged `.claude/skills/**/SKILL.md`; it is not wired into `.githooks/pre-commit` until migration Phase 5 (see [`migration-plan.md`](migration-plan.md)).
+- The pre-commit hook runs `check-docs.py --guard-skills` after `check-static.sh`; a staged `.claude/skills/**/SKILL.md` is rejected.
 - The router lists one line per skill group; this page is the only detailed map.
 - A skill that needs a fact links the owning doc; it never restates it.

@@ -26,7 +26,7 @@ Historical journal entries that still say 575/610 unit or 4 UI predate this base
 | Static | `tools/check-static.sh` | exit 0 on a clean tree |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |
 | TTS text fidelity | `tools/verify-tts-text-fidelity.sh` | known baseline at HEAD: exit 1 with 29 failures; the fingerprint and scope are recorded in `.claude/skills/verify-tts-text-fidelity/SKILL.md`; not a new regression |
-| Docs | `python3 tools/check-docs.py` | exit 0 in the fixture; warn-only + baseline on the migrating tree |
+| Docs | `python3 tools/check-docs.py` | exit 0; pre-commit runs the strict checker |
 
 ## DEBUG flags
 
@@ -38,6 +38,7 @@ These flags are operator contracts for fixture/mic A/B runs; they have no produc
 | `-duiyi.fixtureUserLanguage` | `tools/fixture-run.sh`, `Duiyi/App/DebugAudioFixture.swift` |
 | `-duiyi.fixturePeerLanguage` | `tools/fixture-run.sh`, `Duiyi/App/DebugAudioFixture.swift` |
 | `-duiyi.micABSettleSeconds` | `tools/mic-ab-run.sh`, `Duiyi/App/DebugMicABRun.swift` |
+| `-duiyi.asrContextTerms` | `Duiyi/Services/Speech/BilingualSpeechEngine.swift` |
 
 ## Device baseline
 

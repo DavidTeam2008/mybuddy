@@ -16,7 +16,7 @@
 
 | 项 | 状态 |
 | --- | --- |
-| 启动优化 | 已暂停；200 ms 目标判定不可达，见 [`case-startup-performance.md`](../case-startup-performance.md) |
+| 启动优化 | 已暂停；200 ms 目标判定不可达，见 [`startup-performance-case.md`](../research/startup-performance-case.md) |
 | 已结束任务译文回填 | 已修复（历史修复记录见 git 历史） |
 | UI 测试“存在但不可点击” | 已闭环（回归测试在 `DuiyiUITests`） |
 | 文档整理 | 2026-11-02 [parent] 合并 01–13 为 01–04；05–13 已退休 |

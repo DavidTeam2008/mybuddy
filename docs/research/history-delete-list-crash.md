@@ -73,7 +73,7 @@ ViewGraphHostUpdate.dispatchImmediately(_:)
 
 ## 验证
 
-- `DuiyiUITests/HistoryDeleteTests`（XCTest）：
+- `DuiyiUITests/HistoryDeleteTests.swift`（XCTest）：
   1. `testFilteredSwipeDeleteKeepsHistoryListConsistent`：面对面筛选、2 行、40 条转写、滑动删除；**真机禁用 `.id` 时崩溃，恢复后通过**。
   2. `testRepeatedDetailDeletesKeepHistoryListConsistent`：40 条转写的任务连续从详情页删除 4 次（含空列表分支）。
   3. `testDeletingFaceToFaceTaskFromDetailKeepsHistoryListConsistent`：详情页删除单行。

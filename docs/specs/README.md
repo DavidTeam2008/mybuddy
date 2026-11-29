@@ -9,10 +9,10 @@
 | --- | --- | --- | --- | --- |
 | Edge-swipe navigation | [`navigation.md`](navigation.md) | imported (parent repo, byte-identical) | `TBD` placeholder; behavior matches `EdgeSwipeBackPolicy` | 2 |
 | Language catalog | [`language-catalog.md`](language-catalog.md) | imported (parent repo, byte-identical) | `TBD` placeholder; requirement 3 conflicts with the capability-gate conflict | 3 (blocked until the gate is resolved) |
-| Transcript export | [`transcript-export.md`](transcript-export.md) | imported (parent repo, byte-identical) | `TBD` placeholder; seed change #107 carries the promoted Purpose | 1 |
+| Transcript export | [`transcript-export.md`](transcript-export.md) | current (promoted by #107) | real Purpose; R1–R3 / S1.1–S3.5 | archived |
 | Face-to-face manual turn | [`conversation-manual-turn.md`](conversation-manual-turn.md) | snapshot (hand-written design, not an R/S contract) | no `## Requirements` yet | 4 (after device verification) |
 
-The status column is the migration classification from the baseline inventory; the three imported specs are byte-identical to their parent copies. Their headers record `Status: imported`; the handwritten manual-turn page is `Status: snapshot`. None of these files is current truth yet, and a `TBD` Purpose is allowed **only** while the status is `imported`.
+The status column is the migration classification from the baseline inventory; navigation and language-catalog remain imported from the parent, transcript-export is current after #107, and the handwritten manual-turn page is a snapshot. A `TBD` Purpose is allowed **only** while a spec is `imported`.
 
 ## Promotion rule
 

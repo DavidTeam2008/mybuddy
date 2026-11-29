@@ -36,7 +36,7 @@
 
 ## Case study move
 
-[`startup-performance-case.md`](startup-performance-case.md) is the moved startup case study. The old [`../case-startup-performance.md`](../case-startup-performance.md) path is a one-phase redirect stub so D1 links keep working.
+[`startup-performance-case.md`](startup-performance-case.md) is the moved startup case study; the old path is retired and has no redirect stub.
 
 ## Rules
 

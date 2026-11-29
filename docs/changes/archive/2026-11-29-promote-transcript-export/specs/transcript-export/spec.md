@@ -1,7 +1,10 @@
 # Delta: transcript-export
 
-> Status: draft
+> Status: archived
 > Provenance: mybuddy@c3d21c3
+> Archived: 2026-11-29
+> Reason: merged into docs/specs/transcript-export.md
+> Superseded by: ../../../specs/transcript-export.md
 > Issue: #107
 > Base: c3d21c3
 

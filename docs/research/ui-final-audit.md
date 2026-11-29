@@ -23,7 +23,7 @@
 | Increase Contrast | 玻璃自动更实、文字高对比；麦克风金色不透明 | `face-to-face-increase-contrast.png` |
 | Reduce Transparency | 麦克风走不透明 `listen` 回退（代码路径；视觉与玻璃态同为金色圆） | `ListeningControl.micFill` |
 | Reduce Motion | 麦克风 pulse 仍由 `ReduceMotion.allowed` 门控；本次未新增动画 | 代码与既有行为 |
-| 44pt | 自定义控件均由 `HitTargetTests` 覆盖；系统 toolbar 由 Apple 管理 | `DuiyiUITests/HitTargetTests` |
+| 44pt | 自定义控件均由 `HitTargetTests` 覆盖；系统 toolbar 由 Apple 管理 | `DuiyiUITests/HitTargetTests.swift` |
 | identifier 稳定 | `nav-*`/`taskbar-*`/`home-*`/`langchip-*`/`direction-*`/`voice-out`/`history-filter-*` 均保留或仅新增 | UI 测试 |
 | 系统组件复核 | toolbar/sheet/dialog/share 均为系统组件；HomeSettingsSheet 系统材质可见；confirmationDialog 仍为系统卡片 | `docs/research/xcode-27-appearance-audit.md` + #43 截图 |
 | 范围外页面 | 历史/设置/引导在浅/深色可读（#43 截图），本票无改动 | `docs/research/ui-tokens/` |

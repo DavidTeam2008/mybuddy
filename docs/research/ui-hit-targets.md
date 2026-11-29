@@ -52,7 +52,7 @@
 
 ## 验证
 
-- 新增 `DuiyiUITests/HitTargetTests`（5 个用例）：ModuleChrome/TaskBar、DirectionBar+VoiceOut、语言 chips（模块内 1:1）、首页系统 sheet chip（缩放归一化）、历史筛选 chips。断言会先等待 frame 稳定（sheet/导航动画），并允许 0.5 pt 浮点回读误差。
+- 新增 `DuiyiUITests/HitTargetTests.swift`（5 个用例）：ModuleChrome/TaskBar、DirectionBar+VoiceOut、语言 chips（模块内 1:1）、首页系统 sheet chip（缩放归一化）、历史筛选 chips。断言会先等待 frame 稳定（sheet/导航动画），并允许 0.5 pt 浮点回读误差。
 - `tools/check-static.sh`：PASS。
 - `tools/test-unit.sh`：378 logical / 404 expanded，0 failed / 0 skipped。
 - `tools/test-ui.sh`：10 logical（含新增 5 个），仅已知模拟器语音 skip。

@@ -26,7 +26,7 @@
 
 ## 2. Required headers
 
-Fact-home docs only: `01`–`05`, `decisions.md`, `verification.md`, `case-startup-performance.md`, `GLOSSARY.md`, `specs/*.md`, `changes/**/*.md`, `research/*.md`, `archive/*.md`. Router, indexes and module `AGENTS.md` carry no status header; templates are examples and are exempt from the header rule.
+Fact-home docs only: `01`–`05`, `decisions.md`, `verification.md`, `research/startup-performance-case.md`, `GLOSSARY.md`, `specs/*.md`, `changes/**/*.md`, `research/*.md`, `archive/*.md`. Router, indexes and module `AGENTS.md` carry no status header; templates are examples and are exempt from the header rule.
 
 - Fact home: `> Status: current | snapshot | draft | imported | superseded | archived` and `> Provenance: mybuddy@<sha>; parent@<sha>:<path>`; optional `> Verified: YYYY-MM-DD` and `> Known conflicts: #N`.
 - Research: the same plus `> Date: YYYY-MM-DD`, `> Class: durable | snapshot`, `> Question: <one question>`, `> Confidence: confirmed | hypothesis | unverified`, `> Evidence: portable | local-only`.
@@ -81,5 +81,5 @@ Archive:
 ## 7. Verification
 
 - `python3 tools/check-docs.py` is the docs gate: links, backticked paths, TBD, orphans/registration, D refs, provenance, status headers, spec/change structure, code invariants, duplicate facts, conflicts, assets, budgets, queue discipline and stale tokens.
-- During migration, `--warn-only --baseline` is for local visibility and always exits 0. The phase gate is the strict form `python3 tools/check-docs.py --root . --baseline tools/check-docs-baseline.json`; new blocking findings fail. Phase 5 makes the hook blocking.
+- The pre-commit hook runs the strict checker after `tools/check-static.sh` and blocks on new findings. `--warn-only` is only for local exploration; a docs change is done only when `python3 tools/check-docs.py` passes.
 - A docs change is done when the checker passes and the owning doc/spec is updated in the same PR. A code-only PR that changes behavior is not done.

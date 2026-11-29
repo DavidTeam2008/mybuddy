@@ -8,6 +8,12 @@
 - [`manifest.json`](manifest.json) maps every archived file to its SHA-256. The checker (DOC011) fails on a missing, unlisted or modified file.
 - Archive only after: all tasks checked, acceptance evidence on the issue, user confirmation, and the delta merged into the owning spec.
 
+## Archived changes
+
+| Change | Issue | Superseded by |
+| --- | --- | --- |
+| [`2026-11-29-promote-transcript-export`](2026-11-29-promote-transcript-export/proposal.md) | #107 | [`../../specs/transcript-export.md`](../../specs/transcript-export.md) |
+
 ## Manifest shape
 
 ```json

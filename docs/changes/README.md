@@ -30,9 +30,7 @@ docs/changes/
 
 ## Active changes
 
-| Change | Issue | Scope |
-| --- | --- | --- |
-| [`2026-11-29-promote-transcript-export`](2026-11-29-promote-transcript-export/proposal.md) | #107 | Promote the imported transcript-export spec to current |
+No active change. The seeded promotion is archived at [`archive/2026-11-29-promote-transcript-export/proposal.md`](archive/2026-11-29-promote-transcript-export/proposal.md); its delta is merged into [`../specs/transcript-export.md`](../specs/transcript-export.md).
 
 ## Templates
 

@@ -251,7 +251,7 @@ sqlite3 "/tmp/duiyi-appdata/Application Support/default.store" \
 
 - 必须同时拷 `default.store`、`default.store-wal`、`default.store-shm`；Core Data 时间戳是 Unix 秒减 `978307200`（external:apple-epoch）。
 - 任务表 `ZTASKENTITY`，文字稿表 `ZTRANSCRIPTENTITY`（字段 `ZSORTINDEX` / `ZSOURCETEXT` / `ZTRANSLATEDTEXT` / `ZISFINAL`）。
-- `Library/Caches/TranscriptExports/` 里是用户导出过的文字稿；`Documents/` 里可能有诊断 JSON。
+- Library/Caches/TranscriptExports/ 里是用户导出过的文字稿；Documents/ 里可能有诊断 JSON。
 - 诊断 recorder 是内存态；真机复测后要让用户先在设置页导出，再拷 `Documents`。
 
 ### 6.2 面对面单路 A/B（DEBUG）

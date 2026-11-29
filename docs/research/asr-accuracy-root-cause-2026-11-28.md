@@ -168,9 +168,9 @@
 
 - `Duiyi/Services/Speech/BilingualSpeechEngine.swift`（ASR config、contextualStrings no-op、confidence 丢弃）
 - `Duiyi/Services/Speech/UtteranceAssembler.swift`（preemption、closed-range late volatile）
-- `.device-state/fixture-runs/p13-a-baseline-360/transcript.tsv`、`p13-a2b-baseline-360/duiyi-diagnostics.json`
-- `.device-state/fixture-runs/p13-c-context-360/transcript.tsv`、`p13-c2-context-360/transcript.tsv`
-- `.device-state/fixture-runs/p13-b-nofast-360/transcript.tsv`、`p13-d-nofast-context-360/transcript.tsv`
-- `.device-state/fixture-runs/row82-fix-full-1/transcript.tsv`、`corruption-fallback-full-3/transcript.tsv`
-- `.device-state/fixture-runs/p13-full-context-1/score.json`、`p13-full-context-2/score.json`
+- `.device-state/fixture-runs/p13-a-baseline-360/transcript.tsv`、`.device-state/fixture-runs/p13-a2b-baseline-360/duiyi-diagnostics.json`
+- `.device-state/fixture-runs/p13-c-context-360/transcript.tsv`、`.device-state/fixture-runs/p13-c2-context-360/transcript.tsv`
+- `.device-state/fixture-runs/p13-b-nofast-360/transcript.tsv`、`.device-state/fixture-runs/p13-d-nofast-context-360/transcript.tsv`
+- `.device-state/fixture-runs/row82-fix-full-1/transcript.tsv`、`.device-state/fixture-runs/corruption-fallback-full-3/transcript.tsv`
+- `.device-state/fixture-runs/p13-full-context-1/score.json`、`.device-state/fixture-runs/p13-full-context-2/score.json`
 - `tools/fixtures/ted-cue132-331.tsv`、`tools/fixtures/ted-baseline.json`

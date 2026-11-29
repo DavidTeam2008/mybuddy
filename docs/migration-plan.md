@@ -21,7 +21,7 @@
 | 2 — one queue | done | exactly the B1/B2 issues; 04 is a now/next/later view; 05 is a snapshot |
 | 3 — requirements | done | three imported specs, one snapshot spec, and seeded change #107 |
 | 4 — evidence/facts/conflicts | done | 21 research pages, case-study move, seven conflict issues #108–#114, facts/invariants clean |
-| 5 — contract | pending | remove stubs, shrink the baseline, make the docs gate blocking |
+| 5 — contract | done | stub removed, module rules shrunk, seed #107 archived, baseline 0, docs gate blocking |
 
 ## Phase 0 — tooling (done)
 
@@ -83,7 +83,7 @@ Gate: `DOC009`, `DOC010` and `DOC011` are clean or baseline-only; the seed chang
 
 Gate: `DOC008`, `DOC012`, `DOC013`, `DOC014` and `DOC018` are clean or baseline-only; every open conflict has an issue and a review date; every research page is registered.
 
-## Phase 5 — contract and enforcement
+## Phase 5 — contract and enforcement (done)
 
 - Delete redirect stubs and temporary compatibility aliases; no inbound link may point at a retired path.
 - Shrink module `AGENTS.md` files to incremental rules plus links to [`02-architecture.md`](02-architecture.md).

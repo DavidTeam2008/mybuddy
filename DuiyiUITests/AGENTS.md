@@ -37,7 +37,7 @@
 ## 6. 性能用例
 
 - `testColdLaunch` 用 `XCTApplicationLaunchMetric`，0.31–0.33s 是“到首页卡片可点”口径；`AppLaunchTracker` 240–280ms 是“进程创建 → 首帧提交”口径，两者不可混引。
-- 模拟器会把 pre-main 高估 20 倍以上；性能结论必须 Release 真机、n≥10、同口径（见 [`docs/decisions.md`](../docs/decisions.md) D1 与 [`docs/case-startup-performance.md`](../docs/case-startup-performance.md)）。
+- 模拟器会把 pre-main 高估 20 倍以上；性能结论必须 Release 真机、n≥10、同口径（见 [`docs/decisions.md`](../docs/decisions.md) D1 与 [`docs/research/startup-performance-case.md`](../docs/research/startup-performance-case.md)）。
 
 ## 7. 完成判据
 

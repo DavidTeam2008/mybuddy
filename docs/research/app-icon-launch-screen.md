@@ -10,7 +10,7 @@
 
 > **中文摘要**
 >
-> 1. 图标用 Icon Composer `.icon`（`Duiyi/AppIcon.icon`）：`icon.json` + `Assets/*.svg`，无需改 `project.pbxproj`；空的 `AppIcon.appiconset` 会静默产出 0 个图标。
+> 1. 图标用 Icon Composer `.icon`（`Duiyi/AppIcon.icon`）：`icon.json` + `Duiyi/AppIcon.icon/Assets/*.svg`，无需改 `project.pbxproj`；空的 `AppIcon.appiconset` 会静默产出 0 个图标。
 > 2. 启动图保留 `UILaunchScreen`，加 `UIColorName = LaunchBackground`，颜色集精确对应 `Tokens.canvas`（浅 `#F2F2F7` / 深 `#0B0C10` / 高对比 `#FFFFFF` / `#000000`）。
 > 3. 启动图只放纯画布，不放图标 mark 或字标：HIG 要求它几乎等同首帧，mark 会变成 splash。
 > 4. 验证：`actool` 的 partial plist 应含 `CFBundleIconName`/`CFBundleIconFiles`；`assetutil` 应看到 ≥3 个 icon rendition；再构建并在模拟器/真机看 Home Screen 与首帧。
@@ -40,7 +40,7 @@
 2. **A single 1024×1024 PNG is still fully supported.** Xcode generates all sizes from one image,
    and the system generates any dark/tinted/clear variants you don't supply [1][3]. It is the
    correct fallback if the team does not want to own an undocumented `icon.json`.
-3. **Author the `.icon` reproducibly as `icon.json` + `Assets/*.svg`.** A hand-written bundle with
+3. **Author the `.icon` reproducibly as `icon.json` + `Duiyi/AppIcon.icon/Assets/*.svg`.** A hand-written bundle with
    one background fill and one SVG layer compiles with `actool` and renders through `ictool`
    **[local]**. Apple does not publish the `icon.json` schema **[undocumented]**, so treat the file
    as generated/checked-in source and re-save it in Icon Composer only when a designer needs the
@@ -290,14 +290,14 @@ No `Contents.json` is needed. The `Duiyi` folder in this project is a
 `Duiyi/` adds it to the target with **no pbxproj edit**; Xcode routes it to `actool` as an
 asset-catalog input rather than copying it as a resource **[local, xcspec]**. Keep
 `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon` [2], and delete
-`Duiyi/Assets.xcassets/AppIcon.appiconset` once the `.icon` is in place (Apple says the `.icon`
+`Duiyi/AppIcon.icon` once the `.icon` is in place (Apple says the `.icon`
 replaces it anyway [2]).
 
 ### 3.5 PNG-based fallback that still follows the official style
 
 If the undocumented manifest is unacceptable, use the documented path:
 
-- `Duiyi/Assets.xcassets/AppIcon.appiconset/Contents.json` keeps the single `universal` /
+- `Duiyi/AppIcon.icon/icon.json` keeps the single `universal` /
   `platform: ios` / `1024x1024` slot, plus `"filename": "AppIcon-1024.png"`.
 - Supply one 1024×1024, **opaque, sRGB, unmasked, full-bleed** PNG: no rounded corners, no drop
   shadow, no alpha, no text if it can be avoided [1][3].
@@ -536,7 +536,7 @@ xcrun simctl terminate booted com.david.Duiyi  # then relaunch for the launch sc
    (1024×1024 viewBox, unmasked, text converted to outlines). No pbxproj edit: `Duiyi` is a
    synchronized folder.
 2. Keep `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`; no new build settings.
-3. Delete `Duiyi/Assets.xcassets/AppIcon.appiconset` (the `.icon` supersedes it [2]).
+3. Delete `Duiyi/AppIcon.icon` (the `.icon` supersedes it [2]).
 4. Leave `AccentColor` untouched; it is unrelated to the icon.
 5. Verify with §5.1, then §5.2, then §5.4.
 
@@ -549,7 +549,7 @@ pinned by `LaunchBackgroundTests`.
 ### Icon (fallback: documented asset catalog)
 
 1. Put `AppIcon-1024.png` (1024×1024, sRGB, opaque, unmasked) in
-   `Duiyi/Assets.xcassets/AppIcon.appiconset/`.
+   `Duiyi/AppIcon.icon/`.
 2. Set `Contents.json` `images[0].filename = "AppIcon-1024.png"` in the existing single
    `universal` / `ios` / `1024x1024` slot.
 3. Optionally add `appearances: [{"appearance":"luminosity","value":"dark"}]` and
@@ -562,7 +562,7 @@ pinned by `LaunchBackgroundTests`.
 2. Set `UILaunchScreen` → `UIColorName` = `LaunchBackground` in `Duiyi/Info.plist`.
 3. Build, launch in light and dark, screenshot the first frame and compare to `RootView`.
 
-Expected source diff: `AppIcon.icon/` (manifest + SVG layers), `LaunchBackground.colorset`, one
+Expected source diff: `Duiyi/AppIcon.icon/` (manifest + SVG layers), `LaunchBackground.colorset`, one
 `Info.plist` key, removal of `AppIcon.appiconset`, and one regression test
 (`DuiyiTests/LaunchBackgroundTests.swift`); **no pbxproj edit** (synchronized folder) and no app
 Swift changes.

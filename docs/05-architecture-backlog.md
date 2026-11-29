@@ -45,7 +45,7 @@
 | C12 | 测试/预览替身散在三处 | 未做 | 值得探索·合并 | `PreviewSupport` 仍在 app target；测试自定义 `Mock*`；生产 VM 默认值含 `NoOpAudioSession` / `InMemoryTaskStore`。 | 不在列表 |
 | C13 | ClauseSplitter volatile 分支运行时不可达 | 未做 | 强·删除 | `ClauseSplitter.consume(...isSettled:)` 仍有 volatile 分支/helpers；生产固定传 `true`；volatile 测试仍在。 | 不在列表 |
 | C14 | pausedListening 只写不读 | 未做 | 值得探索·合并 | `TaskStatus.pausedListening` 存在；`TaskLifecycle` 会写入；读取方只比较 `.ended`；`TaskMapping` 未知 raw 返回 nil。 | 不在列表 |
-| C15 | StaticLanguageCatalog 零引用 | 未做 | 强·删除 | 仍定义于 `Domain/LanguageCatalog.swift`；全仓零引用。 | 不在列表 |
+| C15 | StaticLanguageCatalog 零引用 | 未做 | 强·删除 | 仍定义于 `../Duiyi/Domain/LanguageCatalog.swift`；全仓零引用。 | 不在列表 |
 | C16 | AudioSessionConfiguring.deactivate() 零调用 | 未做 | 强·删除 | 协议成员与实现都在；无生产调用点。 | P2-4 — 部分覆盖 |
 | C17 | BufferConverter int16 分支不可达 | 未做 | 值得探索·删除 | int16 分支仍在；唯一调用点使用 tap 输入格式（Float32）。 | P2-3 — 部分覆盖 |
 

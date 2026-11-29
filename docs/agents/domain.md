@@ -6,7 +6,7 @@ How the engineering skills should consume this repo's domain documentation when 
 
 - **`GLOSSARY.md`** at the repo root: the product vocabulary (面对面 / 同声传译 / 会议记录 / 任务 / 文字稿 / 串音 / 倒字侧 / 实验语言 …).
 - **`docs/decisions.md`**: the D-series decision record plus the frozen "v1 冻结口径" section. Read the D rows and the scope/quality sections relevant to the area you're about to work in.
-- There is no `docs/adr/` in this repo; do not create one. `docs/decisions.md` is the single decision table, and other docs reference D numbers.
+- There is no docs/adr in this repo; do not create one. `docs/decisions.md` is the single decision table, and other docs reference D numbers.
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill creates them lazily when terms or decisions actually get resolved.
 

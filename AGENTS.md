@@ -62,7 +62,7 @@ Unmarked SHAs must resolve in this repo (`git cat-file -e <sha>^{commit}`). Neve
 - Label evidence `confirmed` / `hypothesis` / `unverified`; one ASR sample is not causal.
 - `docs/archive/**` and `docs/changes/archive/**` are immutable; correct via a new change.
 - Do not edit `.claude/skills/**/SKILL.md`; map skills by pointer only.
-- Run `bash tools/check-docs.sh` before commit (warn-only + baseline); the phase gate uses the strict baseline form; Phase 5 makes the hook blocking.
+- Run `python3 -I tools/check-docs.py` before commit; the pre-commit hook runs the strict checker and blocks on new findings.
 
 ## Skill pointers (SKILL.md unchanged)
 

@@ -12,7 +12,7 @@
 
 | ID | 决策点 | 当前事实 / 已实现 | 已确认决策 | 验收影响 |
 | --- | --- | --- | --- | --- |
-| D1 | 启动目标与口径 | 真机冷启动 240–280ms（`AppLaunchTracker`：进程创建 → 首帧提交）；200ms 已被最小对照组地板（空壳 p50=210ms）判为不可达；启动微优化已暂停，详见 [`case-startup-performance.md`](case-startup-performance.md) | **p50 ≤ 300ms**；口径固定为 iPhone 13 / Release / 物理设备 / warmup 3 / n≥20 / 间隔 5s / 指标 `startup.cold.first_frame`。不重启启动微优化，不做架构级启动改造；不用模拟器证明性能 | iPhone 13 真机 Release p50 ≤ 300ms 即达标；XCTest 0.31–0.33s 仅作回归参考 |
+| D1 | 启动目标与口径 | 真机冷启动 240–280ms（`AppLaunchTracker`：进程创建 → 首帧提交）；200ms 已被最小对照组地板（空壳 p50=210ms）判为不可达；启动微优化已暂停，详见 [`startup-performance-case.md`](research/startup-performance-case.md) | **p50 ≤ 300ms**；口径固定为 iPhone 13 / Release / 物理设备 / warmup 3 / n≥20 / 间隔 5s / 指标 `startup.cold.first_frame`。不重启启动微优化，不做架构级启动改造；不用模拟器证明性能 | iPhone 13 真机 Release p50 ≤ 300ms 即达标；XCTest 0.31–0.33s 仅作回归参考 |
 | D2 | 发布形态 | App Store / TestFlight / 企业分发此前未定；无 Archive/Export 流程、无 PrivacyInfo、无发布 CI | **App Store 正式发布，TestFlight 外测前置**；海外首发（美/加/澳/新/马等），中国大陆第二阶段（待 App 备案）；不做企业分发。发布工程与合规进入 v1：Archive/Export、PrivacyInfo、隐私政策、商店元数据、崩溃/日志策略、App 备案（第二阶段） | 未完成发布工程与合规项不得发布；大陆区上架以 App 备案完成为前置 |
 | D3 | 设备矩阵 | 部署目标 iOS 26.4；仅 iPhone 竖屏；参考机 iPhone 13（无 Apple 智能）；代码无设备型号门禁 | **iOS 26.4 不下调；最低支持 iPhone 13**；iPhone 13 必须通过中↔英全链路；参考机为 iPhone 13 + 一台支持 Apple 智能的现售 Pro；不新增 iPad/横屏/Mac Catalyst；实验语言不设机型承诺 | iPhone 13 是中英发布阻断设备；高端参考机验证 Apple 智能总结 |
 | D4 | 语言优先级 | 六语已实现（中/英/日/韩/泰/越）；听写/翻译依赖系统资源；泰/越需真机抽测 | **v1 只承诺中↔英**；日/韩/泰/越保留可见、标注「实验」、按能力门禁禁用不可用项，不进发布阻断；界面语言承诺中文 + English，其余四语 UI 同实验档；不做繁体中文市场 | 中英为阻断级；日韩真机抽测但不阻断；泰越仅记录质量；实验语言不得进入 v1 营销承诺 |

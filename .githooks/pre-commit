@@ -2,4 +2,6 @@
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
-exec "$ROOT/tools/check-static.sh"
+"$ROOT/tools/check-static.sh"
+python3 -I "$ROOT/tools/check-docs.py" --root "$ROOT" --guard-skills
+exec python3 -I "$ROOT/tools/check-docs.py" --root "$ROOT"
