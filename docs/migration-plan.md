@@ -108,7 +108,7 @@ Gate: the strict checker exits 0 (or only the registered residual/conflict set);
 ## Do not
 
 - Do not create a separate requirements directory.
-- Do not edit `.claude/skills/**/SKILL.md`.
+- Do not edit mattpocock or existing verification skills; project adapter skills are the only allowlisted additions.
 - Do not fix the seven product conflicts in this migration.
 - Do not file B3/B4/C## issues in Phase 2.
 - Do not add a second queue, status table or next-step table outside GitHub issues.

@@ -229,6 +229,14 @@ def main() -> int:
         code, output = run_checker(target, "--guard-skills")
         record(code == 1 and "H1" in output and "FAIL" in output, "H1 staged SKILL.md rejected", f"exit={code}")
 
+        subprocess.run(["git", "reset", "-q"], cwd=target, check=True)
+        allowed = target / ".claude/skills/record-change/SKILL.md"
+        allowed.parent.mkdir(parents=True)
+        allowed.write_text("# project adapter\n", encoding="utf-8")
+        subprocess.run(["git", "add", ".claude/skills/record-change/SKILL.md"], cwd=target, check=True)
+        code, output = run_checker(target, "--guard-skills")
+        record(code == 0 and "H1" in output and "[OK]" in output, "H1 allowlisted project skill accepted", f"exit={code}")
+
     # Baseline ratchet: a known finding is suppressed, a new one still fails.
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "repo"
@@ -255,7 +263,7 @@ def main() -> int:
         code, output = run_checker(target, "--baseline", str(baseline))
         record(code == 1 and "DOC005" in output, "duplicate baseline occurrence is new", f"exit={code}")
 
-    total = len(CASES) + 8
+    total = len(CASES) + 9
     print(f"[{'OK' if not failures else 'FAIL'}] {total - len(failures)}/{total} mutation cases passed")
     return 0 if not failures else 1
 

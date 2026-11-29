@@ -105,6 +105,10 @@ PATH_PREFIXES = (
     ".claude/", ".githooks/", ".github/", ".device-state/",
 )
 ROOT_ENTRYPOINT_FILES = {"AGENTS.md", "README.md", "GLOSSARY.md", "LICENSE"}
+PROJECT_SKILLS = {
+    ".claude/skills/record-change/SKILL.md",
+    ".claude/skills/archive-change/SKILL.md",
+}
 SOLE_SOURCE_ALLOWED = {
     "AGENTS.md", DOCS_INDEX, DOCS_AGENTS, "docs/decisions.md", QUEUE_FILE,
     "docs/agents/issue-tracker.md",
@@ -1139,21 +1143,29 @@ def guard_skills(root: Path) -> int:
         print("[OK] H1 no git index at this root; staged-skill guard not applicable")
         return 0
     result = subprocess.run(
-        ["git", "-C", str(root), "diff", "--cached", "--name-only", "--", ".claude/skills"],
+        ["git", "-C", str(root), "diff", "--cached", "--name-status", "--", ".claude/skills"],
         capture_output=True, text=True,
     )
     if result.returncode != 0:
         print("[FAIL] H1 cannot read the git index")
         return 2
-    staged = [
-        line for line in result.stdout.splitlines()
-        if line.startswith(".claude/skills/") and line.endswith("SKILL.md")
-    ]
+    staged: list[str] = []
+    for line in result.stdout.splitlines():
+        if "\t" not in line:
+            continue
+        status, path = line.split("\t", 1)
+        if not (path.startswith(".claude/skills/") and path.endswith("SKILL.md")):
+            continue
+        # The project-owned adapters are the only new skills allowed; existing
+        # SKILL.md files stay immutable once tracked.
+        if path in PROJECT_SKILLS and status.startswith("A"):
+            continue
+        staged.append(path)
     if staged:
         for path in staged:
             print(f"[FAIL] H1 staged SKILL.md is immutable: {path}")
         return 1
-    print("[OK] H1 no staged .claude/skills/**/SKILL.md")
+    print("[OK] H1 no non-allowlisted staged .claude/skills/**/SKILL.md")
     return 0
 
 
