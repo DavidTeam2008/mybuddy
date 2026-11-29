@@ -6,7 +6,7 @@
 ## 1. 基本事实
 
 - 用 XCTest（`XCTestCase`），不是 Swift Testing；`continueAfterFailure = false`。
-- 现有用例集中在 `LaunchPerformanceTests.swift` / `SimultaneousFlowTests.swift`；后者含需要真机 `SpeechTranscriber` 的压力用例。
+- 现有 13 个用例分布在 `HistoryDeleteTests.swift`、`HitTargetTests.swift`、`LaunchPerformanceTests.swift`、`SimultaneousFlowTests.swift`；后者含需要真机 `SpeechTranscriber` 的压力用例。
 - 模拟器入口：Xcode Test action / `xcodebuild test`；真机入口：Xcode 真机运行或手动 `xcodebuild`（原 harness 脚本未随提取保留）。
 
 ## 2. 启动前置
@@ -36,7 +36,7 @@
 
 ## 6. 性能用例
 
-- `testColdLaunch` 用 `XCTApplicationLaunchMetric`，0.31–0.33s 是“到首页卡片可点”口径；`AppLaunchTracker` 240–280ms 是“进程创建 → 首帧提交”口径，两者不可混引。
+- `testColdLaunch` 用 `XCTApplicationLaunchMetric`；当前用例是 Debug/模拟器 3 次迭代的回归冒烟，不能支撑性能结论。`AppLaunchTracker` 240–280ms 是“进程创建 → 首帧提交”口径；0.31–0.33s 仅作历史参考，两者不可混引。
 - 模拟器会把 pre-main 高估 20 倍以上；性能结论必须 Release 真机、n≥10、同口径（见 [`docs/decisions.md`](../docs/decisions.md) D1 与 [`docs/research/startup-performance-case.md`](../docs/research/startup-performance-case.md)）。
 
 ## 7. 完成判据

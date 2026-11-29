@@ -1,7 +1,7 @@
 # AGENTS.md · DuiyiTests
 
 > 触发：新增/修改单元测试、调整测试替身或测试计数前先读本页。
-> 本页只写单元测试的增量约束；验证矩阵见 [`docs/decisions.md`](../docs/decisions.md)「v1 冻结口径」与 [`docs/04-roadmap.md`](../docs/04-roadmap.md)，测试入口见 [`README.md`](../README.md)。
+> 本页只写单元测试的增量约束；验证矩阵与测试计数见 [`docs/verification.md`](../docs/verification.md)，测试入口见 [`README.md`](../README.md)。
 
 ## 1. 框架与写法
 

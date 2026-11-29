@@ -34,7 +34,7 @@ No issue is currently parked in Later. Work is opened as an issue before it appe
 
 ## Deferred (not filed)
 
-B3, B4 and the C## candidates are not queued. They remain in the frozen journal and the [`05-architecture-backlog.md`](05-architecture-backlog.md) snapshot; promote one only by opening an issue.
+Unfiled candidates are not queued. C## remains only in the [`05-architecture-backlog.md`](05-architecture-backlog.md) historical snapshot; promote one only by opening an issue.
 
 ## History
 

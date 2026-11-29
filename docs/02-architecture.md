@@ -2,10 +2,11 @@
 
 > Status: current
 > Provenance: mybuddy@c3d21c3
+> Known conflicts: #108
 
 > 本文以 `Duiyi/` 代码为准，描述 2026-11 的现状。
 > 产品行为见 [`01-product-design.md`](01-product-design.md)，选型理由见 [`03-tech-choices.md`](03-tech-choices.md)，
-> 已知问题与排期见 [`04-roadmap.md`](04-roadmap.md)。
+> 已知问题与优先级见 [`04-roadmap.md`](04-roadmap.md)；状态与验收记录在对应 GitHub issue。
 
 ## 0. 基线
 
@@ -29,7 +30,7 @@ Duiyi/
   Services/       Audio / Speech / SpeechSynthesis / Translation / Persistence / Summary / Export / Assets / Permissions / Diagnostics
   DesignSystem/   Tokens、通用卡片、历史行、安全区
 DuiyiTests/       Swift Testing 单元测试（数量以当前测试结果为准）
-DuiyiUITests/     XCUITest 用例（4 个）
+DuiyiUITests/     XCUITest 用例（数量与 skip 见 docs/verification.md）
 ```
 
 依赖方向严格单向：
@@ -45,7 +46,7 @@ DuiyiUITests/     XCUITest 用例（4 个）
 两个系统约束必须写进设计，而不是假装它们不存在：
 
 1. **`TranslationSession` 只能锚在 View 上**（`.translationTask`）。共享 `TranslationPipeline` 形成 `TranslationJob`，由 `TranslationHostView` / `OneWayTranslationHostView` 执行并回调 ViewModel；Service 层不持有 session。
-2. **`SpeechAnalyzer` 是长生命周期资源**。当前由一个 `BilingualSpeechEngine` actor 统一持有，三个常驻 ViewModel 经 `SpeechSessionGate` 共享；gate 用 owner + generation 仲裁唯一听写流（P0-1 已关闭，见 [`04-roadmap.md`](04-roadmap.md)）。
+2. **`SpeechAnalyzer` 是长生命周期资源**。当前由一个 `BilingualSpeechEngine` actor 统一持有，三个常驻 ViewModel 经 `SpeechSessionGate` 共享；gate 用 owner + generation 仲裁唯一听写流（单引擎仲裁已关闭；[`04-roadmap.md`](04-roadmap.md) 的 P0-1 指 outbound，不是这一项）。
 
 ---
 
@@ -92,7 +93,7 @@ D1 口径不变：首帧前不同步打开 `ModelContainer`；Wave 1 未新增�
 
 ### 2.3 导航
 
-`AppCoordinator` 持有 `NavigationPath`，路由只有：
+`AppCoordinator` 持有类型化 `[AppRoute]` 路径，路由只有：
 
 ```swift
 enum AppRoute {
@@ -104,7 +105,7 @@ enum AppRoute {
 }
 ```
 
-- 首页 `FeatureRegistry.modules` 三张功能卡 + 历史卡；新增模块需加 `FeatureID` case、Feature 目录、`AppRoute` case、`RootView.destination` 分支和 Registry 一行。
+- 首页 `FeatureRegistry.modules` 三张功能卡；历史是 toolbar 的 `home-history` 按钮；新增模块需加 `FeatureID` case、Feature 目录、`AppRoute` case、`RootView.destination` 分支和 Registry 一行。
 - `RootView.destination(for:)` 仍是显式 `switch`；当前只有三模块，可接受。
 - 引导用 `fullScreenCover`，由 `PreferencesStore.hasCompletedOnboarding` 驱动。
 
@@ -283,7 +284,7 @@ TranslationSession.Configuration(
 
 | feature | 目标语言 | 首包/后续延迟 | 结果应用 |
 | --- | --- | --- | --- |
-| 面对面 | `LanguageRouter.targetLanguage(detected:userLanguage:peerLanguage:)` | 40/90 ms | final 一律应用；preview 丢短/旧 sequence；同句 sequence 必须递增 |
+| 面对面 | 手动：listener pane 的语言；自动：`LanguageRouter.targetLanguage(detected:userLanguage:peerLanguage:)` | 40/90 ms | final 一律应用；preview 丢短/旧 sequence；同句 sequence 必须递增 |
 | 同传 | 用户选中的目标语言 | voiceOut 开 25/50 ms；否则 40/90 ms | final 一律应用；preview 丢短/旧 sequence；同句 sequence 必须递增 |
 
 - ViewModel 在提交时计算目标与延迟，调用 `pipeline.submit`，自身不再持有防抖 Task、`sentSourceText` 或 `lastAppliedSourceCount`。
@@ -363,7 +364,7 @@ MeetingRecognition.languages(multilingual:pinned:display:)
 ```
 
 - 多语言：`[display, display.defaultPeer]`；单语：只跑 pinned。
-- 达到字符上限：`isLengthLimited = true` 并自动停听，任务保持未结束；计数按任务累计（含清屏前内容），清屏不复位。D7 的续集任务组（组 ID、「结束并继续」、组内跳转）**不在 Wave 1**，仍是后续 wave；当前只能结束并手动新建。
+- 达到字符上限：`isLengthLimited = true` 并自动停听，任务保持未结束；计数按任务累计（含清屏前内容），清屏不复位。D7 的续集任务组（组 ID、「结束并继续」、组内跳转）当前未实现，也没有对应 issue；当前只能结束并手动新建。
 - 清屏只清 pane / 总结显示（`projection.clearDisplay()`），保留 transcript、`isLengthLimited` 与计数器；清屏后继续记录追加到同一 transcript。
 - 会议详情可逐条单向翻译并 `updateTranslations` 回填，不新增条目。
 
@@ -457,20 +458,20 @@ MeetingRecognition.languages(multilingual:pinned:display:)
 | 翻译 job bridge / pump | per-`utteranceID` 合并、final 优先、pre-pump wakeup、generation-scoped takeNext、latest-job requeue、drain/取消 | `DuiyiTests`（`TranslationJobBridgeTests`、`TranslationJobPumpTests`） |
 | ViewModel / 生命周期 | 三模块状态机、pipeline 接线、清屏、任务恢复、TTS 队列、`TaskLifecycle`/`SpeechSessionGate` 接缝 | `DuiyiTests` |
 | 音频策略 | 路由快照/回声判定 | `DuiyiTests` |
-| UI | 冷启动、首页导航、同传听写压力、滑动返回 | `DuiyiUITests`（XCTest，4 个用例） |
+| UI | 冷启动、首页导航、同传听写压力、历史删除、hit target、滑动返回 | `DuiyiUITests`（XCTest；数量与 skip 见 [`verification.md`](verification.md)） |
 | 诊断 | ring buffer 淘汰、聚合计数、会话 begin/end、submit→apply 延迟、拒收原因、JSON 字段 | `DuiyiTests`（`DiagnosticsRecorderTests`、`TranslationPipelineDiagnosticsTests`） |
 | 真机 | 语音、翻译、TTS、持久化、长会话 | 真机手动验证（原 harness 脚本未随提取保留） |
 
-基线：以仓库当前 `DuiyiTests` / `DuiyiUITests` 结果为准；原 harness 的基线计数未随提取保留。模拟器没有 `SpeechTranscriber`，`testSimultaneousListeningPressure` 会 skip，这是预期行为。
+基线：以仓库当前 `DuiyiTests` / `DuiyiUITests` 结果为准；原 harness 的基线计数未随提取保留。模拟器没有 `SpeechTranscriber` 时 `testSimultaneousListeningPressure` 会 skip；真机上 `SpeechTranscriber.isAvailable == false` 也会 skip，skip 不等于通过。
 
 ---
 
 ## 11. 已知架构风险（摘要）
 
-完整问题、证据与排期见 [`04-roadmap.md`](04-roadmap.md)。
+问题与优先级见 [`04-roadmap.md`](04-roadmap.md)；状态与验收记录在对应 GitHub issue。
 
-- **P0-1 单引擎仲裁（已实现，Wave 1 #3/#4/#6–#8）**：`SpeechSessionGate` 用 owner + generation 仲裁唯一流；stale stop no-op，被取代的流静默暂停，当前流非预期结束才报中断。快速切模块/前后台的真机验证仍按发布清单执行。
-- **P0-2 长会话留存（显示窗口已完成，续集组待后续）**：Conversation pane 窗口 N=3、transcript 全量；Interpretation 显示窗口仅显示与恢复回填；Meeting 字符分段边界按任务累计、清屏不复位。D7 的续集任务组不在 Wave 1。
+- **单引擎仲裁（旧称 P0-1；已实现，Wave 1 #3/#4/#6–#8）**：`SpeechSessionGate` 用 owner + generation 仲裁唯一流；stale stop no-op，被取代的流静默暂停，当前流非预期结束才报中断。快速切模块/前后台的真机验证仍按发布清单执行。
+- **P0-2 长会话留存（显示窗口已完成，续集组未实现）**：Conversation pane 窗口 N=3、transcript 全量；Interpretation 显示窗口仅显示与恢复回填；Meeting 字符分段边界按任务累计、清屏不复位。D7 的续集任务组当前未实现，待立项。
 - **P0-3 持久化可靠性（降级已实现，写放大/迁移待后续）**：可用性显式 + `prepare()`/`retry()`、结果化读写、单次写重试、原子 `end`、autosave off + 显式 save 已落地；`append` 仍是全量快照 upsert，尚无迁移计划（P3-1）。
 - **P1**：翻译桥积压、导出清理竞态、切语言旧翻译状态、中英混读丢弃、单路漂移丢句。
 - **P2/P3**：Detector 失败静默、`fail` 吞因、TTS 语速/音色设置、MainActor 上的 LCS 计算、非音频格式静默丢包。
