@@ -1,5 +1,13 @@
 # ASR 准确率根因与安全方案（P1-3 / P1-1，2026-11-28）
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-28
+> Provenance: mybuddy@c3d21c3
+> Question: What causes the remaining ASR accuracy loss, and which safe options can improve it?
+> Confidence: confirmed
+> Evidence: portable
+
 > 状态：研究结论与实施计划；不是 P1-3/P1-1 签收。Apple API 结论来自本机 iOS 27.1 SDK 与官方 DocC/论坛；夹具结论只适用于同一 WAV / iPhone 13 / 当前 OS，不外推为 API 语义。
 >
 > 相关决策：[D9/D10](../decisions.md)；夹具研究：[speech-transcriber-segmentation.md](speech-transcriber-segmentation.md) §8.4；语义评审：[fixture-semantic-review-2026-11-28.md](fixture-semantic-review-2026-11-28.md)。

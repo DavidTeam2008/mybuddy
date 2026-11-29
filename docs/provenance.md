@@ -27,15 +27,9 @@
 - D-B*/D-AI* are parent governance decisions. `docs/decisions.md` keeps only a one-line pointer to `parent@4e23e69:docs/decisions.md`; if one still constrains product behavior, promote it to a new D# instead of redefining it silently.
 - Do not copy parent harness material, L0/L1/L2, receipts, `delivery_check` or `evidence_chain` unless a new D# adopts it.
 
-## Known unannotated references (migration debt)
+## Former migration debt (resolved)
 
-These living-doc dates predate the extraction and currently lack `[parent]`; the checker’s DOC008 flags them and Phase 1/4 annotates or retires them:
-
-| Document | Reference | Correct annotation |
-| --- | --- | --- |
-| [`04-roadmap.md`](04-roadmap.md) | 2026-11-02 consolidation [parent], 2026-11-17 export race [parent] | `[parent]` |
-| [`05-architecture-backlog.md`](05-architecture-backlog.md) | 2026-11-02 retirement [parent] | `[parent]` |
-| [`case-startup-performance.md`](case-startup-performance.md) | 2026-09-24 commit context [parent] + `64c70d7`/`a24038d`/`1b2206d` | `parent@<sha>` |
+Phase 4 annotated the remaining pre-extraction dates and parent commits in the archived roadmap journal, the 05 snapshot, the moved startup case study, and the device-testing/segmentation evidence. `DOC008` now reports zero findings; the annotations are the portable replacement for the earlier local-only history.
 
 ## Verification
 

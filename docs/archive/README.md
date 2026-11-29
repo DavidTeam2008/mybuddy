@@ -9,7 +9,7 @@
 - **Old links must work.** Before a path is retired or a doc moves, every inbound link is updated. A moved doc leaves a three-line redirect stub at the old path for one migration phase:
 
   ```text
-  > Moved to [new path](...). This stub is removed after migration.
+  > Moved: [new path](...). This stub is removed after migration.
   ```
 
   The stub contains no copied content; it is deleted in Phase 5 once no inbound link remains.

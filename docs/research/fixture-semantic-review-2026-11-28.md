@@ -1,5 +1,13 @@
 # MyBuddy fixture semantic review — `fix-full-edge` (84 rows)
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-11-28
+> Provenance: mybuddy@c3d21c3
+> Question: Which rows in the fix-full-edge fixture run have semantic defects, and where do they originate?
+> Confidence: hypothesis
+> Evidence: local-only
+
 > **Status:** LLM screening from 2026-11-28, not human signoff. The run is
 > `fix-full-edge`, recorded before the row-82 assembler fix. The follow-up
 > full run `row82-fix-full-1` recovered the clause (requiredCues 10/10,

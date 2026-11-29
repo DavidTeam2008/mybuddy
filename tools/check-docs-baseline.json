@@ -80,1235 +80,143 @@
     },
     {
       "rule": "DOC002",
-      "path": "docs/case-startup-performance.md",
-      "line": 4,
-      "message": "backticked path does not exist: docs/14",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
-      "path": "docs/case-startup-performance.md",
-      "line": 4,
-      "message": "backticked path does not exist: docs/18",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
-      "path": "docs/case-startup-performance.md",
-      "line": 118,
-      "message": "backticked path does not exist: harness/runs/",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
-      "path": "docs/case-startup-performance.md",
-      "line": 122,
-      "message": "backticked path does not exist: docs/14",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
-      "path": "docs/case-startup-performance.md",
-      "line": 122,
-      "message": "backticked path does not exist: docs/18",
-      "blocking": false
-    },
-    {
-      "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 5,
+      "line": 13,
       "message": "backticked glob matches nothing: Assets/*.svg",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 35,
+      "line": 43,
       "message": "backticked glob matches nothing: Assets/*.svg",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 285,
+      "line": 293,
       "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 292,
+      "line": 300,
       "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset/Contents.json",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 531,
+      "line": 539,
       "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 544,
+      "line": 552,
       "message": "backticked path does not exist: Duiyi/Assets.xcassets/AppIcon.appiconset/",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/app-icon-launch-screen.md",
-      "line": 557,
+      "line": 565,
       "message": "backticked path does not exist: AppIcon.icon/",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 163,
+      "line": 171,
       "message": "backticked path does not exist: p13-a2b-baseline-360/duiyi-diagnostics.json",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 164,
+      "line": 172,
       "message": "backticked path does not exist: p13-c2-context-360/transcript.tsv",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 165,
+      "line": 173,
       "message": "backticked path does not exist: p13-d-nofast-context-360/transcript.tsv",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 166,
+      "line": 174,
       "message": "backticked path does not exist: corruption-fallback-full-3/transcript.tsv",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 167,
+      "line": 175,
       "message": "backticked path does not exist: p13-full-context-2/score.json",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 65,
+      "line": 73,
       "message": "backticked path does not exist: Duiyi/Services/Export/TranscriptExportService.swift:5,78-128",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 76,
+      "line": 84,
       "message": "backticked path does not exist: Services/AGENTS.md:13",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/history-delete-list-crash.md",
-      "line": 68,
+      "line": 76,
       "message": "backticked path does not exist: DuiyiUITests/HistoryDeleteTests",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 3,
+      "line": 11,
       "message": "backticked path escapes repo root: /tmp/simultaneous-comparison.md",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 228,
+      "line": 236,
       "message": "backticked path escapes repo root: /tmp/simultaneous-comparison.md",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 331,
+      "line": 339,
       "message": "backticked path escapes repo root: /tmp/simultaneous-comparison.md",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/ui-final-audit.md",
-      "line": 18,
+      "line": 26,
       "message": "backticked path does not exist: DuiyiUITests/HitTargetTests",
       "blocking": false
     },
     {
       "rule": "DOC002",
       "path": "docs/research/ui-hit-targets.md",
-      "line": 47,
-      "message": "backticked path does not exist: DuiyiUITests/HitTargetTests",
-      "blocking": false
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/case-startup-performance.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/case-startup-performance.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/case-startup-performance.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/app-icon-launch-screen.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/app-icon-launch-screen.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/app-icon-launch-screen.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/asr-accuracy-root-cause-2026-11-28.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/face-to-face-dual-locale-quality.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/face-to-face-dual-locale-quality.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/face-to-face-dual-locale-quality.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/fixture-injection.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/fixture-injection.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/fixture-injection.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/fixture-semantic-review-2026-11-28.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/history-delete-list-crash.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/history-delete-list-crash.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/history-delete-list-crash.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-final-audit.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-final-audit.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-final-audit.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-chrome.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-chrome.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-chrome.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-detail.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-detail.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-detail.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-history.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-history.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-history.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-home.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-home.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-home.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-interpretation.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-interpretation.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-interpretation.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-meeting.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-meeting.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-glass-meeting.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-hit-targets.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-hit-targets.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-hit-targets.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-secondary-final-audit.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-secondary-final-audit.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-secondary-final-audit.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-tokens.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-tokens.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/ui-tokens.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/xcode-27-appearance-audit.md",
-      "line": 1,
-      "message": "missing `> Provenance:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/xcode-27-appearance-audit.md",
-      "line": 1,
-      "message": "missing `> Status:` header",
-      "blocking": true
-    },
-    {
-      "rule": "DOC007",
-      "path": "docs/research/xcode-27-appearance-audit.md",
-      "line": 1,
-      "message": "research/case docs require `> Evidence: portable|local-only`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/05-architecture-backlog.md",
-      "line": 9,
-      "message": "pre-extraction date without [parent]: 2026-11-02",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/agents/device-testing.md",
-      "line": 247,
-      "message": "commit 978307200 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/agents/device-testing.md",
-      "line": 252,
-      "message": "commit 978307200 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 4,
-      "message": "pre-extraction date without [parent]: 2026-09-24",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 32,
-      "message": "commit 1b2206d cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 32,
-      "message": "commit a24038d cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 100,
-      "message": "pre-extraction date without [parent]: 2026-09-24",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 117,
-      "message": "commit 1b2206d cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 117,
-      "message": "commit 64c70d7 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/case-startup-performance.md",
-      "line": 117,
-      "message": "commit a24038d cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 282,
-      "message": "commit 79005416 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 508,
-      "message": "commit e3cde4b4 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 698,
-      "message": "commit 42530634 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 698,
-      "message": "commit 42530634 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 699,
-      "message": "commit 79005416 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 699,
-      "message": "commit 79005416 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC008",
-      "path": "docs/research/ui-hit-targets.md",
-      "line": 41,
-      "message": "commit 40000000000009 cannot be verified in this repo and is not annotated",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Features/AGENTS.md",
-      "line": 25,
-      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Features/AGENTS.md",
-      "line": 30,
-      "message": "preferences.listening_mode_default is restated outside its home (docs/decisions.md): '默认手动'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Features/AGENTS.md",
-      "line": 38,
-      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Features/AGENTS.md",
-      "line": 38,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Services/AGENTS.md",
-      "line": 15,
-      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Services/AGENTS.md",
-      "line": 15,
-      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "Duiyi/Services/AGENTS.md",
-      "line": 15,
-      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "GLOSSARY.md",
-      "line": 111,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/01-product-design.md",
-      "line": 99,
-      "message": "preferences.listening_mode_default is restated outside its home (docs/decisions.md): '默认手动'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/01-product-design.md",
-      "line": 133,
-      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/02-architecture.md",
-      "line": 332,
-      "message": "conversation.pane_history_limit is restated outside its home (docs/01-product-design.md): '最多 3 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/02-architecture.md",
-      "line": 344,
-      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/02-architecture.md",
-      "line": 362,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '20,000'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/02-architecture.md",
-      "line": 473,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/03-tech-choices.md",
-      "line": 124,
-      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/03-tech-choices.md",
-      "line": 124,
-      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/03-tech-choices.md",
-      "line": 237,
-      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/03-tech-choices.md",
-      "line": 237,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/agents/device-testing.md",
-      "line": 128,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/agents/device-testing.md",
-      "line": 188,
-      "message": "interpretation.settle_delay_ms is restated outside its home (docs/02-architecture.md): '380 ms'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/decisions.md",
-      "line": 18,
-      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/decisions.md",
-      "line": 18,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/decisions.md",
-      "line": 49,
-      "message": "conversation.pane_history_limit is restated outside its home (docs/01-product-design.md): '最多 3 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 17,
-      "message": "preferences.listening_mode_default is restated outside its home (docs/decisions.md): '默认手动'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 45,
-      "message": "tts.queue_hard_limit is restated outside its home (docs/decisions.md): '队列硬上限 10'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 79,
-      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 79,
-      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 79,
-      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/face-to-face-dual-locale-quality.md",
-      "line": 227,
-      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/fixture-injection.md",
-      "line": 73,
-      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 223,
-      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 13,
-      "message": "assembler.range_gap_seconds is restated outside its home (docs/02-architecture.md): '0.75 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 370,
-      "message": "assembler.max_row_chars is restated outside its home (docs/02-architecture.md): '120 字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 370,
-      "message": "assembler.max_row_seconds is restated outside its home (docs/02-architecture.md): '12 s'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/ui-glass-interpretation.md",
-      "line": 10,
-      "message": "interpretation.display_limit is restated outside its home (docs/01-product-design.md): '50 条'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC014",
-      "path": "docs/research/ui-glass-meeting.md",
-      "line": 9,
-      "message": "meeting.transcript_limit is restated outside its home (docs/01-product-design.md): '2 万字'",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/01-product-design.md",
-      "line": 1,
-      "message": "history.delete_export_snapshot: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/01-product-design.md",
-      "line": 1,
-      "message": "interpretation.auto_start_mismatch: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/decisions.md",
-      "line": 1,
-      "message": "d6.summary_digest_fallback: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/decisions.md",
-      "line": 1,
-      "message": "language.capability_gate_partial: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/decisions.md",
-      "line": 1,
-      "message": "preferences.manual_default_docs_stale: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/decisions.md",
-      "line": 1,
-      "message": "tts.assistive_preference_missing: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC018",
-      "path": "docs/decisions.md",
-      "line": 1,
-      "message": "tts.queue_hard_limit_and_oldest_eviction: home header does not list `Known conflicts: P4`",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "Duiyi/Services/AGENTS.md",
-      "line": 33,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "GLOSSARY.md",
-      "line": 91,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "GLOSSARY.md",
-      "line": 96,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/01-product-design.md",
       "line": 55,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/01-product-design.md",
-      "line": 101,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/01-product-design.md",
-      "line": 151,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/01-product-design.md",
-      "line": 165,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/01-product-design.md",
-      "line": 172,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/01-product-design.md",
-      "line": 175,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/02-architecture.md",
-      "line": 366,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/02-architecture.md",
-      "line": 387,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/02-architecture.md",
-      "line": 409,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/research/simultaneous-translation-quality.md",
-      "line": 223,
-      "message": "live status outside the issue queue: 待真机",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/research/speech-transcriber-segmentation.md",
-      "line": 618,
-      "message": "live status outside the issue queue: 待真机",
-      "blocking": true
-    },
-    {
-      "rule": "DOC019",
-      "path": "docs/research/ui-glass-chrome.md",
-      "line": 10,
-      "message": "live status outside the issue queue: 进行中",
-      "blocking": true
-    },
-    {
-      "rule": "DOC020",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 1,
-      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
-      "blocking": true
-    },
-    {
-      "rule": "DOC020",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 12,
-      "message": "hardcoded decision range: D1–D14; link decisions.md instead",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/data-pipeline.svg",
-      "line": 10,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/platform-layers.svg",
-      "line": 7,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/platform-modules.svg",
-      "line": 7,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/screen-layout.svg",
-      "line": 10,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/screen-layout.svg",
-      "line": 17,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/si-pipeline.svg",
-      "line": 10,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/si-pipeline.svg",
-      "line": 28,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/si-system.svg",
-      "line": 9,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC021",
-      "path": "docs/diagrams/system-architecture.svg",
-      "line": 9,
-      "message": "retired canvas token #12141A in an SVG asset",
-      "blocking": true
-    },
-    {
-      "rule": "DOC022",
-      "path": "docs/03-tech-choices.md",
-      "line": 138,
-      "message": "sole-source claim outside the allowed files: 唯一真源",
-      "blocking": true
-    },
-    {
-      "rule": "DOC022",
-      "path": "docs/research/decision-audit-2026-11-29.md",
-      "line": 12,
-      "message": "sole-source claim outside the allowed files: 唯一真源",
-      "blocking": true
+      "message": "backticked path does not exist: DuiyiUITests/HitTargetTests",
+      "blocking": false
     }
   ]
 }

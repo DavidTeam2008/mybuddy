@@ -125,7 +125,7 @@ say -v Tingting "<中文句子>"
 
 - 只把与输入强对应、语义一致的行计为通过；房间人声、混合误识别（如两句话被拼成一行）不计入证据。
 - 能证明 ASR 抓到内容、翻译语义正确、字幕路由到正确 pane。
-- 不能证明翻译地道程度、TTS 实际出声、延迟、长时稳定性；voiceOut 需要耳机 + 人耳，crosstalk 需要受控时序，2 万字需要长时连续语音。
+- 不能证明翻译地道程度、TTS 实际出声、延迟、长时稳定性；voiceOut 需要耳机 + 人耳，crosstalk 需要受控时序，会议字符边界需要长时连续语音。
 
 ### 5.1 夹具注入（DEBUG，无需安静环境）
 
@@ -185,7 +185,7 @@ P1-3 ASR A/B 使用 DEBUG-only 的两个开关：`--asr-fast-results no` 去掉 
 
 - 能证明：文件音频走真实 ASR/组装/翻译/落库；同一夹具可重复；房间噪声不进入字幕；`EOF → endTask → 最后 final/译文` 的收口。
 - 不能证明：麦克风硬件、音频路由/回声、真实 TTS 出声、房间噪声下的 ASR 鲁棒性、长时热/内存稳定性。发布前的安静房间声学冒烟仍保留。
-- 1× 是常规回归口径：1.1 s 静音 finalize、40/90 ms 翻译防抖、380 ms TTS 结算都是墙钟；`max` 只用于 ASR 文本筛选，不用于句界/延迟结论。
+- 1× 是常规回归口径：1.1 s 静音 finalize、40/90 ms 翻译防抖、TTS 结算延迟 TTS 结算都是墙钟；`max` 只用于 ASR 文本筛选，不用于句界/延迟结论。
 - 翻译语义质量不由脚本判定；`score.json` 只给源文覆盖/精确匹配/WER、短句保留、前缀重复、空译、U+FFFD、中文译文行数。短句保留也只是 token 级机械检查，不能替代语义评审；语义评审按 `docs/research/simultaneous-translation-quality.md` 的口径另做 LLM + 人工。
 
 实现约束：所有夹具代码在 `#if DEBUG` 下，Release 不编译；不改 `UtteranceAssembler`/翻译语义；不 mock `SpeechTranscriber.isAvailable`；真机结果才算数。
@@ -244,12 +244,12 @@ xcrun devicectl device copy from --device <DEVICE_UDID> \
   --domain-type appDataContainer --domain-identifier com.david.Duiyi \
   --source "Library/Application Support" --destination /tmp/duiyi-appdata
 sqlite3 "/tmp/duiyi-appdata/Application Support/default.store" \
-  "select t.Z_PK, datetime(t.ZSTARTEDAT+978307200,'unixepoch','localtime') from ZTASKENTITY t order by t.ZSTARTEDAT desc;"
+  "select t.Z_PK, datetime(t.ZSTARTEDAT+978307200,'unixepoch','localtime') from ZTASKENTITY t order by t.ZSTARTEDAT desc; -- external:apple-epoch"
 sqlite3 "/tmp/duiyi-appdata/Application Support/default.store" \
   "select ZSORTINDEX, ZISFINAL, ZSOURCETEXT, ZTRANSLATEDTEXT from ZTRANSCRIPTENTITY where ZTASK=<pk> order by ZSORTINDEX;"
 ```
 
-- 必须同时拷 `default.store`、`default.store-wal`、`default.store-shm`；Core Data 时间戳是 Unix 秒减 `978307200`。
+- 必须同时拷 `default.store`、`default.store-wal`、`default.store-shm`；Core Data 时间戳是 Unix 秒减 `978307200`（external:apple-epoch）。
 - 任务表 `ZTASKENTITY`，文字稿表 `ZTRANSCRIPTENTITY`（字段 `ZSORTINDEX` / `ZSOURCETEXT` / `ZTRANSLATEDTEXT` / `ZISFINAL`）。
 - `Library/Caches/TranscriptExports/` 里是用户导出过的文字稿；`Documents/` 里可能有诊断 JSON。
 - 诊断 recorder 是内存态；真机复测后要让用户先在设置页导出，再拷 `Documents`。

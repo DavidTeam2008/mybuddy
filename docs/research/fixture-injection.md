@@ -1,5 +1,13 @@
 # 真机音频夹具注入：评估与原型（2026-11-27）
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-27
+> Provenance: mybuddy@c3d21c3
+> Question: Can a real-device audio fixture replace speaker-to-microphone playback for ASR and translation runs?
+> Confidence: confirmed
+> Evidence: portable
+
 > 目标：把“Mac 播放 → 功放 → iPhone 麦克风采集”的真机测试换成文件注入，让 ASR → 组装 → 翻译 → 字幕/落库自动跑完，不依赖安静房间。P1-4b 的 TED 回放此前因房间人声污染暂停（`docs/04-roadmap.md:30`）。
 
 ## 0. 结论

@@ -1,5 +1,13 @@
 # Xcode 27 系统外观审计（#42）
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: What system component appearance does Xcode 27 produce at the current baseline?
+> Confidence: confirmed
+> Evidence: local-only
+
 > 日期：2026-11-25
 > 构建基线：`main` = `0eeda74`，Xcode 27.1（27A9275），Debug；模拟器 iPhone 17 Pro Max，iOS 26.4.1。
 > 范围：不改代码、不加玻璃，记录当前构建下系统组件的绝对外观，供 #43/#44/#45–#48/#49 使用。

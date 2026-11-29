@@ -1,5 +1,13 @@
 # 44 pt 热区与无障碍基线（#44）
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: Do the controls meet the 44 pt hit-target and accessibility baseline?
+> Confidence: confirmed
+> Evidence: local-only
+
 > 日期：2026-11-25。构建基线：`main` = `0b83453` + 本票改动；Xcode 27.1；iPhone 17 Pro Max 模拟器，iOS 26.4.1。
 > 量测来源：Maestro/XCUITest 无障碍层级（屏幕坐标，单位 pt）。
 
@@ -38,7 +46,7 @@
 
 ## 系统 sheet 的缩放说明
 
-`HomeSettingsSheet` 是系统 `.sheet`。当前运行时把 sheet 内容绘制在 424 pt 宽的卡片里（屏幕 440 pt），缩放比 424/440 ≈ 0.9636；因此**布局 44 pt 的 chip 在屏幕坐标读数为 42.4 pt**（XCUITest 实测 `42.40000000000009`），与 Apple 自带控件在同一 sheet 中的读数一致。
+`HomeSettingsSheet` 是系统 `.sheet`。当前运行时把 sheet 内容绘制在 424 pt 宽的卡片里（屏幕 440 pt），缩放比 424/440 ≈ 0.9636；因此**布局 44 pt 的 chip 在屏幕坐标读数为 42.4 pt**（XCUITest 实测 `local-evidence:42.40000000000009`），与 Apple 自带控件在同一 sheet 中的读数一致。
 
 处理方式（不是豁免）：`HitTargetTests.testHomeSettingsSheetChipLayout` 用 sheet 导航栏宽度 / 屏幕宽度求出呈现缩放，再把 chip 的屏幕 frame 归一化回 sheet 坐标后断言 ≥44；该用例在含禁用语言 chip 的首页 sheet 上通过。模块内嵌设置层（1:1）另有 `testLanguageChips` 直接断言 44。
 

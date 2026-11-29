@@ -1,5 +1,13 @@
 # 历史删除导致 List 无效更新崩溃（fix）
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: Why does deleting a history row crash the List, and what fixes it?
+> Confidence: confirmed
+> Evidence: portable
+
 > 2026-11-25。现场：iPhone 13（iOS 27.2.1），Xcode Debug 运行。用户在历史页把筛选切到「面对面」，在列表里滑动删除任务后崩溃。本机已用同一路径在真机复现并修复。
 
 ## 症状

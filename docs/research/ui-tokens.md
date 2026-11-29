@@ -1,5 +1,13 @@
 # 语义 token 与系统明暗（#43）
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: Do the semantic tokens and system light/dark appearance match the design?
+> Confidence: confirmed
+> Evidence: local-only
+
 > 日期：2026-11-25。构建基线：`main` = `0eeda74` + 本票改动；Xcode 27.1；iPhone 17 Pro Max 模拟器，iOS 26.4.1。
 > 截图均为模拟器；`light-*` / `dark-*` 对应系统外观。
 

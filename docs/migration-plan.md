@@ -20,7 +20,7 @@
 | 1 — router/ownership/provenance | done | root router, docs map, directory rules, ownership matrix, provenance, verification and layer indexes |
 | 2 — one queue | done | exactly the B1/B2 issues; 04 is a now/next/later view; 05 is a snapshot |
 | 3 — requirements | done | three imported specs, one snapshot spec, and seeded change #107 |
-| 4 — evidence/facts/conflicts | pending | research headers, case-study move, conflict issues, fact cross-checks |
+| 4 — evidence/facts/conflicts | done | 21 research pages, case-study move, seven conflict issues #108–#114, facts/invariants clean |
 | 5 — contract | pending | remove stubs, shrink the baseline, make the docs gate blocking |
 
 ## Phase 0 — tooling (done)
@@ -73,7 +73,7 @@ Gate: the open-issue title set equals the expected 13 titles exactly; `DOC001`, 
 
 Gate: `DOC009`, `DOC010` and `DOC011` are clean or baseline-only; the seed change is structurally complete; no `TBD` remains outside imported specs.
 
-## Phase 4 — evidence, facts and conflicts
+## Phase 4 — evidence, facts and conflicts (done)
 
 - Add research headers (`Status: snapshot`, `Class: durable|snapshot`, `Date`, `Question`, `Confidence`, `Evidence`) to the pages listed in [`research/README.md`](research/README.md).
 - Move the startup case study into `research/` with a one-phase redirect stub; update [`provenance.md`](provenance.md) and the inbound link.

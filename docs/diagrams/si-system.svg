@@ -6,7 +6,7 @@
   </style>
   <rect width="920" height="560" fill="#F6F3EE"/>
 
-  <rect x="40" y="24" width="840" height="72" rx="14" fill="#12141A"/>
+  <rect x="40" y="24" width="840" height="72" rx="14" fill="#0B0C10"/>
   <text class="t" x="64" y="52" font-size="13" fill="#E8B86D">App</text>
   <text class="t" x="64" y="76" font-size="15" fill="#F4EFE6">DuiyiApp · AppEnvironment · AppMode · RootView</text>
 

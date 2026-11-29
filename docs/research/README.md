@@ -1,11 +1,11 @@
 # Research index
 
 > Layer index. Policy: [`../evidence/README.md`](../evidence/README.md); rules: [`../AGENTS.md`](../AGENTS.md) §4.
-> Every research page is registered here. Registration is required (checker DOC004); a page without a header is treated as snapshot evidence, never current truth.
+> Every research page is registered here. Registration is required (checker DOC004); every page carries `Status: snapshot` plus `Class`, `Date`, `Provenance`, `Question`, `Confidence` and `Evidence`, and is never current truth.
 
 ## Durable research
 
-| Page | Topic | Header to write (Phase 4) |
+| Page | Topic | Header |
 | --- | --- | --- |
 | [`app-icon-launch-screen.md`](app-icon-launch-screen.md) | App icon and launch-screen requirements (Apple, Nov 2026) | Status: snapshot; Class: durable; Evidence: portable |
 | [`asr-accuracy-root-cause-2026-11-28.md`](asr-accuracy-root-cause-2026-11-28.md) | ASR accuracy root cause and safe options (P1-3 / P1-1) | Status: snapshot; Class: durable; Evidence: portable; local run IDs |
@@ -17,7 +17,7 @@
 
 ## Snapshot records and audits
 
-| Page | Topic | Header to write (Phase 4) |
+| Page | Topic | Header |
 | --- | --- | --- |
 | [`fixture-semantic-review-2026-11-28.md`](fixture-semantic-review-2026-11-28.md) | Semantic review of the fix-full-edge fixture run | Status: snapshot; Class: snapshot; Evidence: local-only |
 | [`history-delete-list-crash.md`](history-delete-list-crash.md) | History delete crash: root cause and fix | Status: snapshot; Class: snapshot; Evidence: portable |
@@ -32,10 +32,11 @@
 | [`ui-secondary-final-audit.md`](ui-secondary-final-audit.md) | Liquid Glass secondary-page acceptance (#62) | Status: snapshot; Class: snapshot; Evidence: local-only |
 | [`ui-tokens.md`](ui-tokens.md) | Semantic tokens and system light/dark (#43) | Status: snapshot; Class: snapshot; Evidence: local-only |
 | [`xcode-27-appearance-audit.md`](xcode-27-appearance-audit.md) | Xcode 27 system appearance audit (#42) | Status: snapshot; Class: snapshot; Evidence: local-only |
+| [`startup-performance-case.md`](startup-performance-case.md) | 200 ms startup target: negative result and evidence chain | Status: snapshot; Class: snapshot; Evidence: local-only |
 
-## Case study outside this index
+## Case study move
 
-[`../case-startup-performance.md`](../case-startup-performance.md) is a startup case study. Migration Phase 4 moves it into this directory and leaves a redirect stub at the old path for one phase so D1 links keep working.
+[`startup-performance-case.md`](startup-performance-case.md) is the moved startup case study. The old [`../case-startup-performance.md`](../case-startup-performance.md) path is a one-phase redirect stub so D1 links keep working.
 
 ## Rules
 

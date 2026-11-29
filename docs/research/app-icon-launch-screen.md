@@ -1,5 +1,13 @@
 # App icon and launch screen: Apple's current requirements (Nov 2026)
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-26
+> Provenance: mybuddy@c3d21c3
+> Question: What do Apple's current requirements require for the app icon and launch screen?
+> Confidence: confirmed
+> Evidence: portable
+
 > **中文摘要**
 >
 > 1. 图标用 Icon Composer `.icon`（`Duiyi/AppIcon.icon`）：`icon.json` + `Assets/*.svg`，无需改 `project.pbxproj`；空的 `AppIcon.appiconset` 会静默产出 0 个图标。

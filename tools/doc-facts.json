@@ -2,16 +2,26 @@
   "version": 1,
   "provenance": {
     "extract_date": "2026-11-23",
-    "known_commits": ["6cb33b8", "c3d21c3", "37f0a50"],
+    "known_commits": [
+      "6cb33b8",
+      "c3d21c3",
+      "37f0a50"
+    ],
     "parent_head": "parent@4e23e69"
   },
   "facts": [
     {
       "id": "meeting.transcript_limit",
       "value": "20000",
-      "aliases": ["20,000", "2 万字"],
+      "aliases": [
+        "20,000",
+        "2 万字"
+      ],
       "home": "docs/01-product-design.md",
-      "scope": ["docs/01-product-design.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Domain/TaskSession.swift",
         "kind": "regex",
@@ -21,9 +31,14 @@
     {
       "id": "interpretation.display_limit",
       "value": "50",
-      "aliases": ["50 条"],
+      "aliases": [
+        "50 条"
+      ],
       "home": "docs/01-product-design.md",
-      "scope": ["docs/01-product-design.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Domain/Models/Clause.swift",
         "kind": "regex",
@@ -33,9 +48,14 @@
     {
       "id": "conversation.pane_history_limit",
       "value": "3",
-      "aliases": ["最多 3 条"],
+      "aliases": [
+        "最多 3 条"
+      ],
       "home": "docs/01-product-design.md",
-      "scope": ["docs/01-product-design.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Domain/Models/ConversationLayout.swift",
         "kind": "regex",
@@ -45,9 +65,14 @@
     {
       "id": "tts.queue_hard_limit",
       "value": "10",
-      "aliases": ["队列硬上限 10"],
+      "aliases": [
+        "队列硬上限 10"
+      ],
       "home": "docs/decisions.md",
-      "scope": ["docs/decisions.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/decisions.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Domain/Models/Clause.swift",
         "kind": "regex",
@@ -57,9 +82,14 @@
     {
       "id": "assembler.range_gap_seconds",
       "value": "0.75",
-      "aliases": ["0.75 s"],
+      "aliases": [
+        "0.75 s"
+      ],
       "home": "docs/02-architecture.md",
-      "scope": ["docs/02-architecture.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Services/Speech/UtteranceAssembler.swift",
         "kind": "regex",
@@ -69,9 +99,14 @@
     {
       "id": "assembler.max_row_seconds",
       "value": "12",
-      "aliases": ["12 s"],
+      "aliases": [
+        "12 s"
+      ],
       "home": "docs/02-architecture.md",
-      "scope": ["docs/02-architecture.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Services/Speech/UtteranceAssembler.swift",
         "kind": "regex",
@@ -81,9 +116,14 @@
     {
       "id": "assembler.max_row_chars",
       "value": "120",
-      "aliases": ["120 字"],
+      "aliases": [
+        "120 字"
+      ],
       "home": "docs/02-architecture.md",
-      "scope": ["docs/02-architecture.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Services/Speech/UtteranceAssembler.swift",
         "kind": "regex",
@@ -93,9 +133,14 @@
     {
       "id": "interpretation.settle_delay_ms",
       "value": "380",
-      "aliases": ["380 ms"],
+      "aliases": [
+        "380 ms"
+      ],
       "home": "docs/02-architecture.md",
-      "scope": ["docs/02-architecture.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/02-architecture.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/Features/Interpretation/InterpretationViewModel.swift",
         "kind": "regex",
@@ -105,9 +150,14 @@
     {
       "id": "preferences.voice_out_default",
       "value": "false",
-      "aliases": ["「读出译文」默认关闭"],
+      "aliases": [
+        "「读出译文」默认关闭"
+      ],
       "home": "docs/01-product-design.md",
-      "scope": ["docs/01-product-design.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/App/PreferencesStore.swift",
         "kind": "manual",
@@ -118,9 +168,14 @@
     {
       "id": "preferences.listening_mode_default",
       "value": "manual",
-      "aliases": ["默认手动"],
+      "aliases": [
+        "默认手动"
+      ],
       "home": "docs/decisions.md",
-      "scope": ["docs/decisions.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/decisions.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/App/PreferencesStore.swift",
         "kind": "regex",
@@ -130,9 +185,14 @@
     {
       "id": "canvas.dark",
       "value": "0x0B0C10",
-      "aliases": ["0x0B0C10"],
+      "aliases": [
+        "0x0B0C10"
+      ],
       "home": "docs/01-product-design.md",
-      "scope": ["docs/01-product-design.md", "docs/known-conflicts.md"],
+      "scope": [
+        "docs/01-product-design.md",
+        "docs/known-conflicts.md"
+      ],
       "probe": {
         "path": "Duiyi/DesignSystem/Tokens.swift",
         "kind": "regex",
@@ -142,9 +202,13 @@
     {
       "id": "tests.unit",
       "value": "576",
-      "aliases": ["576 个单测"],
+      "aliases": [
+        "576 个单测"
+      ],
       "home": "docs/verification.md",
-      "scope": ["docs/verification.md"],
+      "scope": [
+        "docs/verification.md"
+      ],
       "probe": {
         "path": "DuiyiTests",
         "kind": "count",
@@ -154,9 +218,13 @@
     {
       "id": "tests.ui",
       "value": "13",
-      "aliases": ["13 个 UI"],
+      "aliases": [
+        "13 个 UI"
+      ],
       "home": "docs/verification.md",
-      "scope": ["docs/verification.md"],
+      "scope": [
+        "docs/verification.md"
+      ],
       "probe": {
         "path": "DuiyiUITests",
         "kind": "count",
@@ -168,7 +236,7 @@
     {
       "id": "d6.summary_digest_fallback",
       "status": "open",
-      "issue": "P4",
+      "issue": "#108",
       "review_by": "2026-12-15",
       "home": "docs/decisions.md",
       "code": {
@@ -180,7 +248,7 @@
     {
       "id": "tts.queue_hard_limit_and_oldest_eviction",
       "status": "open",
-      "issue": "P4",
+      "issue": "#109",
       "review_by": "2026-12-15",
       "home": "docs/decisions.md",
       "code": {
@@ -192,7 +260,7 @@
     {
       "id": "preferences.manual_default_docs_stale",
       "status": "open",
-      "issue": "P4",
+      "issue": "#110",
       "review_by": "2026-12-15",
       "home": "docs/decisions.md",
       "code": {
@@ -204,7 +272,7 @@
     {
       "id": "tts.assistive_preference_missing",
       "status": "open",
-      "issue": "P4",
+      "issue": "#111",
       "review_by": "2026-12-15",
       "home": "docs/decisions.md",
       "code": {
@@ -216,7 +284,7 @@
     {
       "id": "interpretation.auto_start_mismatch",
       "status": "open",
-      "issue": "P4",
+      "issue": "#112",
       "review_by": "2026-12-15",
       "home": "docs/01-product-design.md",
       "code": {
@@ -228,7 +296,7 @@
     {
       "id": "language.capability_gate_partial",
       "status": "open",
-      "issue": "P4",
+      "issue": "#113",
       "review_by": "2026-12-15",
       "home": "docs/decisions.md",
       "code": {
@@ -241,7 +309,7 @@
     {
       "id": "history.delete_export_snapshot",
       "status": "open",
-      "issue": "P4",
+      "issue": "#114",
       "review_by": "2026-12-15",
       "home": "docs/01-product-design.md",
       "code": {

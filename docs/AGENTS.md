@@ -74,7 +74,7 @@ Archive:
 ## 6. New, moved, retired docs
 
 - New: choose the layer, add the header, register in [`README.md`](README.md) or the layer README, then run the checker.
-- Move: keep a three-line redirect stub at the old path for one migration phase: `> Moved to [new path](...). This stub is removed after migration.` No content copy.
+- Move: keep a three-line redirect stub at the old path for one migration phase: `> Moved: [new path](...). This stub is removed after migration.` No content copy.
 - Retire: move to `archive/`, add reason and `Superseded by` to [`archive/README.md`](archive/README.md), update inbound links.
 - A moved case study keeps D1’s link valid until the stub is removed in Phase 5.
 

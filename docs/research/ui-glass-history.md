@@ -1,5 +1,13 @@
 # 历史页系统 chrome（#60）
 
+> Status: snapshot
+> Class: snapshot
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: Does the history system chrome meet the #60 acceptance criteria?
+> Confidence: confirmed
+> Evidence: local-only
+
 > 日期：2026-11-25。构建基线：`main` = `5ae025a` + 本票改动；Xcode 27.1；iPhone 17 Pro Max 模拟器，iOS 26.4.1。
 
 ## 做了什么

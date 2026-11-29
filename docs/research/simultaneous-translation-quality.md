@@ -1,5 +1,13 @@
 # 同传质量调研：TED 演讲对照与改进方案
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-25
+> Provenance: mybuddy@c3d21c3
+> Question: How does simultaneous interpretation compare with a TED reference, and what improves it?
+> Confidence: confirmed
+> Evidence: portable
+
 > 日期：2026-11-25。对照材料：用户 iPhone 同传导出（2026-11-25 08:58–10:13，English → 中文，175 条）；TED 官方 transcript（Lauren Weinstein, *Don't believe everything you think*, TEDxPaloAlto）。代码基线：`main` = `0b1c626`（Xcode 27.1 / iOS 27.1 SDK）。逐条对照数据与脚本留在本机 `/tmp/simultaneous-comparison.md`，未入库。
 >
 > 落地状态（2026-11-26）：P0-2b 合并前缀 final → #70 / PR #73；P0-2 final 权威 → #71 / PR #74；P0-3 U+FFFD 完整性闸门 → #72 / PR #75；P0-5 trusted locale → PR #77；P0-4 停止 finalize/drain → PR #78；P0-1 outbound 无损队列 → PR #79；P1-2 稳定单元 preview → PR #82（#80 因基线分支删除自动关闭，内容相同）；P0-6a 结束竞态回填 → PR #81；P1-4a 每任务诊断 + P1-1 range-aware 组装 → PR #84（merge `1cc8df6`）。**剩余**：P1-4b 设备回放因环境人声暂停（未验证）、P1-3 ASR 精度 A/B（未开始，等同一夹具）、P0-6b 重试/可见状态（未开始）；P1-5/其余 P2 暂缓。

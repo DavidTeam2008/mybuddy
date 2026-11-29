@@ -1,5 +1,13 @@
 # SpeechTranscriber 分段语义与假句界修复研究
 
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-27
+> Provenance: mybuddy@c3d21c3
+> Question: How should SpeechTranscriber ranges and punctuation determine utterance boundaries?
+> Confidence: confirmed
+> Evidence: portable
+
 > 日期：2026-11-27。触发：iPhone 13 上同传单路与面对面单路（DEBUG 单路开关）对同一段 TED 英文音频，间歇出现 `The shame of not believing.` / `We deserve it.` 两个 final、两个 `Utterance`、两条翻译；两个 range 为 139.64–142.10 与 142.10–143.12，首尾相接，间隔 0.00 s。同一句在另一些轮次能保持一行。
 >
 > 本文只研究 API 语义与修复方案，不改代码。除特别标注「社区」外，引用均来自 Apple 官方文档、WWDC session 或本机 SDK；所有链接于 2026-11-27 访问。
@@ -279,7 +287,7 @@ Stack Overflow “SFSpeechRecognizer - detect end of utterance” 的最高票�
 
 ### 4.4 `SFSpeechRecognizer` 的 pause 丢字 bug
 
-Apple Developer Forums 帖 731761 与 Stack Overflow 79005416 报告：iOS 17/18 的 on-device 识别在说话人短暂停顿后会把之前的 `bestTranscription` 清空，`isFinal` 仍为 false；有人用 segment 的 `confidence > 0` 识别“final partial”，再用 `speechStartTimestamp` 排序拼接 [C3][C5]。这是旧框架的实现缺陷，不应直接套到 `SpeechAnalyzer`；但它说明“把 partial 当最终文本”很危险，和本项目的 `isFinal`/volatile 处理是同一类问题。
+Apple Developer Forums 帖 731761 与 Stack Overflow external:so/79005416 报告：iOS 17/18 的 on-device 识别在说话人短暂停顿后会把之前的 `bestTranscription` 清空，`isFinal` 仍为 false；有人用 segment 的 `confidence > 0` 识别“final partial”，再用 `speechStartTimestamp` 排序拼接 [C3][C5]。这是旧框架的实现缺陷，不应直接套到 `SpeechAnalyzer`；但它说明“把 partial 当最终文本”很危险，和本项目的 `isFinal`/volatile 处理是同一类问题。
 
 ### 4.5 `SpeechAnalyzer` 结果的 phrase 粒度与 range 吸收停顿
 
@@ -505,7 +513,7 @@ Apple Developer Forums 帖 731761 与 Stack Overflow 79005416 报告：iOS 17/18
 
 ### 8.1 夹具回归：短句内容被合并吞掉（2026-11-27）
 
-**触发**：main（含 #89 的 R0/R1/cap）跑 `tools/fixture-run.sh` 全量 785 s。夹具 sha256 与旧跑相同（`e3cde4b4…`），所以差异来自代码/运行，不是夹具。结果：
+**触发**：main（含 #89 的 R0/R1/cap）跑 `tools/fixture-run.sh` 全量 785 s。夹具 sha256 与旧跑相同（`local-evidence:fixture-sha256=e3cde4b4…`），所以差异来自代码/运行，不是夹具。结果：
 
 | 指标 | 旧跑（参照） | main（R0/R1） | 变化 |
 | --- | ---: | ---: | ---: |
@@ -695,8 +703,8 @@ full 13 min context 两次：
 | C1 | [Apple Developer Forums 794439 — “There's wrong with speech detector ios26”](https://developer.apple.com/forums/thread/794439) | Apple_Agent：`SpeechDetector` 只在出错时给 result；开发者实测 `detector.results` 无输出；DTS 提到早期 beta 需 retroactive conformance | 论坛官方回复，时间限于 beta；需真机复核 |
 | C2 | [Apple Developer Forums 794720 — “SpeechTranscriber/SpeechAnalyzer being relatively slow...”](https://developer.apple.com/forums/thread/794720) | final 延迟 avg 2.2 s；prepareToAnalyze 后 avg 1.45 s；开发者建议在 volatile 稳定时提前触发下游 | 用户测量，非 Apple 规范 |
 | C3 | [Apple Developer Forums 731761 — “SFSpeechRecognitionResult discards previous transcripts...”](https://developer.apple.com/forums/thread/731761) | iOS 17/18 on-device 停顿后清空 transcript；isFinal 仍 false；用 segment timestamp/confidence 做代理 | 多个用户复现，旧框架 |
-| C4 | [Stack Overflow 42530634 — “SFSpeechRecognizer - detect end of utterance”](https://stackoverflow.com/questions/42530634/sfspeechrecognizer-detect-end-of-utterance) | isFinal 不在停止说话时变 true；2 s 静音 timer；confidence/metadata 代理 | 社区高票答案，旧框架 |
-| C5 | [Stack Overflow 79005416 — “SFSpeechRecognitionResult discards previous transcripts when making long pauses”](https://stackoverflow.com/questions/79005416/sfspeechrecognitionresult-discards-previous-transcripts-when-making-long-pauses) | 用首 segment confidence + speechStartTimestamp 拼接 final partial | 社区 workaround |
+| C4 | [Stack Overflow 42530634 — “SFSpeechRecognizer - detect end of utterance”](https://stackoverflow.com/questions/42530634/sfspeechrecognizer-detect-end-of-utterance) | isFinal 不在停止说话时变 true；2 s 静音 timer；confidence/metadata 代理 | 社区高票答案，旧框架（external:stackoverflow） |
+| C5 | [Stack Overflow 79005416 — “SFSpeechRecognitionResult discards previous transcripts when making long pauses”](https://stackoverflow.com/questions/79005416/sfspeechrecognitionresult-discards-previous-transcripts-when-making-long-pauses) | 用首 segment confidence + speechStartTimestamp 拼接 final partial | 社区 workaround（external:stackoverflow） |
 | C6 | [On-Device Video Captions with SpeechAnalyzer on iOS 26 — DEV Community](https://dev.to/deskfox/on-device-video-captions-with-speechanalyzer-on-ios-26-what-worked-and-what-didnt-2g65) | result 约一个 phrase；per-word ranges 背靠背；停顿被首词吸收；标点从 script 取；DictationTranscriber 标点更慢更差 | 工程博客，需真机复核 |
 | C7 | [iOS 26's SpeechAnalyzer on a live mic: the 5 things the docs don't tell you — DEV Community](https://dev.to/simple_memo/ios-26s-speechanalyzer-on-a-live-mic-the-5-things-the-docs-dont-tell-you-2ng5) | volatile 变暗、final 替换、只持久化 final；未讨论 endpointing | 工程博客 |
 | C8 | [WWDC 2025 session 277 transcript index — nonstrict.eu](https://nonstrict.eu/wwdcindex/wwdc2025/277/) | 与 S18 相同的 transcript，便于检索 | 第三方 transcript，非官方 |

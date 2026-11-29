@@ -329,7 +329,7 @@ Utterance
 
 - `routedSideByUtterance` 固定同一句的去向，避免 partial 改语言导致左右跳。
 - 身份与文本选择在投影模块内：同一 ID 只有一行；`UtteranceAssembler` 独占新 ID 判定（含 volatile greeting name swap）。
-- 每侧 pane 只保留 `live` + 最多 3 条历史（`CaptionDisplayPolicy.conversation`）；更早行只进 transcript。恢复任务也只回填每侧最近 3 条，transcript 全量。
+- 每侧 pane 只保留 `live` + 历史窗口历史（`CaptionDisplayPolicy.conversation`）；更早行只进 transcript。恢复任务也只回填每侧最近 3 条，transcript 全量。
 - 暂停/后台 `flush()`；结束任务走 `TaskLifecycle.endTask`（flush + 原子 `TaskStoreV2.end`）；清屏前先 `flush()`。
 - 清屏只清显示（`projection.clearDisplay()`），不停听、不结束任务；transcript、任务数据、历史与导出以全量为准。
 
@@ -341,7 +341,7 @@ Utterance
   → projection.ingest(utterance, pane: .user, speaker: .peer)
   → TranslationPipeline.submit（单向 source→target）
   → fulfill → TranslationPipeline.accept → projection.applyTranslation
-       返回行 → 字幕 / TTS；nil（清屏 floor 或 50 条窗口外）→ 只更新 transcript，不朗读
+       返回行 → 字幕 / TTS；nil（清屏 floor 或 显示窗口窗口外）→ 只更新 transcript，不朗读
   → settled → ClauseSplitter.consume → TTS 队列
 ```
 
@@ -359,11 +359,11 @@ MeetingRecognition.languages(multilingual:pinned:display:)
   → accept: 非多语时丢弃非 sourceLanguage
   → UtteranceAssembler.resolvedLanguage 给每行定实际语种
   → projection.ingest(..., pane: .user, speaker: .user)（无翻译）
-  → settled 时 20,000 字符检查（projection.transcriptCharacterCount）
+  → settled 时 字符分段边界 字符检查（projection.transcriptCharacterCount）
 ```
 
 - 多语言：`[display, display.defaultPeer]`；单语：只跑 pinned。
-- 达到字符上限：`isLengthLimited = true` 并自动停听，任务保持进行中；计数按任务累计（含清屏前内容），清屏不复位。D7 的续集任务组（组 ID、「结束并继续」、组内跳转）**不在 Wave 1**，仍是后续 wave；当前只能结束并手动新建。
+- 达到字符上限：`isLengthLimited = true` 并自动停听，任务保持未结束；计数按任务累计（含清屏前内容），清屏不复位。D7 的续集任务组（组 ID、「结束并继续」、组内跳转）**不在 Wave 1**，仍是后续 wave；当前只能结束并手动新建。
 - 清屏只清 pane / 总结显示（`projection.clearDisplay()`），保留 transcript、`isLengthLimited` 与计数器；清屏后继续记录追加到同一 transcript。
 - 会议详情可逐条单向翻译并 `updateTranslations` 回填，不新增条目。
 
@@ -379,12 +379,12 @@ MeetingRecognition.languages(multilingual:pinned:display:)
 
 `TaskLifecycle`（每个 Feature 一个，由三个 VM 持有）拥有当前任务、状态转换、restore、两阶段开始、结束、250 ms 防抖、flush、scenePhase 暂停与 `notSaved` 标记：
 
-- `restore()`：恢复该 feature 最新未结束任务；返回任务自带语言对，VM 应用并显示「继续任务：…」；屏幕只回填窗口（面对面每侧 3 条、同传 50 条），transcript 全量。
+- `restore()`：恢复该 feature 最新未结束任务；返回任务自带语言对，VM 应用并显示「继续任务：…」；屏幕只回填窗口（面对面每侧 3 条、同传 显示窗口），transcript 全量。
 - `prepareForNewTask()`：停当前听写 → flush → 以 store-aware 空稿判断结束旧任务；返回 `.ready` / `.blockedByUnsavedTask` / `.notSaved(reason)`。VM 只在 `.ready` 后清本模块字幕。
 - `startNewTask(request)`：用 `TaskDraft` 新建；store 写失败则创建 memory-only 任务并标记 `isNotSaved`；按 `autoStart` 决定是否经 gate 开始听写。
 - `persist(transcript)`：统一 250 ms 防抖；`flush()` 供结束、清屏、进后台使用；begin/end 取消旧防抖，防止旧内容写到新任务。
 - `endTask(transcript:summary:)`：停听 → flush → `TaskStoreV2.end` 原子结束；只有 `.ended` / `.discardedEmpty` 清空字幕；`.notSaved` 保留任务与字幕供导出。
-- `pauseListening()` / `pauseForScenePhase()`：只停流并 flush，任务保持进行中。
+- `pauseListening()` / `pauseForScenePhase()`：只停流并 flush，任务保持未结束。
 - `handleStreamEnded(_:)`：先确认传入句柄仍是 lifecycle 的当前活动句柄（重启/暂停后的迟到消费者直接忽略），再用 gate 的 `isCurrent` 区分被取代（静默暂停）与真中断（`recognitionInterrupted`）。
 
 ### 7.2 DeferredTaskStore
@@ -406,7 +406,7 @@ MeetingRecognition.languages(multilingual:pinned:display:)
 - `TranscriptEntity`：按 `taskID` 关联、cascade 删除、`sortIndex` 保序。
 - `SwiftDataTaskStore` 使用主线程 `ModelContext`，显式关闭 autosave（`autosaveEnabled = false`）；每个变更 `try context.save()` 并把失败映射为 `.notPersisted`，失败时 `rollback()`，不用 `try?` 吞错。
 - `append` 按 entry ID upsert 传入条目后显式 `save()`；同一 ID 的 volatile 更新原地覆盖，不重复插入；已结束任务上的迟到 append 是 no-op。`updateTranslations` 只回填已有条目的译文，允许已结束任务。
-- `end` 原子：先 upsert pending 条目，再以 `entity.entries` 判空稿，有内容则结束、无内容则删除，最后只 `save()` 一次；保存失败 rollback，任务保持进行中且不删除。
+- `end` 原子：先 upsert pending 条目，再以 `entity.entries` 判空稿，有内容则结束、无内容则删除，最后只 `save()` 一次；保存失败 rollback，任务保持未结束且不删除。
 - `read*` 返回 `value` / `unavailable`；`list` 只取 `ended`，倒序；`end` 补会议 subtitle。
 - 尚无 `SchemaMigrationPlan`（P3）。
 
@@ -470,7 +470,7 @@ MeetingRecognition.languages(multilingual:pinned:display:)
 完整问题、证据与排期见 [`04-roadmap.md`](04-roadmap.md)。
 
 - **P0-1 单引擎仲裁（已实现，Wave 1 #3/#4/#6–#8）**：`SpeechSessionGate` 用 owner + generation 仲裁唯一流；stale stop no-op，被取代的流静默暂停，当前流非预期结束才报中断。快速切模块/前后台的真机验证仍按发布清单执行。
-- **P0-2 长会话留存（显示窗口已完成，续集组待后续）**：Conversation pane 窗口 N=3、transcript 全量；Interpretation 50 条仅显示与恢复回填；Meeting 2 万字按任务累计、清屏不复位。D7 的续集任务组不在 Wave 1。
+- **P0-2 长会话留存（显示窗口已完成，续集组待后续）**：Conversation pane 窗口 N=3、transcript 全量；Interpretation 显示窗口仅显示与恢复回填；Meeting 字符分段边界按任务累计、清屏不复位。D7 的续集任务组不在 Wave 1。
 - **P0-3 持久化可靠性（降级已实现，写放大/迁移待后续）**：可用性显式 + `prepare()`/`retry()`、结果化读写、单次写重试、原子 `end`、autosave off + 显式 save 已落地；`append` 仍是全量快照 upsert，尚无迁移计划（P3-1）。
 - **P1**：翻译桥积压、导出清理竞态、切语言旧翻译状态、中英混读丢弃、单路漂移丢句。
 - **P2/P3**：Detector 失败静默、`fail` 吞因、TTS 语速/音色设置、MainActor 上的 LCS 计算、非音频格式静默丢包。

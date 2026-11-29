@@ -1,4 +1,12 @@
-# 决策记录审计（D1–D14）
+# 决策记录审计
+
+> Status: snapshot
+> Class: durable
+> Date: 2026-11-29
+> Provenance: mybuddy@c3d21c3
+> Question: Which important product and engineering decisions are missing from the decision record?
+> Confidence: confirmed
+> Evidence: portable
 
 > 日期：2026-11-29。触发：用户要求“对项目整体复盘和检查，看看哪些重要决策是没有记录的”。
 >
@@ -9,10 +17,10 @@
 ## 0. 结论
 
 1. **决策管理是分层的，不是所有决策都进 D 表**：
-   - `docs/decisions.md`：D1–D14，产品/工程决策的唯一真源；
+   - `docs/decisions.md`：D 系列，产品/工程决策的决策记录；
    - `docs/03-tech-choices.md`：技术栈选择；
    - `docs/02-architecture.md`：架构与行为不变量；
-   - `docs/04-roadmap.md`：排期与验收真源；
+   - `docs/04-roadmap.md`：issue 的 now/next 视图，不拥有状态；
    - `*/AGENTS.md`：工程执行约束。
 2. **本轮补记**：D12（Release 默认 B）、D13（面对面默认手动换手）、D14（端侧/无后端/无第三方边界）。此前 D12/D13 只散落在 research/roadmap/architecture，没有 D 编号。
 3. **仍有 D 级或代码/文档冲突项**，优先级最高的是：
