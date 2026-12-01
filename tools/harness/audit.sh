@@ -14,6 +14,7 @@ usage() {
 usage: tools/harness/audit.sh [--scope SCOPE] [--full] [--publish] [--baseline FILE]
 
   --scope     all | instructions | code | docs | tests | doc-code (default: all)
+  --all       shortcut for --scope all
   --full      also run tools/test-unit.sh (explicit; not used by the default shadow run)
   --publish   copy the report to docs/research/ and add its index row; requires a clean tree
   --baseline  previous metrics.json for a grade diff
@@ -26,6 +27,10 @@ while [[ $# -gt 0 ]]; do
             [[ $# -ge 2 ]] || { usage; exit 2; }
             SCOPE="$2"
             shift 2
+            ;;
+        --all)
+            SCOPE="all"
+            shift
             ;;
         --full)
             FULL=1
