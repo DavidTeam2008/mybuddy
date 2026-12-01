@@ -2,7 +2,16 @@
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
-for path in tools/check-docs.py tools/test-check-docs.py docs/agents/skill-admission.md; do
+for path in \
+    tools/check-docs.py \
+    tools/test-check-docs.py \
+    tools/lint.sh \
+    tools/lint-swift.sh \
+    tools/lint-semgrep.sh \
+    tools/lint-common.sh \
+    .swiftlint.yml \
+    .semgrep.yml \
+    docs/agents/skill-admission.md; do
     if git -C "$ROOT" diff --cached --name-only -- "$path" | grep -q .; then
         if ! git -C "$ROOT" diff --quiet -- "$path"; then
             printf '[FAIL] staged %s differs from the worktree; stage the worktree version or unstage it\n' "$path" >&2
@@ -11,6 +20,7 @@ for path in tools/check-docs.py tools/test-check-docs.py docs/agents/skill-admis
     fi
 done
 "$ROOT/tools/check-static.sh"
+"$ROOT/tools/lint.sh" --staged
 if git -C "$ROOT" diff --cached --name-only -- tools/check-docs.py tools/test-check-docs.py docs/agents/skill-admission.md | grep -q .; then
     python3 -I "$ROOT/tools/test-check-docs.py"
 fi

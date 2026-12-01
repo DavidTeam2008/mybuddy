@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | Unit tests | 575 个单测（`@Test` 声明；参数化展开 610 个用例） | `rg -c '^\s*@Test\b' DuiyiTests -g '*.swift'` summed per file; runner prints logical/expanded |
 | UI tests | 13 个 UI | `rg -c 'func test' DuiyiUITests` summed per file |
-| Tooling tests | Python stdlib tests under `tools/tests/` (2 files at baseline) | `tools/test-tools.sh` |
-| Third-party dependencies | 0 | no package manager manifest; system frameworks only |
+| Tooling tests | Python stdlib tests under `tools/tests/` (3 files: fixture score, mic A/B, lint gate) | `tools/test-tools.sh` |
+| Third-party dependencies | 0 | product runtime: no package manager manifest, system frameworks only; lint tools are dev-only |
 
 The archived journal and research snapshots record 575 logical / 610 expanded unit cases at this baseline; those are the current declaration and case counts, not stale. `DOC013` compares this page's `tests.unit`/`tests.ui` probes in [`../tools/doc-facts.json`](../tools/doc-facts.json) and fails on drift. All code constants and conflict probes are cross-checked in [`invariants.tsv`](invariants.tsv).
 
@@ -24,6 +24,7 @@ The archived journal and research snapshots record 575 logical / 610 expanded un
 | UI tests | `tools/test-ui.sh` | 12 pass + 1 known simulator speech skip (skip only on simulator; a device without `SpeechTranscriber` fails); any other skip fails |
 | Tools | `tools/test-tools.sh` | all Python tooling tests pass |
 | Static | `tools/check-static.sh` | exit 0 on a clean tree |
+| Lint | `tools/lint.sh --all` | exit 0 at baseline; SwiftLint warnings are errors; `--staged` is the pre-commit gate |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |
 | TTS text fidelity | `tools/verify-tts-text-fidelity.sh` | known baseline at HEAD: exit 1 with 29 failures; the fingerprint and scope are recorded in `.claude/skills/verify-tts-text-fidelity/SKILL.md`; not a new regression |
 | Docs | `python3 tools/check-docs.py` | exit 0; pre-commit runs the strict checker |
