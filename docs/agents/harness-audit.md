@@ -32,7 +32,7 @@ tools/harness/audit.sh --publish   # opt-in; requires a clean tree
 | Scope | Deterministic evidence |
 | --- | --- |
 | instructions | Router/index lines and bytes, local link resolution, module `AGENTS.md` coverage and budget, skills/registry rows, release route and external-tool manifest presence. |
-| code | Swift files/LOC by directory, largest files and func/type counts, banned imports, lint configs, warnings-as-errors, TODO/FIXME, xcstrings keys. |
+| code | Swift files/LOC by directory, largest files and func/type counts, banned imports, lint configs, architecture-gate wiring, warnings-as-errors, TODO/FIXME, xcstrings keys. |
 | docs | Markdown counts by layer, largest pages, research header fields, spec budgets, archive manifest entries, open conflicts, checker JSON, absolute paths. |
 | tests | `@Test`/`func test` counts, test files, largest tests, test:production LOC, CI workflows, test plan, coverage setting, wrappers. |
 | doc-code | Checker DOC012/DOC013/DOC018 counts, manual probes, conflict count/expiry, unit/UI counts, banned imports. |

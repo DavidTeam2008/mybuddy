@@ -225,6 +225,8 @@ def swift_metrics(root: Path, thresholds: dict) -> dict:
         ],
         "banned_imports": banned,
         "lint": lint,
+        "architecture_gate": (root / "tools/check-architecture.py").is_file()
+        and "check-architecture.py" in read_text(root / "tools/check-static.sh"),
         "warnings_as_errors": "SWIFT_TREAT_WARNINGS_AS_ERRORS = YES" in pbxproj,
         "todo_fixme": sum(
             len(re.findall(r"\b(?:TODO|FIXME)\b", read_text(path))) for path in files

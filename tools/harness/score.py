@@ -88,8 +88,9 @@ def grades(metrics: dict, rubric: dict) -> dict[str, int]:
     scope = 1 if ver.get("static_pass") else 0
     if scope == 1 and not code.get("banned_imports") and not dc.get("banned_imports"):
         scope = 2
-    # Full boundary coverage (Features cross-feature, Services→Feature VM,
-    # DesignSystem business state) is not automated yet; do not award 3.
+    if scope == 2 and code.get("architecture_gate"):
+        scope = 3
+    # Function/cyclomatic-complexity ratchets remain manual; do not award 4.
     scope = clamp(scope)
 
     lifecycle = 2 if docs.get("specs") else 1
