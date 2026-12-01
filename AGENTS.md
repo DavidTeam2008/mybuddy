@@ -74,3 +74,4 @@ Unmarked SHAs must resolve in this repo (`git cat-file -e <sha>^{commit}`). Neve
 | pr | link issue / spec / evidence in the PR body |
 | writing-for-agents | this file + `docs/AGENTS.md` (budgets 78/150) |
 | prototype | `.device-state/`; write-up in `docs/research/` |
+| harness-audit | [`docs/agents/harness-audit.md`](docs/agents/harness-audit.md); local report in `.device-state/harness/` |

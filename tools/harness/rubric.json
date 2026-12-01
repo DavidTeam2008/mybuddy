@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "thresholds": {
+    "root_agents_max_lines": 78,
+    "docs_index_max_lines": 150,
+    "module_agents_max_lines": 40,
+    "spec_max_lines": 200,
+    "max_prod_file_lines": 1800,
+    "max_test_file_lines": 1800,
+    "min_test_to_prod_loc": 0.5,
+    "required_research_fields": ["Date", "Class", "Question", "Confidence", "Evidence"]
+  },
+  "red_lines": [
+    {"id": "checker", "metric": "doc_code.checker_total", "max": 0},
+    {"id": "static", "metric": "verification.static_pass", "must_be": true},
+    {"id": "absolute-path", "metric": "docs.absolute_paths", "max": 0}
+  ],
+  "notes": [
+    "Thresholds are the only numeric home; the grade anchors are explained in docs/agents/harness-audit.md.",
+    "Scores are a trend signal, not a KPI; red lines are not averaged away."
+  ]
+}

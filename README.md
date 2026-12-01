@@ -42,7 +42,7 @@ For agent or CI runs, use the wrappers. They select and boot a simulator, parse 
     tools/test-ui.sh
     tools/test-tools.sh
 
-`tools/test-unit.sh` also runs the deterministic tooling tests first; `tools/test-tools.sh` runs only those (Python stdlib, including fixture scoring, mic A/B analysis and the lint-gate stubs).
+`tools/test-unit.sh` also runs the deterministic tooling tests first; `tools/test-tools.sh` runs only those (Python stdlib, including fixture scoring, mic A/B analysis, lint-gate stubs and harness-audit metrics).
 
 Physical iPhone verification: run `tools/device.sh check` and follow `docs/agents/device-testing.md` (signing, UI automation, acoustic smoke). Debug builds also accept a fixture audio path through the real speech engine, so the ASR → translation → persistence path can run without a quiet room: `tools/fixture-run.sh` (see §5.1 in that page). The default fixture run now fails on a relative regression against `tools/fixtures/ted-baseline.json`, including short-cue retention; this is still a mechanical gate, not semantic translation signoff.
 
