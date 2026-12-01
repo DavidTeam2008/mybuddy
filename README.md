@@ -52,7 +52,7 @@ Fast static and lint checks, plus the optional committed pre-commit hook:
     tools/lint.sh --all
     tools/install-hooks.sh
 
-The lint gate uses SwiftLint and Semgrep as development tools; install and rule policy are in `docs/agents/lint.md`.
+The lint gate uses SwiftLint and Semgrep as development tools; install and rule policy are in `docs/agents/lint.md`. CI runs the docs, static, tooling and Semgrep gates on pull requests; macOS unit/UI remains local for now.
 
 ## Structure
 

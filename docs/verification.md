@@ -24,6 +24,7 @@ The archived journal and research snapshots record 575 logical / 610 expanded un
 | UI tests | `tools/test-ui.sh` | 12 pass + 1 known simulator speech skip (skip only on simulator; a device without `SpeechTranscriber` fails); any other skip fails |
 | Tools | `tools/test-tools.sh` | all Python tooling tests pass |
 | Static | `tools/check-static.sh` | exit 0 on a clean tree; includes architecture boundaries and the new-file ratchet |
+| CI | `.github/workflows/ci.yml` | docs, static, tooling and Semgrep on PR/main; macOS unit/UI and coverage are not yet in CI |
 | Lint | `tools/lint.sh --all` | exit 0 at baseline; SwiftLint warnings are errors; `--staged` is the pre-commit gate |
 | Harness audit | `tools/harness/audit.sh --all` | exit 0; writes only `.device-state/harness/<date>-<sha>/` unless `--publish` |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |

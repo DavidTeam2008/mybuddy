@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs-static-tooling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Docs gate
+        run: python3 -I tools/check-docs.py
+      - name: Static gate
+        run: tools/check-static.sh
+      - name: Tooling tests
+        run: tools/test-tools.sh
+      - name: Install Semgrep
+        run: python3 -m pip install --disable-pip-version-check "semgrep==1.187.0"
+      - name: Semgrep gate
+        run: tools/lint-semgrep.sh --all
