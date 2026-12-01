@@ -23,6 +23,7 @@
 | `codebase-design` | `docs/02-architecture.md` | deep-module vocabulary in design docs | no new document home |
 | `verify-utterance-identity` (repo skill) | `.claude/skills/verify-utterance-identity/SKILL.md` | run `tools/verify-utterance-identity.sh`; evidence in `.device-state/` | SKILL.md untouched; evidence path only |
 | `verify-tts-text-fidelity` (repo skill) | `.claude/skills/verify-tts-text-fidelity/SKILL.md` | run `tools/verify-tts-text-fidelity.sh`; evidence in `.device-state/` | SKILL.md untouched; known baseline in [`verification.md`](verification.md) |
+| `harness-audit` (repo skill) | [`agents/harness-audit.md`](agents/harness-audit.md) | `.device-state/harness/<date>-<sha>/`; optional research page with `--publish` | read-only; publish only on request; admitted per the skill rule page |
 
 ## Enforcement
 

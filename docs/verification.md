@@ -25,6 +25,7 @@ The archived journal and research snapshots record 575 logical / 610 expanded un
 | Tools | `tools/test-tools.sh` | all Python tooling tests pass |
 | Static | `tools/check-static.sh` | exit 0 on a clean tree |
 | Lint | `tools/lint.sh --all` | exit 0 at baseline; SwiftLint warnings are errors; `--staged` is the pre-commit gate |
+| Harness audit | `tools/harness/audit.sh --all` | exit 0; writes only `.device-state/harness/<date>-<sha>/` unless `--publish` |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |
 | TTS text fidelity | `tools/verify-tts-text-fidelity.sh` | known baseline at HEAD: exit 1 with 29 failures; the fingerprint and scope are recorded in `.claude/skills/verify-tts-text-fidelity/SKILL.md`; not a new regression |
 | Docs | `python3 tools/check-docs.py` | exit 0; pre-commit runs the strict checker |
