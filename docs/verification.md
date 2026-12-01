@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Unit tests | 575 个单测（`@Test` 声明；参数化展开 610 个用例） | `rg -c '^\s*@Test\b' DuiyiTests -g '*.swift'` summed per file; runner prints logical/expanded |
 | UI tests | 13 个 UI | `rg -c 'func test' DuiyiUITests` summed per file |
-| Tooling tests | Python stdlib tests under `tools/tests/` (4 files: fixture score, mic A/B, lint gate, harness audit) | `tools/test-tools.sh` |
+| Tooling tests | Python stdlib tests under `tools/tests/` (5 files: fixture score, mic A/B, lint gate, harness audit, architecture) | `tools/test-tools.sh` |
 | Third-party dependencies | 0 | product runtime: no package manager manifest, system frameworks only; lint tools are dev-only |
 
 The archived journal and research snapshots record 575 logical / 610 expanded unit cases at this baseline; those are the current declaration and case counts, not stale. `DOC013` compares this page's `tests.unit`/`tests.ui` probes in [`../tools/doc-facts.json`](../tools/doc-facts.json) and fails on drift. All code constants and conflict probes are cross-checked in [`invariants.tsv`](invariants.tsv).
@@ -23,7 +23,7 @@ The archived journal and research snapshots record 575 logical / 610 expanded un
 | Unit tests | `tools/test-unit.sh` | 575 logical / 610 expanded pass; no skip allowed |
 | UI tests | `tools/test-ui.sh` | 12 pass + 1 known simulator speech skip (skip only on simulator; a device without `SpeechTranscriber` fails); any other skip fails |
 | Tools | `tools/test-tools.sh` | all Python tooling tests pass |
-| Static | `tools/check-static.sh` | exit 0 on a clean tree |
+| Static | `tools/check-static.sh` | exit 0 on a clean tree; includes architecture boundaries and the new-file ratchet |
 | Lint | `tools/lint.sh --all` | exit 0 at baseline; SwiftLint warnings are errors; `--staged` is the pre-commit gate |
 | Harness audit | `tools/harness/audit.sh --all` | exit 0; writes only `.device-state/harness/<date>-<sha>/` unless `--publish` |
 | Utterance identity | `tools/verify-utterance-identity.sh` | bounded exhaustive replay passes (exit 0 at baseline) |

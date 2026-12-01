@@ -43,6 +43,8 @@ DuiyiUITests/     XCUITest 用例（数量与 skip 见 docs/verification.md）
 | Services | Domain + 系统框架 | 引用任何 Feature ViewModel |
 | DesignSystem | SwiftUI | 业务状态机 |
 
+上表四条非 App 依赖规则由 [`tools/check-architecture.py`](../tools/check-architecture.py) 在 [`tools/check-static.sh`](../tools/check-static.sh) 中执行；新 staged Swift 文件超过 800 行被拒绝。
+
 两个系统约束必须写进设计，而不是假装它们不存在：
 
 1. **`TranslationSession` 只能锚在 View 上**（`.translationTask`）。共享 `TranslationPipeline` 形成 `TranslationJob`，由 `TranslationHostView` / `OneWayTranslationHostView` 执行并回调 ViewModel；Service 层不持有 session。

@@ -12,7 +12,7 @@
 ## 门与测试
 
 - `tools/check-docs.py` 是 docs 门；改规则必须同批改 `tools/test-check-docs.py` 的变异用例，并更新规则页/ownership 注册。
-- `tools/check-static.sh` 是静态门；保持无第三方依赖、失败即失败。
+- `tools/check-static.sh` 是静态门；保持无第三方依赖、失败即失败。它调用 `tools/check-architecture.py` 执行 docs/02 §1 的四条非 App 依赖规则和新文件 ratchet；不要把这些检查降级成 advisory。
 - `tools/test-tools.sh` 发现并运行 `tools/tests/test_*.py`；新增测试文件必须能被它发现。
 - lint 脚本与配置按 [`docs/agents/lint.md`](../docs/agents/lint.md) 执行；不要在 hook 里绕过。
 - hook 通过 `tools/install-hooks.sh` 安装；pre-commit 的顺序以 `.githooks/pre-commit` 为准，不复制到别处。
