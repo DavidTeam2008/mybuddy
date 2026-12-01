@@ -66,7 +66,7 @@ Archive:
 - Evidence answers one question; it is not a plan. No owner/priority/next-step tables; queue role: [`work-queue.md`](work-queue.md).
 - State the confidence layer in the header and in each conclusion: `confirmed` (reproduced or code-confirmed), `hypothesis` (plausible, untested), `unverified` (not run).
 - A/B claims state fixture, build, interleaving, sample size, metric and limits; one sample is not causal. Single ASR/translation noise is never written as cause.
-- Raw evidence goes to `.device-state/<topic>/`; commit only redacted conclusions, commands and paths.
+- Raw evidence goes to `.device-state/<topic>/`; commit only redacted conclusions, commands and paths. Retention: [`agents/session-handoff.md`](agents/session-handoff.md) and [`evidence/README.md`](evidence/README.md) §Raw retention.
 - A record is complete only with: symptom, repro command, evidence path/run ID/commit/device, root-cause layers, excluded items, fix and rollback/flag, residual risk, do-not list.
 
 ## 5. Links, format and provenance
