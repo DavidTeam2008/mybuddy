@@ -18,7 +18,7 @@ brew install swiftlint semgrep
 
 SwiftLint's Homebrew formula requires a full Xcode installation. If `xcode-select -p` points at CommandLineTools, install the portable binary from the [SwiftLint 0.65.1 release](https://github.com/realm/SwiftLint/releases/tag/0.65.1) instead and put `swiftlint` on `PATH`. The gate points `DYLD_FRAMEWORK_PATH` at the CommandLineTools `sourcekitdInProc` framework in that case; a full Xcode install needs no override. Semgrep needs no Xcode.
 
-A missing tool or missing config exits 2 with this page as the hint; a violation exits non-zero from the tool. If Homebrew's Python link step conflicts, `uv tool install semgrep` is an isolated alternative.
+When files are selected, a missing tool or missing config exits 2 with this page as the hint; a violation exits non-zero from the tool. If Homebrew's Python link step conflicts, `uv tool install semgrep` is an isolated alternative.
 
 ## Commands
 
@@ -30,7 +30,7 @@ tools/lint-swift.sh --all # one tool only
 tools/lint-semgrep.sh --all
 ```
 
-`tools/lint.sh` runs both tools and returns the first non-zero status. The pre-commit hook runs `tools/lint.sh --staged` after `tools/check-static.sh`; do not bypass it with `--no-verify`.
+`tools/lint.sh` runs both tools and exits non-zero if either fails. The pre-commit hook runs `tools/lint.sh --staged` after `tools/check-static.sh`; do not bypass it with `--no-verify`.
 
 ## SwiftLint policy
 
