@@ -58,6 +58,12 @@ def make_repo(directory: Path) -> Path:
     subprocess.run(
         ["git", "config", "user.name", "Test"], cwd=directory, check=True
     )
+    subprocess.run(
+        ["git", "config", "commit.gpgsign", "false"], cwd=directory, check=True
+    )
+    subprocess.run(
+        ["git", "config", "core.hooksPath", "/dev/null"], cwd=directory, check=True
+    )
     (directory / "README.md").write_text("fixture\n", encoding="utf-8")
     (directory / ".swiftlint.yml").write_text("only_rules: []\n", encoding="utf-8")
     (directory / ".semgrep.yml").write_text("rules: []\n", encoding="utf-8")
