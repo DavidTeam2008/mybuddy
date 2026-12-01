@@ -163,6 +163,7 @@ class ScoreTests(unittest.TestCase):
                 "lint": {"swiftlint": True, "semgrep": True},
                 "over_max_lines": [],
                 "banned_imports": [],
+                "architecture_gate": True,
                 "warnings_as_errors": True,
                 "todo_fixme": 0,
             },
@@ -199,6 +200,7 @@ class ScoreTests(unittest.TestCase):
 
         self.assertEqual(card["grades"]["instructions"], 4)
         self.assertEqual(card["grades"]["verification"], 4)
+        self.assertEqual(card["grades"]["scope"], 3)
         self.assertTrue(all(item["ok"] for item in card["red_lines"]))
 
     def test_red_lines_fail_independently(self) -> None:
