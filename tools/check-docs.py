@@ -32,12 +32,15 @@ DOC013  code invariant does not match the declared value                     blo
 DOC014  a registered fact is restated outside its single home                blocking
 DOC015  a non-Markdown asset is not referenced by any Markdown               blocking
 DOC016  a documented CLI flag is absent from code, or vice versa             advisory
-DOC017  line budget exceeded (AGENTS.md <= 78, docs/README.md <= 150)        blocking
+DOC017  line budget exceeded (AGENTS.md <= 78, docs/README.md <= 150,
+        specs <= 200, module AGENTS <= 50)                                  blocking
 DOC018  a known conflict is stale or lacks tracker/home/review metadata      blocking
 DOC019  work is tracked outside GitHub issues (second queue / live status)   blocking
 DOC020  a decision range is hardcoded outside the decision table             blocking
 DOC021  a retired canvas token (#12141A) survives in a live doc or SVG       blocking
 DOC022  a sole-source claim appears outside the files allowed to make it      blocking
+DOC023  research page misses Date/Class/Question/Confidence/Evidence          blocking
+DOC024  a Markdown anchor does not resolve to a heading                      blocking
 H1      project-skill admission and tracked SKILL.md immutability            blocking
 """
 
@@ -53,7 +56,9 @@ import subprocess
 import sys
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 # ---------------------------------------------------------------------------
 # Policy constants
@@ -79,6 +84,11 @@ LAYER_INDEXES = (
 )
 INDEX_FILES = (DOCS_INDEX,) + LAYER_INDEXES
 BUDGETS = {ENTRY_AGENTS: 78, DOCS_INDEX: 150}
+BUDGET_GLOBS = {
+    "docs/specs/*.md": 200,
+    "Duiyi/*/AGENTS.md": 50,
+    "tools/AGENTS.md": 50,
+}
 ADVISORY_RULES = {"DOC002", "DOC016"}
 ALLOWED_STATUS = {"current", "snapshot", "draft", "imported", "superseded", "archived"}
 PLACEHOLDER_RE = re.compile(r"\b(?:TBD|TODO|FIXME)\b|待定|待补充|占位")
@@ -298,6 +308,85 @@ def check_links(root: Path, files: list[Path], add) -> None:
                 continue
             if not resolved.exists():
                 add("DOC001", rp, no, f"link target does not exist: {target}")
+
+
+# ---------------------------------------------------------------------------
+# DOC023 research headers / DOC024 anchors
+# ---------------------------------------------------------------------------
+
+RESEARCH_FIELDS = {
+    "date": (r"^\d{4}-\d{2}-\d{2}(?:\s+\[parent\])?$", "YYYY-MM-DD [parent]?"),
+    "class": (r"^(?:durable|snapshot)$", "durable|snapshot"),
+    "question": (r"^\S.*$", "non-empty"),
+    "confidence": (r"^(?:confirmed|hypothesis|unverified)$", "confirmed|hypothesis|unverified"),
+    "evidence": (r"^(?:portable|local-only)$", "portable|local-only"),
+}
+
+
+def check_research_headers(root: Path, files: list[Path], add) -> None:
+    for path in files:
+        rp = rel(root, path)
+        if (
+            not rp.startswith("docs/research/")
+            or rp.endswith("/README.md")
+            or is_template(rp)
+        ):
+            continue
+        fields = header_fields(read_text(path))
+        for field, (pattern, expected) in RESEARCH_FIELDS.items():
+            value = fields.get(field)
+            if value is None:
+                add("DOC023", rp, 1, f"missing research header `> {field.title()}:`")
+            elif not re.match(pattern, value):
+                add("DOC023", rp, 1, f"invalid research `{field}` {value!r}; expected {expected}")
+
+
+def heading_slugs(text: str) -> set[str]:
+    slugs: Counter[str] = Counter()
+    result: set[str] = set()
+    for _, line, in_fence in masked_lines(text):
+        if in_fence:
+            continue
+        match = re.match(r"^(#{1,6})\s+(.*?)\s*$", line)
+        if not match:
+            continue
+        heading = match.group(2)
+        heading = re.sub(r"`([^`]*)`", r"\1", heading)
+        heading = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", heading)
+        slug = re.sub(r"[^\w\s-]", "", heading.lower(), flags=re.UNICODE)
+        slug = re.sub(r"\s+", "-", slug).strip("-")
+        count = slugs[slug]
+        slugs[slug] += 1
+        result.add(slug if count == 0 else f"{slug}-{count}")
+    return result
+
+
+def check_anchors(root: Path, files: list[Path], add) -> None:
+    for path in files:
+        rp = rel(root, path)
+        if is_template(rp):
+            continue
+        text = read_text(path)
+        for no, target in link_targets(text):
+            if target.startswith(("http://", "https://", "mailto:")) or "#" not in target:
+                continue
+            local, fragment = target.split("#", 1)
+            fragment = unquote(fragment)
+            if not fragment:
+                continue
+            if local:
+                resolved = (path.parent / local).resolve()
+                try:
+                    resolved.relative_to(root.resolve())
+                except ValueError:
+                    continue
+                if not resolved.is_file() or resolved.suffix != ".md":
+                    continue
+                target_path = resolved
+            else:
+                target_path = path
+            if fragment not in heading_slugs(read_text(target_path)):
+                add("DOC024", rp, no, f"anchor does not resolve: {target}")
 
 
 # ---------------------------------------------------------------------------
@@ -990,6 +1079,12 @@ def check_facts(root: Path, files: list[Path], headers: dict[str, dict[str, str]
             add("DOC018", FACTS_FILE, 1, f"{cid}: tracker must be #N (filed) or P<N> (planned migration phase)")
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", review_by):
             add("DOC018", FACTS_FILE, 1, f"{cid}: review_by must be YYYY-MM-DD")
+        elif status == "open":
+            try:
+                if date.fromisoformat(review_by) < date.today():
+                    add("DOC018", FACTS_FILE, 1, f"{cid}: review_by {review_by} has expired")
+            except ValueError:
+                add("DOC018", FACTS_FILE, 1, f"{cid}: review_by is not a valid date")
         actual, error = run_probe(root, probe) if isinstance(probe, dict) else (None, "missing code probe")
         matched = error is None and actual in ("true", "manual")
         if status == "open" and not matched:
@@ -1047,13 +1142,26 @@ def check_assets(root: Path, files: list[Path], add) -> None:
 
 
 def check_budgets(root: Path, add) -> None:
+    checked: set[str] = set()
     for rel_path, budget in BUDGETS.items():
         path = root / rel_path
         if not path.is_file():
             continue
+        checked.add(rel_path)
         lines = len(read_text(path).splitlines())
         if lines > budget:
             add("DOC017", rel_path, 1, f"{lines} lines exceeds budget {budget}")
+    for pattern, budget in BUDGET_GLOBS.items():
+        for path in sorted(root.glob(pattern)):
+            if not path.is_file() or path.name == "README.md":
+                continue
+            rp = rel(root, path)
+            if rp in checked:
+                continue
+            checked.add(rp)
+            lines = len(read_text(path).splitlines())
+            if lines > budget:
+                add("DOC017", rp, 1, f"{lines} lines exceeds budget {budget}")
 
 
 def check_one_queue(root: Path, files: list[Path], headers: dict[str, dict[str, str]], add) -> None:
@@ -1692,6 +1800,10 @@ def main(argv: list[str] | None = None) -> int:
         check_stale_tokens(root, files, headers, add)
     if enabled("DOC022"):
         check_sole_source(root, files, add)
+    if enabled("DOC023"):
+        check_research_headers(root, files, add)
+    if enabled("DOC024"):
+        check_anchors(root, files, add)
 
     findings.sort(key=lambda item: (item.rule, item.path, item.line, item.message))
 

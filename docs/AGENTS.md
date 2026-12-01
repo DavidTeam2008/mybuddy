@@ -85,6 +85,6 @@ Archive:
 
 ## 7. Verification
 
-- `python3 tools/check-docs.py` is the docs gate: links, backticked paths, TBD, orphans/registration, D refs, provenance, status headers, spec/change structure, code invariants, duplicate facts, conflicts, assets, budgets, queue discipline and stale tokens.
+- `python3 tools/check-docs.py` is the docs gate: links, anchors, backticked paths, TBD, orphans/registration, D refs, provenance, status headers, research headers, spec/change structure, code invariants, duplicate facts, conflict expiry, assets, spec/module budgets, queue discipline and stale tokens.
 - The pre-commit hook runs `tools/check-static.sh`, `tools/lint.sh --staged`, then the strict checker, and blocks on new findings. `--warn-only` is only for local exploration; a docs change is done only when `python3 tools/check-docs.py` passes.
 - A docs change is done when the checker passes and the owning doc/spec is updated in the same PR. A code-only PR that changes behavior is not done.
