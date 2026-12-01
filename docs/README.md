@@ -113,7 +113,7 @@ Every asset is referenced by a doc or registered here. The checker (DOC015) acce
 
 ## Read budget and do-not-read
 
-- Start with the router + this page (~210 lines). Then read at most two documents from the route table; open `02` by section, not linearly.
+- Start with the router + this page (~200 lines). Then follow the route table; product-behavior work reads `01` → [`specs/README.md`](specs/README.md) → [`changes/README.md`](changes/README.md) (three short documents). Open `02` by section, not linearly.
 - Do not read `04-roadmap.md` linearly: it is a now/next/later view; use the issue table.
 - Do not read raw research evidence as current behavior; read the live doc first, then the research page that names it.
 - Do not read `changes/archive/`, `archive/`, `media/` or SVG sources unless the task is about that history or asset.

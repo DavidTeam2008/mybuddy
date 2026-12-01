@@ -35,7 +35,8 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | Work queue | GitHub issues | roadmap, change `tasks.md` |
 
 The fact-by-fact ownership matrix is written once in [`docs/ownership-matrix.tsv`](docs/ownership-matrix.tsv) and summarized in [`docs/README.md`](docs/README.md); do not copy it here.
-Module contracts: [`Duiyi/Features/AGENTS.md`](Duiyi/Features/AGENTS.md), [`Duiyi/Services/AGENTS.md`](Duiyi/Services/AGENTS.md), [`DuiyiTests/AGENTS.md`](DuiyiTests/AGENTS.md), [`DuiyiUITests/AGENTS.md`](DuiyiUITests/AGENTS.md) — incremental rules only; they link `docs/02`, never restate it.
+Module contracts: [`Duiyi/App/AGENTS.md`](Duiyi/App/AGENTS.md), [`Duiyi/Domain/AGENTS.md`](Duiyi/Domain/AGENTS.md), [`Duiyi/DesignSystem/AGENTS.md`](Duiyi/DesignSystem/AGENTS.md), [`Duiyi/Features/AGENTS.md`](Duiyi/Features/AGENTS.md), [`Duiyi/Services/AGENTS.md`](Duiyi/Services/AGENTS.md), [`DuiyiTests/AGENTS.md`](DuiyiTests/AGENTS.md), [`DuiyiUITests/AGENTS.md`](DuiyiUITests/AGENTS.md), [`tools/AGENTS.md`](tools/AGENTS.md) — incremental rules only;
+they link `docs/02` or `docs/AGENTS`, never restate them.
 
 ## One work queue
 
