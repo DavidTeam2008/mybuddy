@@ -13,6 +13,7 @@
 | [`face-to-face-dual-locale-quality.md`](face-to-face-dual-locale-quality.md) | Face-to-face dual-locale quality and A/B protocol | Status: snapshot; Class: durable; Evidence: portable; local run IDs |
 | [`fixture-injection.md`](fixture-injection.md) | Real-device fixture audio injection: evaluation and prototype | Status: snapshot; Class: durable; Evidence: portable |
 | [`harness-engineering-evaluation-2026-11-30.md`](harness-engineering-evaluation-2026-11-30.md) | Harness Engineering five-subsystem audit, entropy findings and v1 skill design | Status: snapshot; Class: durable; Evidence: portable |
+| [`interpretation-quality-first-principles-2026-11-30.md`](interpretation-quality-first-principles-2026-11-30.md) | First-principles review of remaining interpretation-quality levers, root points and plan | Status: snapshot; Class: durable; Evidence: portable |
 | [`simultaneous-translation-quality.md`](simultaneous-translation-quality.md) | Simultaneous-interpretation quality: TED comparison and options | Status: snapshot; Class: durable; Evidence: portable |
 | [`speech-transcriber-segmentation.md`](speech-transcriber-segmentation.md) | SpeechTranscriber segmentation and false sentence-boundary research | Status: snapshot; Class: durable; Evidence: portable |
 
