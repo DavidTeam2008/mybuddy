@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Unit tests | 575 个单测（`@Test` 声明；参数化展开 610 个用例） | `rg -c '^\s*@Test\b' DuiyiTests -g '*.swift'` summed per file; runner prints logical/expanded |
 | UI tests | 13 个 UI | `rg -c 'func test' DuiyiUITests` summed per file |
-| Tooling tests | Python stdlib tests under `tools/tests/` (3 files: fixture score, mic A/B, lint gate) | `tools/test-tools.sh` |
+| Tooling tests | Python stdlib tests under `tools/tests/` (4 files: fixture score, mic A/B, lint gate, harness audit) | `tools/test-tools.sh` |
 | Third-party dependencies | 0 | product runtime: no package manager manifest, system frameworks only; lint tools are dev-only |
 
 The archived journal and research snapshots record 575 logical / 610 expanded unit cases at this baseline; those are the current declaration and case counts, not stale. `DOC013` compares this page's `tests.unit`/`tests.ui` probes in [`../tools/doc-facts.json`](../tools/doc-facts.json) and fails on drift. All code constants and conflict probes are cross-checked in [`invariants.tsv`](invariants.tsv).
