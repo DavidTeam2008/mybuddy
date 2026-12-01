@@ -5,7 +5,8 @@
 # - Domain does not import UI, speech, translation, persistence, or FoundationModels;
 # - Domain does not reference type names declared in Services;
 # - the old Conversation-owned Host path is gone;
-# - no Xcode-generated DEVELOPMENT_TEAM or empty Localizable.xcstrings keys are added.
+# - no Xcode-generated DEVELOPMENT_TEAM or empty Localizable.xcstrings keys are added;
+# - the four non-App architecture dependencies and the new-file ratchet pass.
 #
 # This is intentionally a shell script with no third-party dependency.
 
@@ -82,6 +83,10 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
         printf 'FAIL: Localizable.xcstrings gained an empty key; restore Xcode extraction noise:\n%s\n' "$empty_key" >&2
         failed=1
     fi
+fi
+
+if ! python3 -I "$ROOT/tools/check-architecture.py" --root "$ROOT"; then
+    failed=1
 fi
 
 if [[ "$failed" -ne 0 ]]; then
