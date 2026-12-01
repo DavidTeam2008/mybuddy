@@ -194,6 +194,37 @@ def _(root: Path) -> None:
     append(root / "AGENTS.md", "\n".join(f"more {i}" for i in range(30)) + "\n")
 
 
+@case("DOC017 spec budget exceeded", "DOC017")
+def _(root: Path) -> None:
+    append(root / "docs/specs/navigation.md", "\n" + "\n".join(f"spec filler {i}" for i in range(210)) + "\n")
+
+
+@case("DOC017 module AGENTS budget exceeded", "DOC017")
+def _(root: Path) -> None:
+    write(root / "tools/AGENTS.md", "# tools\n" + "\n".join(f"module filler {i}" for i in range(60)) + "\n")
+
+
+@case("DOC023 missing research date", "DOC023")
+def _(root: Path) -> None:
+    write(
+        root / "docs/research/missing-2026-12-02.md",
+        "# Missing date\n\n> Status: snapshot\n> Class: snapshot\n> Provenance: mybuddy@abc1234\n"
+        "> Question: q\n> Confidence: confirmed\n> Evidence: portable\n",
+    )
+
+
+@case("DOC024 broken anchor", "DOC024")
+def _(root: Path) -> None:
+    append(root / "docs/README.md", "\n[bad anchor](02-architecture.md#no-such-heading)\n")
+
+
+@case("DOC018 conflict review expired", "DOC018")
+def _(root: Path) -> None:
+    facts = root / "tools/doc-facts.json"
+    text = facts.read_text(encoding="utf-8")
+    facts.write_text(text.replace('"review_by": "2026-12-15"', '"review_by": "2000-01-01"'), encoding="utf-8")
+
+
 @case("DOC018 conflict home tracker mismatch", "DOC018")
 def _(root: Path) -> None:
     edit(root / "docs/01-product-design.md", "> Known conflicts: #12", "> Known conflicts: #99")
