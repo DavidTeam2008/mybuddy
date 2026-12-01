@@ -1,6 +1,6 @@
 # Skills → document home
 
-> Skill pointers only. **Mattpocock and existing verification skills are untouched; project adapter skills are allowlisted.**
+> Skill pointers only. **Mattpocock and existing verification skills are untouched; new project skills follow [`agents/skill-admission.md`](agents/skill-admission.md); the four existing repo skills are grandfathered.**
 > The router carries short pointers; this page is the full map. Skills read and write the homes below; they never create a parallel document.
 
 | Skill | Reads | Writes / points to | Constraint |
@@ -12,20 +12,20 @@
 | `diagnosing-bugs` | `docs/agents/device-testing.md`, code | investigation record in `docs/research/` | symptom/evidence/root cause/exclusions/fix/rollback; no queue state |
 | `prototype` | design question | throwaway code under `.device-state/`; write-up in `docs/research/` | a prototype never becomes truth |
 | `to-spec` | GitHub issue + `docs/01`/`docs/02` | `docs/changes/<id>/proposal.md` + delta spec | issue is a proposal, never a spec home |
-| `record-change` (repo skill) | GitHub issue + `docs/changes/templates/` | `docs/changes/<id>/` + delta spec | issue is planning; `docs/specs` is the contract; never copy the issue body |
-| `archive-change` (repo skill) | completed `docs/changes/<id>/` + issue evidence | `docs/changes/archive/<id>/` + manifest + merged spec | archive only after tasks/evidence; does not commit or close |
+| `record-change` (repo skill) | [`agents/record-change.md`](agents/record-change.md) + GitHub issue + `docs/changes/templates/` | `docs/changes/<id>/` + delta spec | issue is planning; `docs/specs` is the contract; never copy the issue body |
+| `archive-change` (repo skill) | [`agents/archive-change.md`](agents/archive-change.md) + completed `docs/changes/<id>/` + issue evidence | `docs/changes/archive/<id>/` + manifest + merged spec | archive only after tasks/evidence; does not commit or close |
 | `implement-spec` | `docs/changes/<id>/tasks.md` | code + checked tasks + evidence | one checkbox per task; no second status source |
 | `to-tickets` | `docs/04` view, specs | GitHub issues | GitHub issues are the queue |
 | `triage` | open issues, [`agents/triage-labels.md`](agents/triage-labels.md) | labels on issues | label strings are the five canonical roles |
 | `wayfinder` | map issue + [`agents/issue-tracker.md`](agents/issue-tracker.md) | sub-issues, blockers, claims | issues remain the queue; no local map file |
 | `pr` | issue, spec/change, evidence | PR body links | do not copy acceptance criteria into the PR |
-| `writing-for-agents` | `AGENTS.md`, `docs/AGENTS.md` | router/directory rules | keep 78/150 budgets; do not edit mattpocock/existing skills; project adapters are allowlisted |
+| `writing-for-agents` | `AGENTS.md`, `docs/AGENTS.md` | router/directory rules | keep 78/150 budgets; do not edit mattpocock/existing skills; new project skills follow [`agents/skill-admission.md`](agents/skill-admission.md) |
 | `codebase-design` | `docs/02-architecture.md` | deep-module vocabulary in design docs | no new document home |
 | `verify-utterance-identity` (repo skill) | `.claude/skills/verify-utterance-identity/SKILL.md` | run `tools/verify-utterance-identity.sh`; evidence in `.device-state/` | SKILL.md untouched; evidence path only |
 | `verify-tts-text-fidelity` (repo skill) | `.claude/skills/verify-tts-text-fidelity/SKILL.md` | run `tools/verify-tts-text-fidelity.sh`; evidence in `.device-state/` | SKILL.md untouched; known baseline in [`verification.md`](verification.md) |
 
 ## Enforcement
 
-- The pre-commit hook runs `check-docs.py --guard-skills` after `check-static.sh`; a staged change to a non-allowlisted `.claude/skills/**/SKILL.md` is rejected.
+- The pre-commit hook runs `check-docs.py --guard-skills` after `check-static.sh`; H1 admits new skills through SA1–SA8 and keeps tracked `SKILL.md` files immutable. Rule page: [`agents/skill-admission.md`](agents/skill-admission.md).
 - The router lists one line per skill group; this page is the only detailed map.
-- A skill that needs a fact links the owning doc; it never restates it.
+- A skill that needs a fact links the owning doc; it never restates it. New repo-skill rows follow the canonical shape in the rule page.

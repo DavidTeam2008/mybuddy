@@ -13,6 +13,7 @@
 | Change | Issue | Superseded by |
 | --- | --- | --- |
 | [`2026-11-29-promote-transcript-export`](2026-11-29-promote-transcript-export/proposal.md) | #107 | [`../../specs/transcript-export.md`](../../specs/transcript-export.md) |
+| [`2026-12-01-skill-admission`](2026-12-01-skill-admission/proposal.md) | #120 | [`../../specs/skill-admission.md`](../../specs/skill-admission.md) |
 
 ## Manifest shape
 

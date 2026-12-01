@@ -10,6 +10,7 @@
 | Edge-swipe navigation | [`navigation.md`](navigation.md) | imported (parent repo, byte-identical) | `TBD` placeholder; behavior matches `EdgeSwipeBackPolicy` | 2 |
 | Language catalog | [`language-catalog.md`](language-catalog.md) | imported (parent repo, byte-identical) | `TBD` placeholder; requirement 3 conflicts with the capability-gate conflict | 3 (blocked until the gate is resolved) |
 | Transcript export | [`transcript-export.md`](transcript-export.md) | current (promoted by #107) | real Purpose; R1–R3 / S1.1–S3.5 | archived |
+| Project-skill admission | [`skill-admission.md`](skill-admission.md) | current (promoted by #120) | real Purpose; R1–R4 / S1.1–S4.4 | — |
 
 The status column is the migration classification from the baseline inventory; navigation and language-catalog remain imported from the parent, and transcript-export is current after #107. A `TBD` Purpose is allowed **only** while a spec is `imported`.
 

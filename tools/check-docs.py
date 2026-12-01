@@ -38,6 +38,7 @@ DOC019  work is tracked outside GitHub issues (second queue / live status)   blo
 DOC020  a decision range is hardcoded outside the decision table             blocking
 DOC021  a retired canvas token (#12141A) survives in a live doc or SVG       blocking
 DOC022  a sole-source claim appears outside the files allowed to make it      blocking
+H1      project-skill admission and tracked SKILL.md immutability            blocking
 """
 
 from __future__ import annotations
@@ -105,10 +106,18 @@ PATH_PREFIXES = (
     ".claude/", ".githooks/", ".github/", ".device-state/",
 )
 ROOT_ENTRYPOINT_FILES = {"AGENTS.md", "README.md", "GLOSSARY.md", "LICENSE"}
-PROJECT_SKILLS = {
-    ".claude/skills/record-change/SKILL.md",
-    ".claude/skills/archive-change/SKILL.md",
+LEGACY_SKILLS = {
+    "record-change",
+    "archive-change",
+    "verify-tts-text-fidelity",
+    "verify-utterance-identity",
 }
+SKILL_PATH_RE = re.compile(r"\.claude/skills/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL\.md")
+PROGRAM_PAGE_RE = re.compile(r"docs/agents/[a-z0-9]+(?:-[a-z0-9]+)*\.md")
+SKILL_BODY_MAX_LINES = 20
+SKILL_BODY_MAX_CHARS = 1500
+SKILL_DESCRIPTION_MAX_CHARS = 200
+SKILL_MAX_BYTES = 16384
 SOLE_SOURCE_ALLOWED = {
     "AGENTS.md", DOCS_INDEX, DOCS_AGENTS, "docs/decisions.md", QUEUE_FILE,
     "docs/agents/issue-tracker.md",
@@ -1137,35 +1146,468 @@ def check_sole_source(root: Path, files: list[Path], add) -> None:
 # Runner
 # ---------------------------------------------------------------------------
 
-def guard_skills(root: Path) -> int:
-    """H1: SKILL.md is immutable; reject a staged change."""
+class GitPlumbingError(RuntimeError):
+    """A git command required by H1 failed."""
+
+
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True)
+    except OSError as exc:
+        return subprocess.CompletedProcess(["git", *args], 2, b"", str(exc).encode("utf-8", "replace"))
+
+
+def _decode_path(raw: bytes) -> str:
+    return raw.decode("utf-8", "surrogateescape")
+
+
+def _git_available(root: Path) -> bool:
     if not (root / ".git").exists():
-        print("[OK] H1 no git index at this root; staged-skill guard not applicable")
-        return 0
-    result = subprocess.run(
-        ["git", "-C", str(root), "diff", "--cached", "--name-status", "--", ".claude/skills"],
-        capture_output=True, text=True,
-    )
+        return False
+    if _git(root, "rev-parse", "--git-dir").returncode != 0:
+        raise GitPlumbingError("cannot read the git repository")
+    return True
+
+
+def _staged_entries(root: Path, pathspec: str | None) -> list[tuple[str, str]] | None:
+    command = [
+        "-c", "core.quotePath=false", "diff", "--cached", "--name-status",
+        "-z", "--no-renames",
+    ]
+    if pathspec is not None:
+        command += ["--", pathspec]
+    result = _git(root, *command)
     if result.returncode != 0:
-        print("[FAIL] H1 cannot read the git index")
+        return None
+    parts = result.stdout.split(b"\0")
+    if parts and parts[-1] == b"":
+        parts.pop()
+    if len(parts) % 2 != 0:
+        return None
+    entries: list[tuple[str, str]] = []
+    for index in range(0, len(parts), 2):
+        try:
+            status = parts[index].decode("ascii")
+        except UnicodeDecodeError:
+            return None
+        if not status or status[0] in "RC":
+            return None
+        entries.append((status, _decode_path(parts[index + 1])))
+    return entries
+
+
+def _head_skill_paths(root: Path) -> tuple[list[str], list[str], bool]:
+    """Return (canonical, non-canonical, has_head). Unborn HEAD returns ([], [], False)."""
+    if _git(root, "rev-parse", "--verify", "-q", "HEAD").returncode != 0:
+        if _git(root, "symbolic-ref", "--quiet", "HEAD").returncode == 0:
+            return [], [], False
+        raise GitPlumbingError("cannot read HEAD")
+    result = _git(root, "ls-tree", "-r", "-z", "--name-only", "HEAD")
+    if result.returncode != 0:
+        raise GitPlumbingError("cannot read the HEAD tree")
+    canonical: list[str] = []
+    noncanonical: list[str] = []
+    for raw in result.stdout.split(b"\0"):
+        if not raw:
+            continue
+        path = _decode_path(raw)
+        folded = path.casefold()
+        if not (folded.startswith(".claude/skills/") and folded.endswith("/skill.md")):
+            continue
+        if SKILL_PATH_RE.fullmatch(path):
+            canonical.append(path)
+        else:
+            noncanonical.append(path)
+    return canonical, noncanonical, True
+
+
+def _index_entries(root: Path, path: str | None = None) -> list[tuple[str, str, str, str]]:
+    command = ["ls-files", "-s", "-z"]
+    if path is not None:
+        command += ["--", path]
+    result = _git(root, *command)
+    if result.returncode != 0:
+        return []
+    entries: list[tuple[str, str, str, str]] = []
+    for raw in result.stdout.split(b"\0"):
+        if not raw:
+            continue
+        meta, sep, name = raw.partition(b"\t")
+        if not sep:
+            continue
+        fields = meta.decode("ascii", "replace").split()
+        if len(fields) != 3:
+            continue
+        entries.append((fields[0], fields[1], fields[2], _decode_path(name)))
+    return entries
+
+
+def _blob_size(root: Path, oid: str) -> int | None:
+    result = _git(root, "cat-file", "-s", oid)
+    if result.returncode != 0:
+        return None
+    try:
+        return int(result.stdout.strip())
+    except ValueError:
+        return None
+
+
+def _content_at(root: Path, path: str) -> bytes | None:
+    """Index content for an added/modified path, else HEAD; None when deleted or absent."""
+    entries = _staged_entries(root, path)
+    if entries is not None:
+        statuses = {status for status, name in entries if name == path}
+        if "D" in statuses:
+            return None
+        if statuses & {"A", "M"}:
+            result = _git(root, "show", f":{path}")
+            return result.stdout if result.returncode == 0 else None
+    result = _git(root, "show", f"HEAD:{path}")
+    return result.stdout if result.returncode == 0 else None
+
+
+def _looks_like_path_token(token: str) -> bool:
+    return (
+        "/" in token
+        or "\\" in token
+        or "://" in token
+        or token.startswith("~")
+        or re.match(r"[A-Za-z]:[\\/]", token) is not None
+        or re.search(r"\.(?:md|swift|py|sh|json|ya?ml|txt|csv|tsv)$", token) is not None
+        or token in (".", "..")
+        or "%" in token
+        or "<" in token
+        or ">" in token
+    )
+
+
+def _pointer_target(body: str) -> tuple[list[str], str | None]:
+    errors: list[str] = []
+    spans = [
+        (match.group(0), match.group(1).strip())
+        for match in re.finditer(r"`([^`\n]+)`", body)
+    ]
+    targets: set[str] = set()
+    for _raw, span in spans:
+        if PROGRAM_PAGE_RE.fullmatch(span):
+            targets.add(span)
+        elif _looks_like_path_token(span):
+            errors.append(f"SA6 backticked path is not the program-page pointer: {span}")
+    if len(targets) != 1:
+        errors.append("SA6 body must contain exactly one distinct docs/agents program-page pointer")
+        target = None
+    else:
+        target = next(iter(targets))
+    stripped = body
+    for raw, _span in spans:
+        stripped = stripped.replace(raw, "")
+    if LINK_RE.search(stripped) or re.search(r"^\s*\[[^\]]+\]:", stripped, re.M):
+        errors.append("SA6 Markdown links are not allowed in the body")
+    if re.search(r"(?<!\w)#[A-Za-z0-9_-]+", stripped):
+        errors.append("SA6 fragments are not allowed in the body")
+    if "://" in stripped or "mailto:" in stripped or "www." in stripped:
+        errors.append("SA6 external URLs are not allowed in the body")
+    if "docs/" in stripped:
+        errors.append("SA6 docs references must be the single backticked program-page pointer")
+    if re.search(r"(?:^|[\s/])\.\.(?:[\s/]|$)", stripped):
+        errors.append("SA6 .. is not allowed in the body")
+    if re.search(r"(?<![\w./-])[\w.-]+\.(?:md|swift|py|sh|json|ya?ml|txt|csv|tsv)\b", stripped):
+        errors.append("SA6 path-shaped tokens are not allowed in the body")
+    return list(dict.fromkeys(errors)), target
+
+
+def _parse_skill_document(data: bytes, name: str) -> tuple[list[str], str | None]:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return ["SA4 file is not valid UTF-8"], None
+    if text.startswith("﻿"):
+        return ["SA4 frontmatter must not start with a BOM"], None
+    if "\r" in text:
+        return ["SA4 file must use LF line endings"], None
+    if any(ord(char) < 0x20 and char != "\n" for char in text):
+        return ["SA5 body contains a control character"], None
+    if any(char in text for char in ("\u2028", "\u2029", "\x85", "\x0b", "\x0c")):
+        return ["SA5 body contains a non-LF line separator"], None
+    if not text.startswith("---\n"):
+        return ["SA4 frontmatter must start with ---"], None
+    lines = text.split("\n")
+    try:
+        close = lines.index("---", 1)
+    except ValueError:
+        return ["SA4 frontmatter has no closing ---"], None
+    front = lines[1:close]
+    if len(front) != 3:
+        return ["SA4 frontmatter must contain exactly name, description and disable-model-invocation"], None
+    if not front[0].startswith("name: ") or front[0][len("name: "):] != name:
+        return ["SA4 name must match the skill directory"], None
+    prefix = 'description: "'
+    if not front[1].startswith(prefix) or not front[1].endswith('"'):
+        return ["SA4 description must be one double-quoted line"], None
+    description = front[1][len(prefix):-1]
+    if '"' in description or "\\" in description or not (1 <= len(description) <= SKILL_DESCRIPTION_MAX_CHARS):
+        return [f"SA4 description must be 1-{SKILL_DESCRIPTION_MAX_CHARS} characters without quotes or backslashes"], None
+    if front[2] != "disable-model-invocation: true":
+        return ["SA4 disable-model-invocation: true is required"], None
+    if not text.endswith("\n") or text.endswith("\n\n"):
+        return ["SA5 body must end with exactly one newline"], None
+    body_lines = lines[close + 1:]
+    if body_lines and body_lines[-1] == "":
+        body_lines.pop()
+    if body_lines and body_lines[0] == "":
+        body_lines.pop(0)
+    if len(body_lines) > SKILL_BODY_MAX_LINES:
+        return [f"SA5 body exceeds {SKILL_BODY_MAX_LINES} lines"], None
+    if sum(len(line) for line in body_lines) > SKILL_BODY_MAX_CHARS:
+        return [f"SA5 body exceeds {SKILL_BODY_MAX_CHARS} characters"], None
+    body = "\n".join(body_lines)
+    errors: list[str] = []
+    if re.search(r"/(?:Users|home)/|(?:^|\s)~/|[A-Za-z]:[\\/]", body):
+        errors.append("SA5 body must not contain absolute local paths")
+    pointer_errors, target = _pointer_target(body)
+    errors.extend(pointer_errors)
+    return errors, target
+
+
+def _normalise_registry_target(token: str) -> str | None:
+    token = token.strip().strip("`")
+    if token.startswith("docs/"):
+        return token
+    if token.startswith("agents/"):
+        return "docs/" + token
+    return None
+
+
+def _skills_map_rows(text: str) -> list[tuple[str, bool, set[str]]]:
+    rows: list[tuple[str, bool, set[str]]] = []
+    in_comment = False
+    for _no, line, in_fence in masked_lines(text):
+        if in_fence:
+            continue
+        if in_comment:
+            if "-->" in line:
+                in_comment = False
+            continue
+        if "<!--" in line:
+            before, _marker, after = line.partition("<!--")
+            if "-->" not in after:
+                in_comment = True
+            line = before
+        if line.startswith("    ") or line.startswith("\t"):
+            continue
+        if not line.strip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        match = re.fullmatch(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`( \(repo skill\))?", cells[0])
+        if not match:
+            continue
+        tokens = [span.strip() for span in re.findall(r"`([^`\n]+)`", line)]
+        tokens += [target.strip() for target in LINK_RE.findall(line)]
+        targets = {
+            normalised for token in tokens
+            if (normalised := _normalise_registry_target(token))
+        }
+        rows.append((match.group(1), bool(match.group(2)), targets))
+    return rows
+
+
+def _registry_row_added(root: Path, name: str, target: str) -> bool:
+    entries = _staged_entries(root, "docs/skills-map.md")
+    if not entries or not any(
+        status in ("A", "M") and path == "docs/skills-map.md" for status, path in entries
+    ):
+        return False
+    index_data = _content_at(root, "docs/skills-map.md")
+    if index_data is None:
+        return False
+    index_rows = _skills_map_rows(index_data.decode("utf-8", "replace"))
+    if not any(row_name == name and target in targets for row_name, _is_repo, targets in index_rows):
+        return False
+    head = _git(root, "show", "HEAD:docs/skills-map.md")
+    if head.returncode == 0:
+        head_rows = _skills_map_rows(head.stdout.decode("utf-8", "replace"))
+        if any(row_name == name and target in targets for row_name, _is_repo, targets in head_rows):
+            return False
+    return True
+
+
+def _standing_findings(
+    root: Path,
+    staged_skills: list[str],
+    head_paths: list[str],
+    has_head: bool,
+) -> list[Finding]:
+    findings: list[Finding] = []
+    if not has_head:
+        return findings
+    skill_paths = list(head_paths)
+    for path in staged_skills:
+        if path not in skill_paths:
+            skill_paths.append(path)
+    tracked: dict[str, str] = {}
+    for path in skill_paths:
+        match = SKILL_PATH_RE.fullmatch(path)
+        if not match:
+            continue
+        key = match.group(1).casefold()
+        if key in tracked:
+            findings.append(Finding("H1", path, 0, "SA8 duplicate tracked skill name"))
+            continue
+        tracked[key] = path
+    map_data = _content_at(root, "docs/skills-map.md")
+    if map_data is None:
+        for path in tracked.values():
+            findings.append(Finding("H1", path, 0, "SA8 docs/skills-map.md is missing"))
+        return findings
+    rows = _skills_map_rows(map_data.decode("utf-8", "replace"))
+    row_names = {name for name, _is_repo, _targets in rows}
+    for _key, path in tracked.items():
+        name = SKILL_PATH_RE.fullmatch(path).group(1)
+        if name not in row_names:
+            findings.append(Finding("H1", path, 0, "SA8 tracked skill has no skills-map row"))
+            continue
+        if name in LEGACY_SKILLS:
+            continue
+        targets: set[str] = set()
+        for row_name, _is_repo, row_targets in rows:
+            if row_name == name:
+                targets |= {target for target in row_targets if target.startswith("docs/agents/")}
+        if len(targets) != 1:
+            findings.append(Finding("H1", path, 0, "SA8 admitted skill row must name exactly one docs/agents program page"))
+            continue
+        target = next(iter(targets))
+        if _content_at(root, target) is None:
+            findings.append(Finding("H1", path, 0, f"SA8 program page is not tracked: {target}"))
+            continue
+        skill_data = _content_at(root, path)
+        if skill_data is None:
+            findings.append(Finding("H1", path, 0, "SA8 cannot read the tracked SKILL.md"))
+            continue
+        _errors, skill_target = _parse_skill_document(skill_data, name)
+        if skill_target != target:
+            findings.append(Finding("H1", path, 0, "SA8 SKILL.md pointer does not match the registry row"))
+    for name, is_repo, _targets in rows:
+        if is_repo and name.casefold() not in tracked:
+            findings.append(Finding("H1", "docs/skills-map.md", 0, f"SA8 (repo skill) row has no tracked skill: {name}"))
+    return findings
+
+
+def collect_skill_findings(root: Path) -> tuple[int, list[Finding]]:
+    """Collect H1 findings for the staged skill set and standing invariants."""
+    try:
+        if not _git_available(root):
+            return 0, []
+        head_paths, noncanonical, has_head = _head_skill_paths(root)
+        staged_all = _staged_entries(root, None)
+    except GitPlumbingError:
+        return 2, []
+    if staged_all is None:
+        return 2, []
+    findings: list[Finding] = []
+    for path in noncanonical:
+        findings.append(Finding("H1", path, 0, "SA1 tracked skill path is not canonical"))
+    claude_staged = [
+        (status, path) for status, path in staged_all
+        if path.casefold().startswith(".claude/")
+    ]
+    staged_paths = {path for _status, path in claude_staged}
+    head_path_set = set(head_paths) | set(noncanonical)
+    candidates: list[str] = []
+    for status, path in claude_staged:
+        match = SKILL_PATH_RE.fullmatch(path)
+        if status == "A" and match:
+            candidates.append(path)
+            continue
+        findings.append(Finding(
+            "H1", path, 0,
+            "SA2 only new canonical .claude/skills/<kebab>/SKILL.md paths may be staged",
+        ))
+    for mode, oid, stage, path in _index_entries(root, None):
+        if not path.casefold().startswith(".claude/"):
+            continue
+        if path in staged_paths or path in head_path_set:
+            continue
+        size = _blob_size(root, oid)
+        if SKILL_PATH_RE.fullmatch(path) and mode == "100644" and stage == "0" and size == 0:
+            findings.append(Finding("H1", path, 0, "SA3 intent-to-add SKILL.md is an empty blob"))
+        else:
+            findings.append(Finding("H1", path, 0, "SA2 index path is not a staged addition"))
+    head_names = {
+        match.group(1).casefold()
+        for path in head_paths
+        if (match := SKILL_PATH_RE.fullmatch(path))
+    }
+    for path in candidates:
+        name = SKILL_PATH_RE.fullmatch(path).group(1)
+        if name.casefold() in head_names:
+            findings.append(Finding("H1", path, 0, "SA1 skill name already exists"))
+        entries = _index_entries(root, path)
+        if len(entries) != 1 or entries[0][0] != "100644" or entries[0][2] != "0":
+            findings.append(Finding("H1", path, 0, "SA3 SKILL.md must be a regular 100644 file at stage 0"))
+            continue
+        size = _blob_size(root, entries[0][1])
+        if size is None or size <= 0:
+            findings.append(Finding("H1", path, 0, "SA3 SKILL.md blob is empty or unreadable"))
+            continue
+        if size > SKILL_MAX_BYTES:
+            findings.append(Finding("H1", path, 0, "SA5 SKILL.md blob exceeds 16 KB"))
+            continue
+        data = _content_at(root, path)
+        if data is None:
+            findings.append(Finding("H1", path, 0, "SA3 cannot read SKILL.md from the index"))
+            continue
+        errors, target = _parse_skill_document(data, name)
+        findings.extend(Finding("H1", path, 0, error) for error in errors)
+        if target is None:
+            continue
+        target_entries = _staged_entries(root, target)
+        if not target_entries or not any(
+            status in ("A", "M") and item == target for status, item in target_entries
+        ):
+            findings.append(Finding("H1", path, 0, "SA7 program page must be added or modified in the same commit"))
+            continue
+        target_index = _index_entries(root, target)
+        if len(target_index) != 1 or target_index[0][0] != "100644" or target_index[0][2] != "0":
+            findings.append(Finding("H1", path, 0, "SA7 program page must be a regular 100644 file at stage 0"))
+            continue
+        target_size = _blob_size(root, target_index[0][1])
+        if target_size is None or target_size <= 0:
+            findings.append(Finding("H1", path, 0, "SA7 program page blob is empty"))
+            continue
+        if not _registry_row_added(root, name, target):
+            findings.append(Finding("H1", path, 0, "SA7 docs/skills-map.md must add a (repo skill) row for the program page"))
+    findings.extend(_standing_findings(root, candidates, head_paths, has_head))
+    seen: set[str] = set()
+    unique: list[Finding] = []
+    for finding in findings:
+        key = finding.key()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(finding)
+    return 0, unique
+
+
+def guard_skills(root: Path) -> int:
+    """H1: project-skill admission and tracked SKILL.md immutability."""
+    try:
+        if not _git_available(root):
+            print("[OK] H1 no git repository; guard not applicable")
+            return 0
+    except GitPlumbingError:
+        print("[FAIL] H1 cannot read the git repository")
         return 2
-    staged: list[str] = []
-    for line in result.stdout.splitlines():
-        if "\t" not in line:
-            continue
-        status, path = line.split("\t", 1)
-        if not (path.startswith(".claude/skills/") and path.endswith("SKILL.md")):
-            continue
-        # The project-owned adapters are the only new skills allowed; existing
-        # SKILL.md files stay immutable once tracked.
-        if path in PROJECT_SKILLS and status.startswith("A"):
-            continue
-        staged.append(path)
-    if staged:
-        for path in staged:
-            print(f"[FAIL] H1 staged SKILL.md is immutable: {path}")
+    code, findings = collect_skill_findings(root)
+    if code == 2:
+        print("[FAIL] H1 cannot read HEAD or the git index")
+        return 2
+    for finding in findings:
+        print(f"[FAIL] H1 {finding.message}: {finding.path}")
+    if findings:
         return 1
-    print("[OK] H1 no non-allowlisted staged .claude/skills/**/SKILL.md")
+    print("[OK] H1 skill admission clean")
     return 0
 
 
@@ -1177,7 +1619,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--warn-only", action="store_true")
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--write-baseline", type=Path)
-    parser.add_argument("--guard-skills", action="store_true", help="H1: reject a staged .claude/skills/**/SKILL.md")
+    parser.add_argument(
+        "--guard-skills", action="store_true",
+        help="H1: enforce project-skill admission (SA1-SA8) and tracked SKILL.md immutability",
+    )
     args = parser.parse_args(argv)
 
     root = args.root.expanduser().resolve()
@@ -1198,6 +1643,13 @@ def main(argv: list[str] | None = None) -> int:
     def add(rule: str, path: str, line: int, message: str) -> None:
         if enabled(rule):
             findings.append(Finding(rule, path, line, message))
+
+    if selected is None or "H1" in selected:
+        h1_code, h1_findings = collect_skill_findings(root)
+        if h1_code == 2:
+            print("[FAIL] H1 cannot read the git index")
+            return 2
+        findings.extend(h1_findings)
 
     files = iter_markdown(root)
     facts: dict = {}
@@ -1270,6 +1722,9 @@ def main(argv: list[str] | None = None) -> int:
     remaining = baseline_counts.copy()
     new: list[Finding] = []
     for item in findings:
+        if item.rule == "H1":
+            new.append(item)
+            continue
         key = item.key()
         if remaining.get(key, 0) > 0:
             remaining[key] -= 1
@@ -1303,7 +1758,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{status}] scanned {len(files)} markdown files; {len(findings)} findings "
               f"({summary}); baseline suppressed {suppressed}; new blocking {len(new_blocking)}")
 
-    if new_blocking and not args.warn_only:
+    if new_blocking and (not args.warn_only or any(item.rule == "H1" for item in new_blocking)):
         return 1
     return 0
 
