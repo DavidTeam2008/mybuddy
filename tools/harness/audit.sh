@@ -57,6 +57,11 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+if [[ "$PUBLISH" == 1 && "$SCOPE" != "all" ]]; then
+    printf 'FAIL: --publish requires --scope all\n' >&2
+    exit 2
+fi
+
 if [[ "$FULL" == 1 ]]; then
     "$ROOT/tools/test-unit.sh"
 fi
