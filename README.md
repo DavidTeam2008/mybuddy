@@ -2,13 +2,13 @@
 
 End-to-end, on-device iOS real-time translation app. Microphone → speech recognition → Apple Translation.framework → live captions / optional TTS. No backend, no API key, audio never leaves the device.
 
-This repository is the product-only extraction of the working app from the original harness-engineering showcase repository. Source: realtimeTranslatorOptimize, tag v1.1.0. The old repository keeps the full history, harness evidence and tooling; this one starts clean so the app can be reorganized and improved without the meta layer.
+This repository is the product-only extraction of the working app from the original harness-engineering showcase repository. Source: realtimeTranslatorOptimize, tag v1.1.0. The old repository keeps the full history, harness evidence and tooling; this one started clean and now carries its own product-focused docs, checker, hooks and research.
 
 ## Status
 
 - Initial extraction: app sources, tests, Xcode project, product docs, diagrams and screenshots.
-- Harness / evidence / agent tooling from the source repo intentionally not carried over.
-- docs are aligned to the frozen v1 decisions (2026-11-23); see `docs/decisions.md` and `GLOSSARY.md`.
+- The source repo's original harness layer was not carried over; this repository now has its own docs checker, git hooks, research/evidence pages and project skills under `tools/`, `.githooks/`, `docs/research/` and `.claude/skills/`.
+- docs encode the frozen v1 decisions (2026-11-23); see `docs/decisions.md` and `GLOSSARY.md`. Open code-doc conflicts are registered in `docs/known-conflicts.md`; they are queue issues, not current truth.
 - Order/ is kept because the Release build still references ORDER_FILE; do not hand-edit it.
 
 ## Product
@@ -34,7 +34,7 @@ Open Duiyi.xcodeproj in Xcode, or use xcodebuild:
 
     xcodebuild -project Duiyi.xcodeproj -scheme Duiyi -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' test
 
-For device builds, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` (gitignored) and set your Team ID and device UDID; Xcode picks up the team automatically. Set a unique Bundle ID if needed. Physical-device automation uses `tools/device.sh` (see `docs/agents/device-testing.md`). The old repository's Makefile and harness gates are not part of this repository.
+For device builds, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` (gitignored) and set your Team ID and device UDID; Xcode picks up the team automatically. Set a unique Bundle ID if needed. Physical-device automation uses `tools/device.sh` (see `docs/agents/device-testing.md`). The old repository's Makefile is not part of this repository; local gates live in `tools/`.
 
 For agent or CI runs, use the wrappers. They select and boot a simulator, parse the xcresult summary, print logical and expanded counts, and treat skips as failures except the known simulator speech skip:
 
