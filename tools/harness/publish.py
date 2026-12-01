@@ -63,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         target.unlink(missing_ok=True)
         return fail("research index table anchor not found")
     if f"harness-evaluation-{args.date}.md" in index_text:
+        target.unlink(missing_ok=True)
         return fail("research index already contains this page")
     index.write_text(index_text.replace(anchor, anchor + row, 1), encoding="utf-8")
     print(f"[OK] published {target.relative_to(root)}")
