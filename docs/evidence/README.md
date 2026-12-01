@@ -30,3 +30,9 @@ There is no separate records directory: the repository rule is “root-cause rec
 
 - A live doc that uses evidence links the research page; the research page does not redefine the live fact.
 - To propose work, open or link a GitHub issue; do not add an owner/priority/next-step table here.
+
+## Raw retention
+
+- `.device-state/` is uncommitted raw evidence; `.device-state/fixture-runs/`, `.device-state/mic-ab/`, `.device-state/harness/` and `.device-state/sessions/` are run topics.
+- Dry-run `tools/device-state-gc.sh`; `--apply --keep N` keeps the newest N entries per topic, and `--older-than DAYS` adds an age threshold.
+- The GC never touches source, docs, research or `.device-state/doc-baseline/`. Raw evidence is not portable proof; link the committed conclusion instead.

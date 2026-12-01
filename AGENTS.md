@@ -21,6 +21,7 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | change architecture | [`docs/02-architecture.md`](docs/02-architecture.md) → nearest module `AGENTS.md` |
 | know why a choice was made | [`docs/03-tech-choices.md`](docs/03-tech-choices.md) → [`docs/decisions.md`](docs/decisions.md) |
 | find / claim work | GitHub issues (`gh issue list --state open`) — queue policy and claim rule: [`docs/work-queue.md`](docs/work-queue.md); [`docs/04-roadmap.md`](docs/04-roadmap.md) is a now/next view |
+| start / end a session | [`docs/agents/session-handoff.md`](docs/agents/session-handoff.md) → current issue/change; raw evidence in `.device-state/` |
 | investigate a bug / research | [`docs/agents/device-testing.md`](docs/agents/device-testing.md) → [`docs/AGENTS.md`](docs/AGENTS.md) §4 → [`docs/research/README.md`](docs/research/README.md) → write `docs/research/<topic>-YYYY-MM-DD.md` |
 | read pre-extraction history | [Provenance boundary](#provenance-boundary) below; parent repo is read-only |
 
