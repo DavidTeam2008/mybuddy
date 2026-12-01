@@ -20,6 +20,7 @@ Code constants and defaults (prose value)	class owner in 01/02/decisions; tools/
 Operational how-to	docs/agents/<topic>.md	router and module AGENTS link; 01/02 never restate	process or tooling change	DOC007 (exempt), DOC016
 Module incremental rules	Duiyi/*/AGENTS.md	router links; docs/02 owns the mechanism	module rule change	DOC004
 Assets (diagrams, images, media)	docs/diagrams|images|media plus this matrix	live docs embed or link; no duplicate copies	asset add or change	DOC015, DOC021
-Router and process rules	AGENTS.md, docs/README.md and docs/AGENTS.md	all docs follow; no other doc restates a route or rule	route or rule change	DOC017, DOC022
+Router and process rules	AGENTS.md, docs/README.md and docs/AGENTS.md	all docs follow; no other doc restates a route; skill admission is row 26	route or rule change	DOC017, DOC022
 Provenance boundary	docs/provenance.md	router, docs/README and evidence headers link; no other doc restates it	history boundary or parent metadata change	DOC008
 Known code-doc conflicts	docs/known-conflicts.md	harness issues and home headers cite the register; is not a second truth	conflict opened, changed or closed	DOC018
+Project-skill admission rule	docs/agents/skill-admission.md	AGENTS.md and docs/AGENTS.md link; docs/skills-map.md registers rows	admission rule change	H1 (SA1–SA8), DOC016

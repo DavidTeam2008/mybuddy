@@ -74,7 +74,7 @@ Archive:
 - Relative Markdown links only; no absolute local paths (`/Users/...`, `/home/...`); no line-number links (they drift).
 - Cite code by type/function/constant; cite a commit by SHA. Unmarked SHAs must resolve in this repo; pre-extraction dates need `[parent]` or `parent@`.
 - Do not restate a D# decision, default, threshold, test count or acceptance number outside its owning doc; link it.
-- Never modify mattpocock or existing verification `.claude/skills/**/SKILL.md`; project adapters (`record-change`, `archive-change`) are the allowlisted exceptions. Skills point at docs; docs do not copy skills.
+- Never modify mattpocock or existing verification `.claude/skills/**/SKILL.md`; new project skills follow [`agents/skill-admission.md`](agents/skill-admission.md). Skills point at docs; docs do not copy skills.
 - `diagrams/`, `images/`, `media/` follow the same ownership and provenance rules; no orphan assets.
 
 ## 6. New, moved, retired docs

@@ -12,6 +12,7 @@
 | [`decision-audit-2026-11-29.md`](decision-audit-2026-11-29.md) | Audit of the [D decisions](../decisions.md) against code and docs | Status: snapshot; Class: durable; Evidence: portable |
 | [`face-to-face-dual-locale-quality.md`](face-to-face-dual-locale-quality.md) | Face-to-face dual-locale quality and A/B protocol | Status: snapshot; Class: durable; Evidence: portable; local run IDs |
 | [`fixture-injection.md`](fixture-injection.md) | Real-device fixture audio injection: evaluation and prototype | Status: snapshot; Class: durable; Evidence: portable |
+| [`harness-engineering-evaluation-2026-11-30.md`](harness-engineering-evaluation-2026-11-30.md) | Harness Engineering five-subsystem audit, entropy findings and v1 skill design | Status: snapshot; Class: durable; Evidence: portable |
 | [`simultaneous-translation-quality.md`](simultaneous-translation-quality.md) | Simultaneous-interpretation quality: TED comparison and options | Status: snapshot; Class: durable; Evidence: portable |
 | [`speech-transcriber-segmentation.md`](speech-transcriber-segmentation.md) | SpeechTranscriber segmentation and false sentence-boundary research | Status: snapshot; Class: durable; Evidence: portable |
 

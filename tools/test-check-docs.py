@@ -13,6 +13,8 @@ Exit:  0 all cases pass; 1 any case fails.
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,9 +26,26 @@ CHECKER = ROOT / "tools" / "check-docs.py"
 FIXTURE = ROOT / "tools" / "fixtures" / "check-docs"
 
 
+def clean_git_env() -> dict[str, str]:
+    env = dict(os.environ)
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+        env.pop(key, None)
+    env["GIT_CONFIG_GLOBAL"] = "/dev/null"
+    env["GIT_CONFIG_NOSYSTEM"] = "1"
+    return env
+
+
 def run_checker(root: Path, *extra: str) -> tuple[int, str]:
     command = [sys.executable, "-I", str(CHECKER), "--root", str(root), *extra]
-    result = subprocess.run(command, capture_output=True, text=True)
+    result = subprocess.run(command, capture_output=True, text=True, env=clean_git_env())
+    return result.returncode, result.stdout + result.stderr
+
+
+def run_hook(target: Path, name: str) -> tuple[int, str]:
+    result = subprocess.run(
+        ["bash", str(target / ".githooks" / name)],
+        cwd=target, capture_output=True, text=True, env=clean_git_env(),
+    )
     return result.returncode, result.stdout + result.stderr
 
 
@@ -45,6 +64,32 @@ def append(path: Path, text: str) -> None:
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+def git_run(target: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [
+            "git", "-C", str(target),
+            "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+            "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
+            "-c", "core.autocrlf=false", "-c", "diff.renames=false",
+            *args,
+        ],
+        capture_output=True, text=True, env=clean_git_env(),
+    )
+
+
+def git_run_hooks(target: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [
+            "git", "-C", str(target),
+            "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+            "-c", "commit.gpgsign=false",
+            "-c", "core.autocrlf=false", "-c", "diff.renames=false",
+            *args,
+        ],
+        capture_output=True, text=True, env=clean_git_env(),
+    )
 
 
 CASES: list[tuple[str, str, object, int]] = []
@@ -193,8 +238,11 @@ def _(root: Path) -> None:
 
 def main() -> int:
     failures: list[str] = []
+    checks = 0
 
     def record(ok: bool, label: str, detail: str = "") -> None:
+        nonlocal checks
+        checks += 1
         print(f"[{'OK' if ok else 'FAIL'}] {label}{(': ' + detail) if detail and not ok else ''}")
         if not ok:
             failures.append(label)
@@ -215,27 +263,435 @@ def main() -> int:
             fired = rule in output
             record(code == expected_exit and fired, name, f"exit={code} rule_fired={fired}")
 
-    # H1: the staged-SKILL guard.
-    with tempfile.TemporaryDirectory() as tmp:
-        target = Path(tmp) / "repo"
-        target.mkdir()
-        subprocess.run(["git", "init", "-q"], cwd=target, check=True)
-        skill = target / ".claude/skills/example/SKILL.md"
-        skill.parent.mkdir(parents=True)
-        skill.write_text("# immutable skill\n", encoding="utf-8")
-        code, output = run_checker(target, "--guard-skills")
-        record(code == 0 and "H1" in output and "[OK]" in output, "H1 clean index passes", f"exit={code}")
-        subprocess.run(["git", "add", ".claude/skills/example/SKILL.md"], cwd=target, check=True)
-        code, output = run_checker(target, "--guard-skills")
-        record(code == 1 and "H1" in output and "FAIL" in output, "H1 staged SKILL.md rejected", f"exit={code}")
+    # H1: project-skill admission.
+    skill_text = (
+        "---\n"
+        "name: example-skill\n"
+        'description: "Example skill for admission tests."\n'
+        "disable-model-invocation: true\n"
+        "---\n"
+        "\n"
+        "Read `docs/agents/example.md` and follow it.\n"
+    )
+    row_text = "| `example-skill` (repo skill) | `docs/agents/example.md` | nothing | thin pointer |\n"
 
-        subprocess.run(["git", "reset", "-q"], cwd=target, check=True)
-        allowed = target / ".claude/skills/record-change/SKILL.md"
-        allowed.parent.mkdir(parents=True)
-        allowed.write_text("# project adapter\n", encoding="utf-8")
-        subprocess.run(["git", "add", ".claude/skills/record-change/SKILL.md"], cwd=target, check=True)
-        code, output = run_checker(target, "--guard-skills")
-        record(code == 0 and "H1" in output and "[OK]" in output, "H1 allowlisted project skill accepted", f"exit={code}")
+    def admission_repo(tmp: Path) -> Path:
+        target = tmp / "repo"
+        target.mkdir()
+        git_run(target, "init", "-q")
+        (target / "README.md").write_text("base\n", encoding="utf-8")
+        git_run(target, "add", "README.md")
+        git_run(target, "commit", "-q", "-m", "base")
+        return target
+
+    def write_admission(
+        target: Path,
+        *,
+        skill: str = skill_text,
+        row: str | None = row_text,
+        page: bool = True,
+    ) -> None:
+        skill_path = target / ".claude/skills/example-skill/SKILL.md"
+        skill_path.parent.mkdir(parents=True, exist_ok=True)
+        skill_path.write_text(skill, encoding="utf-8")
+        paths = [".claude/skills/example-skill/SKILL.md"]
+        if page:
+            page_path = target / "docs/agents/example.md"
+            page_path.parent.mkdir(parents=True, exist_ok=True)
+            page_path.write_text("# Example program\n\nDo the thing.\n", encoding="utf-8")
+            paths.append("docs/agents/example.md")
+        if row is not None:
+            map_path = target / "docs/skills-map.md"
+            map_path.parent.mkdir(parents=True, exist_ok=True)
+            map_path.write_text(
+                "| Skill | Reads | Writes / points to | Constraint |\n"
+                "| --- | --- | --- | --- |\n" + row,
+                encoding="utf-8",
+            )
+            paths.append("docs/skills-map.md")
+        git_run(target, "add", *paths)
+
+    def admission_check(target: Path) -> tuple[int, str]:
+        return run_checker(target, "--guard-skills")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        code, output = admission_check(target)
+        record(code == 0 and "[OK]" in output and "H1" in output, "H1 clean index passes", f"exit={code}")
+        write_admission(target)
+        code, output = admission_check(target)
+        record(code == 0 and "skill admission clean" in output, "H1 valid new skill admitted", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target)
+        git_run(target, "commit", "-q", "-m", "admit")
+        skill_path = target / ".claude/skills/example-skill/SKILL.md"
+        skill_path.write_text(skill_text.replace("follow it.", "follow it now."), encoding="utf-8")
+        git_run(target, "add", ".claude/skills/example-skill/SKILL.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA2" in output, "H1 tracked skill modification rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        skill_path = target / ".claude/skills/example-skill/skill.md"
+        skill_path.parent.mkdir(parents=True, exist_ok=True)
+        skill_path.write_text(skill_text, encoding="utf-8")
+        git_run(target, "add", ".claude/skills/example-skill/skill.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA2" in output, "H1 lowercase skill.md rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, page=False)
+        code, output = admission_check(target)
+        record(code == 1 and "SA7" in output, "H1 missing program page rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, row=None)
+        code, output = admission_check(target)
+        record(code == 1 and "SA7" in output, "H1 missing registry row rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, skill="# no frontmatter\n")
+        code, output = admission_check(target)
+        record(code == 1 and "SA4" in output, "H1 non-canonical frontmatter rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        long_body = "\n".join(f"line {index}" for index in range(21))
+        write_admission(
+            target,
+            skill=skill_text.replace("Read `docs/agents/example.md` and follow it.", long_body),
+        )
+        code, output = admission_check(target)
+        record(code == 1 and "SA5" in output, "H1 over-budget body rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        two = skill_text.replace(
+            "Read `docs/agents/example.md` and follow it.",
+            "Read `docs/agents/example.md` and `docs/agents/other.md`.",
+        )
+        write_admission(target, skill=two)
+        code, output = admission_check(target)
+        record(code == 1 and "SA6" in output, "H1 multiple pointers rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target)
+        skill_path = target / ".claude/skills/example-skill/SKILL.md"
+        real = target / "real-skill.md"
+        real.write_text(skill_text, encoding="utf-8")
+        skill_path.unlink()
+        skill_path.symlink_to(real)
+        git_run(target, "add", ".claude/skills/example-skill/SKILL.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA3" in output, "H1 symlink skill rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target)
+        git_run(target, "commit", "-q", "-m", "admit")
+        (target / "docs/agents/example.md").unlink()
+        git_run(target, "add", "docs/agents/example.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA8" in output, "H1 deleted program page caught", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        skill_path = target / ".claude/skills/example-skill/SKILL.md"
+        skill_path.parent.mkdir(parents=True, exist_ok=True)
+        skill_path.write_text(skill_text, encoding="utf-8")
+        git_run(target, "add", "-N", ".claude/skills/example-skill/SKILL.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA3" in output, "H1 intent-to-add empty skill rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target)
+        skill_path = target / ".claude/skills/example-skill/SKILL.md"
+        skill_path.chmod(0o755)
+        git_run(target, "add", ".claude/skills/example-skill/SKILL.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA3" in output, "H1 executable skill rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        oid = git_run(target, "rev-parse", "HEAD").stdout.strip()
+        git_run(
+            target, "update-index", "--add", "--cacheinfo",
+            f"160000,{oid},.claude/skills/example-skill/SKILL.md",
+        )
+        code, output = admission_check(target)
+        record(code == 1 and "SA3" in output, "H1 gitlink skill rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        linked = skill_text.replace(
+            "Read `docs/agents/example.md` and follow it.",
+            "Read `docs/agents/example.md`. See [details](foo.md).",
+        )
+        write_admission(target, skill=linked)
+        code, output = admission_check(target)
+        record(code == 1 and "SA6" in output, "H1 Markdown link rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        fragment = skill_text.replace(
+            "Read `docs/agents/example.md` and follow it.",
+            "Read `docs/agents/example.md`. See [jump](#details).",
+        )
+        write_admission(target, skill=fragment)
+        code, output = admission_check(target)
+        record(code == 1 and "SA6" in output, "H1 fragment rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        dotdot = skill_text.replace(
+            "Read `docs/agents/example.md` and follow it.",
+            "Read `docs/agents/example.md`. Do not use `..`.",
+        )
+        write_admission(target, skill=dotdot)
+        code, output = admission_check(target)
+        record(code == 1 and "SA6" in output, "H1 backticked dotdot rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        git_run(target, "checkout", "--orphan", "ghost")
+        skill_path = target / ".claude/skills/evil/SKILL.md"
+        skill_path.parent.mkdir(parents=True, exist_ok=True)
+        skill_path.write_text("# no frontmatter\n", encoding="utf-8")
+        git_run(target, "add", ".claude/skills/evil/SKILL.md")
+        code, output = admission_check(target)
+        record(code == 1 and ("SA2" in output or "SA4" in output), "H1 orphan HEAD admission rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        map_path = target / "docs/skills-map.md"
+        map_path.parent.mkdir(parents=True, exist_ok=True)
+        map_path.write_text(
+            "| Skill | Reads | Writes / points to | Constraint |\n"
+            "| --- | --- | --- | --- |\n" + row_text,
+            encoding="utf-8",
+        )
+        page_path = target / "docs/agents/example.md"
+        page_path.parent.mkdir(parents=True, exist_ok=True)
+        page_path.write_text("# Example program\n\nOld.\n", encoding="utf-8")
+        git_run(target, "add", "docs/skills-map.md", "docs/agents/example.md")
+        git_run(target, "commit", "-q", "-m", "row")
+        write_admission(target)
+        (target / "docs/agents/example.md").write_text("# Example program\n\nNew.\n", encoding="utf-8")
+        append(map_path, "\n<!-- touched -->\n")
+        git_run(target, "add", "docs/agents/example.md", "docs/skills-map.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA7" in output, "H1 stale registry row rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, row=None)
+        map_path = target / "docs/skills-map.md"
+        map_path.write_text(
+            "| Skill | Reads | Writes / points to | Constraint |\n"
+            "| --- | --- | --- | --- |\n<!--\n" + row_text + "-->\n",
+            encoding="utf-8",
+        )
+        git_run(target, "add", "docs/skills-map.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA7" in output, "H1 commented registry row rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        legacy = target / ".claude/skills/record-change/SKILL.md"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_text("# legacy\n", encoding="utf-8")
+        map_path = target / "docs/skills-map.md"
+        map_path.parent.mkdir(parents=True, exist_ok=True)
+        map_path.write_text(
+            "| Skill | Reads | Writes / points to | Constraint |\n"
+            "| --- | --- | --- | --- |\n"
+            "| `record-change` (repo skill) | nothing | nothing | legacy |\n",
+            encoding="utf-8",
+        )
+        git_run(target, "add", ".claude/skills/record-change/SKILL.md", "docs/skills-map.md")
+        git_run(target, "commit", "-q", "-m", "legacy")
+        code, output = admission_check(target)
+        record(code == 0 and "skill admission clean" in output, "H1 legacy skill grandfathered", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        map_path = target / "docs/skills-map.md"
+        map_path.parent.mkdir(parents=True, exist_ok=True)
+        map_path.write_text(
+            "| Skill | Reads | Writes / points to | Constraint |\n"
+            "| --- | --- | --- | --- |\n"
+            "| `ghost-skill` (repo skill) | nothing | nothing | ghost |\n",
+            encoding="utf-8",
+        )
+        git_run(target, "add", "docs/skills-map.md")
+        git_run(target, "commit", "-q", "-m", "ghost")
+        code, output = admission_check(target)
+        record(code == 1 and "SA8" in output, "H1 orphan registry row rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, skill="# no frontmatter\n")
+        baseline = Path(tmp) / "baseline.json"
+        run_checker(target, "--write-baseline", str(baseline))
+        code, output = run_checker(target, "--baseline", str(baseline), "--warn-only")
+        record(code == 1 and "SA4" in output, "H1 not softened by baseline or warn-only", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, skill=skill_text.replace("\n", "\r\n"))
+        code, output = admission_check(target)
+        record(code == 1 and "SA4" in output, "H1 CRLF skill rejected as SA4", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        absolute = skill_text.replace(
+            "Read `docs/agents/example.md` and follow it.",
+            "Read `docs/agents/example.md`. See /Users/tester/notes.md.",
+        )
+        write_admission(target, skill=absolute)
+        code, output = admission_check(target)
+        record(code == 1 and "SA5" in output, "H1 absolute local path rejected as SA5", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        legacy = target / ".claude/skills/Foo/SKILL.md"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_text(skill_text.replace("name: example-skill", "name: Foo"), encoding="utf-8")
+        git_run(target, "add", ".claude/skills/Foo/SKILL.md")
+        git_run(target, "commit", "-q", "-m", "noncanonical")
+        code, output = admission_check(target)
+        record(code == 1 and "SA1" in output, "H1 tracked non-canonical skill path rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        described = skill_text.replace(
+            'description: "Example skill for admission tests."',
+            'description: "Runs `docs/agents/planned.md` checks."',
+        )
+        write_admission(target, skill=described)
+        git_run(target, "commit", "-q", "-m", "admit")
+        planned = target / "docs/agents/planned.md"
+        planned.write_text("# Planned\n", encoding="utf-8")
+        map_path = target / "docs/skills-map.md"
+        map_path.write_text(
+            "| Skill | Reads | Writes / points to | Constraint |\n"
+            "| --- | --- | --- | --- |\n"
+            "| `example-skill` (repo skill) | `docs/agents/planned.md` | nothing | thin pointer |\n",
+            encoding="utf-8",
+        )
+        git_run(target, "add", "docs/agents/planned.md", "docs/skills-map.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA8" in output, "H1 SA8 compares the body pointer, not the description", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target)
+        git_run(target, "commit", "-q", "-m", "admit")
+        git_run(target, "rm", "-q", ".claude/skills/example-skill/SKILL.md")
+        code, output = admission_check(target)
+        record(code == 1 and "SA2" in output, "H1 tracked skill deletion rejected", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, skill="# no frontmatter\n")
+        code, output = run_checker(target, "--rules", "H1")
+        record(code == 1 and "SA4" in output, "H1 --rules H1 reports the same admission failure", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        write_admission(target, skill="﻿" + skill_text)
+        code, output = admission_check(target)
+        record(code == 1 and "SA4" in output, "H1 BOM-prefixed skill rejected", f"exit={code}")
+
+    def fixture_repo(tmp: Path) -> Path:
+        target = tmp / "repo"
+        shutil.copytree(FIXTURE, target)
+        (target / "tools").mkdir(exist_ok=True)
+        shutil.copy2(CHECKER, target / "tools/check-docs.py")
+        static = target / "tools/check-static.sh"
+        static.write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+        static.chmod(0o755)
+        (target / ".githooks").mkdir(exist_ok=True)
+        for hook in ("pre-commit", "pre-merge-commit"):
+            shutil.copy2(ROOT / ".githooks" / hook, target / ".githooks" / hook)
+            (target / ".githooks" / hook).chmod(0o755)
+        git_run(target, "init", "-q")
+        git_run(target, "config", "core.hooksPath", ".githooks")
+        git_run(target, "add", ".")
+        git_run(target, "commit", "-q", "-m", "base")
+        return target
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = fixture_repo(Path(tmp))
+        write_admission(target)
+        append(target / "docs/README.md", "\nSee [agents/example.md](agents/example.md) and [skills-map.md](skills-map.md).\n")
+        git_run(target, "add", "docs/README.md")
+        code, output = run_hook(target, "pre-commit")
+        record(code == 0 and "[OK]" in output, "H1 real pre-commit hook accepts admission", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = fixture_repo(Path(tmp))
+        write_admission(target)
+        code, output = run_hook(target, "pre-commit")
+        record(code == 1 and "DOC004" in output, "H1 real hook blocks an unregistered page", f"exit={code}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = admission_repo(Path(tmp))
+        (target / "tools").mkdir()
+        shutil.copy2(CHECKER, target / "tools/check-docs.py")
+        (target / ".githooks").mkdir()
+        shutil.copy2(ROOT / ".githooks/pre-merge-commit", target / ".githooks/pre-merge-commit")
+        (target / ".githooks/pre-merge-commit").chmod(0o755)
+        git_run(target, "config", "core.hooksPath", ".githooks")
+        git_run(target, "add", "tools/check-docs.py", ".githooks/pre-merge-commit")
+        git_run(target, "commit", "-q", "-m", "tools")
+        base = git_run(target, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+        git_run_hooks(target, "checkout", "-q", "-b", "side")
+        evil = target / ".claude/commands/evil.md"
+        evil.parent.mkdir(parents=True, exist_ok=True)
+        evil.write_text("evil\n", encoding="utf-8")
+        git_run_hooks(target, "add", ".claude/commands/evil.md")
+        git_run_hooks(target, "commit", "-q", "-m", "side")
+        git_run_hooks(target, "checkout", "-q", base)
+        result = git_run_hooks(target, "merge", "--no-ff", "-m", "merge side", "side")
+        record(result.returncode != 0, "H1 pre-merge-commit blocks a bad merge", f"exit={result.returncode}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        target = fixture_repo(Path(tmp))
+        checker_path = target / "tools/check-docs.py"
+        checker_path.write_text(checker_path.read_text(encoding="utf-8") + "\n# staged\n", encoding="utf-8")
+        git_run(target, "add", "tools/check-docs.py")
+        checker_path.write_text(checker_path.read_text(encoding="utf-8") + "# worktree\n", encoding="utf-8")
+        code, output = run_hook(target, "pre-commit")
+        record(code == 1 and "differs from the worktree" in output, "H1 hook refuses staged/worktree checker drift", f"exit={code}")
+
+    rule_page = ROOT / "docs/agents/skill-admission.md"
+    checker_text = CHECKER.read_text(encoding="utf-8")
+    page_values = {
+        key: int(value)
+        for key, value in re.findall(
+            r"(body_lines|body_chars|description_chars|blob_bytes)=(\d+)",
+            rule_page.read_text(encoding="utf-8"),
+        )
+    }
+    constant_names = {
+        "body_lines": "SKILL_BODY_MAX_LINES",
+        "body_chars": "SKILL_BODY_MAX_CHARS",
+        "description_chars": "SKILL_DESCRIPTION_MAX_CHARS",
+        "blob_bytes": "SKILL_MAX_BYTES",
+    }
+    thresholds_ok = True
+    for page_key, constant in constant_names.items():
+        match = re.search(rf"^{constant} = (\d+)$", checker_text, re.M)
+        thresholds_ok = thresholds_ok and match is not None and page_values.get(page_key) == int(match.group(1))
+    record(thresholds_ok, "H1 thresholds match the rule page", str(page_values))
 
     # Baseline ratchet: a known finding is suppressed, a new one still fails.
     with tempfile.TemporaryDirectory() as tmp:
@@ -263,7 +719,7 @@ def main() -> int:
         code, output = run_checker(target, "--baseline", str(baseline))
         record(code == 1 and "DOC005" in output, "duplicate baseline occurrence is new", f"exit={code}")
 
-    total = len(CASES) + 9
+    total = checks
     print(f"[{'OK' if not failures else 'FAIL'}] {total - len(failures)}/{total} mutation cases passed")
     return 0 if not failures else 1
 

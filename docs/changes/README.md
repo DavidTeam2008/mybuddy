@@ -30,7 +30,7 @@ docs/changes/
 
 ## Active changes
 
-No active change. The seeded promotion is archived at [`archive/2026-11-29-promote-transcript-export/proposal.md`](archive/2026-11-29-promote-transcript-export/proposal.md); its delta is merged into [`../specs/transcript-export.md`](../specs/transcript-export.md).
+No active change. The skill-admission change is archived at [`archive/2026-12-01-skill-admission/proposal.md`](archive/2026-12-01-skill-admission/proposal.md) and merged into [`../specs/skill-admission.md`](../specs/skill-admission.md); the seeded promotion is archived at [`archive/2026-11-29-promote-transcript-export/proposal.md`](archive/2026-11-29-promote-transcript-export/proposal.md) and merged into [`../specs/transcript-export.md`](../specs/transcript-export.md).
 
 ## Templates
 

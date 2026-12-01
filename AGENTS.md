@@ -58,7 +58,7 @@ Unmarked SHAs must resolve in this repo (`git cat-file -e <sha>^{commit}`). Neve
 - Raw logs, device artifacts and run evidence stay in `.device-state/`; commit redacted conclusions and paths only.
 - Label evidence `confirmed` / `hypothesis` / `unverified`; one ASR sample is not causal.
 - `docs/archive/**` and `docs/changes/archive/**` are immutable; correct via a new change.
-- Do not edit mattpocock or existing verification skills; only allowlisted project adapters (`record-change`, `archive-change`) may add SKILL.md.
+- Do not edit mattpocock or existing verification skills; new project skills follow [`docs/agents/skill-admission.md`](docs/agents/skill-admission.md).
 - Run `python3 -I tools/check-docs.py` before commit; the pre-commit hook runs the strict checker and blocks on new findings.
 
 ## Skill pointers (mattpocock skills untouched)

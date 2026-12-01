@@ -8,6 +8,14 @@
         "specs/transcript-export/spec.md": "208fb84daa75cf46c67e3da4ad8b91f95cc08076f3f881c532a8f54abe7f3f1c",
         "tasks.md": "babbf0977688f7b7ff714673a792053cd0e5e8c254bb8f7e9f33a62619d18037"
       }
+    },
+    "2026-12-01-skill-admission": {
+      "files": {
+        "design.md": "c2088f9ca2552c1cb10f00d06b5afa3da50fc5129aede00899d5ce21c879f42e",
+        "proposal.md": "702794671adf392755a1c36833c5cee370fc9902611408c46ed55375f0a72b8d",
+        "specs/skill-admission/spec.md": "54fb70ed7c1781971d94bce328926ea377b6a1d09edeb01efdc181c1800b5249",
+        "tasks.md": "5c15aa6f2e74b39c2b3f6a57cfd3abad27a69ad6d3e1b800104a844bcfd0103f"
+      }
     }
   }
 }
