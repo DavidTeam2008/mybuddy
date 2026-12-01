@@ -16,7 +16,7 @@ Frozen v1 scope and decisions: [`docs/decisions.md`](docs/decisions.md).
 | I need to... | Read, in order |
 | --- | --- |
 | onboard in 10 questions | this file → [`docs/README.md`](docs/README.md#10-onboarding-questions) → [`docs/AGENTS.md`](docs/AGENTS.md) |
-| build / test / run | [`README.md`](README.md) → [`docs/verification.md`](docs/verification.md) → [`docs/agents/device-testing.md`](docs/agents/device-testing.md) |
+| build / test / run / lint | [`README.md`](README.md) → [`docs/verification.md`](docs/verification.md) → [`docs/agents/lint.md`](docs/agents/lint.md) → [`docs/agents/device-testing.md`](docs/agents/device-testing.md) |
 | change product behavior / requirements | [`docs/01-product-design.md`](docs/01-product-design.md) → [`docs/specs/README.md`](docs/specs/README.md) → [`docs/changes/README.md`](docs/changes/README.md) → run `/record-change #N` after `/to-spec` when behavior changes |
 | change architecture | [`docs/02-architecture.md`](docs/02-architecture.md) → nearest module `AGENTS.md` |
 | know why a choice was made | [`docs/03-tech-choices.md`](docs/03-tech-choices.md) → [`docs/decisions.md`](docs/decisions.md) |
@@ -59,7 +59,7 @@ Unmarked SHAs must resolve in this repo (`git cat-file -e <sha>^{commit}`). Neve
 - Label evidence `confirmed` / `hypothesis` / `unverified`; one ASR sample is not causal.
 - `docs/archive/**` and `docs/changes/archive/**` are immutable; correct via a new change.
 - Do not edit mattpocock or existing verification skills; new project skills follow [`docs/agents/skill-admission.md`](docs/agents/skill-admission.md).
-- Run `python3 -I tools/check-docs.py` before commit; the pre-commit hook runs the strict checker and blocks on new findings.
+- Run `tools/lint.sh --changed` and `python3 -I tools/check-docs.py` before commit; the pre-commit hook runs both and blocks on findings.
 
 ## Skill pointers (mattpocock skills untouched)
 

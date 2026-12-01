@@ -1,0 +1,79 @@
+rules:
+  - id: mybuddy-swift-no-force-try
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not use `try!`: a thrown error would crash the app. Use `try` with a
+      catch, or `try?` and handle the missing value.
+    pattern-regex: '\btry!\s*'
+
+  - id: mybuddy-swift-no-force-cast
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not use `as!`: a failed cast would crash the app. Use `as?` with a
+      guard or switch, or a typed API.
+    pattern-regex: '\bas!\s*'
+
+  - id: mybuddy-swift-no-fatal-error
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not call `fatalError` in product code: it is a crash without a
+      recoverable state. Throw a typed error or return a fallback.
+    pattern: fatalError(...)
+
+  - id: mybuddy-swift-no-print
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not use `print` in product code: it is not captured by the app's
+      diagnostics. Use `DuiyiLog`; UI-test output is exempt.
+    pattern: print(...)
+    paths:
+      exclude:
+        - "DuiyiTests/**"
+        - "DuiyiUITests/**"
+
+  - id: mybuddy-swift-no-main-sync
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not call `DispatchQueue.main.sync`: it can deadlock the main queue.
+      Use `async`, `MainActor`, or an async continuation.
+    patterns:
+      - pattern-either:
+          - pattern: DispatchQueue.main.sync(...)
+          - pattern: DispatchQueue.main.sync { ... }
+
+  - id: mybuddy-swift-no-userdefaults-standard
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not read or write `UserDefaults.standard` directly; inject a
+      `PreferencesStore` or a suite-scoped `UserDefaults` instead.
+    pattern: UserDefaults.standard
+
+  - id: mybuddy-swift-no-unsafe-bitcast
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not use `unsafeBitCast`: it bypasses the type system. Use a typed
+      conversion or `withUnsafeBytes` with explicit bounds checks.
+    pattern: unsafeBitCast(...)
+
+  - id: mybuddy-swift-no-unmanaged
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not use `Unmanaged`: manual reference counting is an unsafe escape
+      hatch. Keep the value in a managed Swift type.
+    pattern-regex: '\bUnmanaged\s*<'
+
+  - id: mybuddy-swift-no-nonisolated-unsafe
+    languages: [swift]
+    severity: ERROR
+    message: >-
+      Do not use `nonisolated(unsafe)`: it removes actor isolation without a
+      proof. Keep the state isolated or use a Sendable value snapshot.
+    pattern-regex: 'nonisolated\s*\(\s*unsafe\s*\)'

@@ -615,6 +615,12 @@ def main() -> int:
         shutil.copytree(FIXTURE, target)
         (target / "tools").mkdir(exist_ok=True)
         shutil.copy2(CHECKER, target / "tools/check-docs.py")
+        for name in ("lint.sh", "lint-swift.sh", "lint-semgrep.sh", "lint-common.sh"):
+            lint = target / "tools" / name
+            shutil.copy2(ROOT / "tools" / name, lint)
+            lint.chmod(0o755)
+        for name in (".swiftlint.yml", ".semgrep.yml"):
+            shutil.copy2(ROOT / name, target / name)
         static = target / "tools/check-static.sh"
         static.write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
         static.chmod(0o755)
