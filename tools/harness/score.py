@@ -116,8 +116,8 @@ def grades(metrics: dict, rubric: dict) -> dict[str, int]:
         and not docs.get("specs", {}).get("over_budget")
     ):
         docs_score = 3
-    if docs_score == 3 and not docs.get("absolute_paths") and not docs.get("conflicts", {}).get("expired"):
-        docs_score = 4
+    # Anchor resolution, freshness and semantic duplicate checks are not
+    # automated yet; do not award the 4 anchor.
 
     test_score = 1
     if tests.get("wrappers"):
@@ -136,8 +136,7 @@ def grades(metrics: dict, rubric: dict) -> dict[str, int]:
         doc_code_score = 2
     if doc_code_score == 2 and dc.get("conflicts_open") is not None:
         doc_code_score = 3
-    if doc_code_score == 3 and not dc.get("conflicts_expired") and dc.get("manual_probes"):
-        doc_code_score = 4
+    # High-value claim probes and freshness checks are still manual; cap at 3.
 
     return {
         "instructions": clamp(instructions),
